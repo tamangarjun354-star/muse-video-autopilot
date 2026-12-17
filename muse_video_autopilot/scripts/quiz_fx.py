@@ -588,7 +588,7 @@ def label(img, k, box, r, letters, state, pal, filled=True):
     elif r["label"] in ("square", "number"):
         d.rounded_rectangle((cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), 14, fill=fill)
     else:   # plain: a bold letter in the accent colour, no badge
-        ink = pal["accent"] if abs(lum(pal["accent"]) - lum(pal["card"])) > 70 else pal["ctext"]
+        ink = pal["accent"] if _contrast(pal["accent"], pal["card"]) >= 3 else pal["ctext"]   # 17 Dec: yellow on white was faint
         tcol = (hexrgb(pal["gtext"]) if filled else hexrgb(pal["good"])) if state == "good" else \
             hexrgb(ink, 130 if state == "dim" else 255)
         f = font(FONT_SETS["inter"][0] if r["fonts"] in FONTS_FOR["latin"] else FONT_SETS["montserrat"][0], int(s * 0.7))
