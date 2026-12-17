@@ -1,9 +1,10 @@
 """The look, sound and spoken words of the `quiz` style (17 Dec 2026), drawn per video so 10,000 quiz videos don't
 look or sound like one template.
 
-Every pool below is picked once per video from its ID (seeded), saved in quiz_recipe.json and kept on a re-render.
-quiz.py redraws a recipe while it shares more than POOL_LIMIT picks with one of the last 40 quiz videos made on this
-computer ($WORK/quiz_looks.json), so two videos in a row never look alike.
+Every pool below is picked once per video (seeded with this Muse's salt + the job name), saved in quiz_recipe.json
+and kept on a re-render. quiz.py checks it against EVERY earlier quiz look of the channel ($WORK/quiz_looks.json,
+never trimmed; other Muses' looks merged in by history.py) and improves it until no look rule below is broken, so
+video 10,000 never looks like video 3. Each palette is also turned by a random hue per video.
 
   palette     100 colour sets          bg          11 background patterns     layout      5 screen layouts
   card        16 option-card shapes   label       4 answer-label styles       fonts       13 type sets (4 for Hindi)
@@ -202,7 +203,18 @@ PIC_LOOKS = {
 }
 PIC_TAIL = ("16:9 wide frame, one clear subject, uncluttered background. No text, no letters, no numbers, no signs, "
             "no logos, no watermark, no real or famous person's face.")
-POOL_LIMIT = 10         # a new recipe may share at most this many picks (of 20) with any of the last 40 quiz videos
+POOL_LIMIT = 10         # (old rule, kept for reference) picks a recipe may share with one of the last 40 videos
+
+# Every video different at 10,000-100,000 videos (17 Dec 2026). A new look is compared with EVERY earlier quiz look of
+# this channel (quiz_looks.json, never trimmed, other Muses' looks merged in by history.py), not only the last 40:
+#   ever:   at most EVER_SCREEN_MAX of the 10 SCREEN_POOLS (what a viewer sees first) and EVER_ALL_MAX of all pools
+#           the same as any earlier video;
+#   recent: at most RECENT_SCREEN_MAX screen picks and RECENT_ALL_MAX of all picks the same as any of the last
+#           RECENT_N videos.
+# quiz.look_search() finds such a look by coordinate descent (a few ms for 3,000 videos, ~1-15 s for 100,000).
+SCREEN_POOLS = ("palette", "bg", "layout", "card", "fonts", "timer", "header", "reveal", "transition", "frame")
+EVER_SCREEN_MAX, EVER_ALL_MAX = 6, 12
+RECENT_N, RECENT_SCREEN_MAX, RECENT_ALL_MAX = 40, 4, 8
 THINK_CHOICES = [5, 6, 7, 8]
 
 # ------------------------------------------------------------------------------------------------ languages
@@ -268,19 +280,27 @@ def parse_notes(notes):
     return out
 
 
+def pool_values(pool, script):
+    """the values a video in this script may use for a pool"""
+    return FONTS_FOR[script] if pool == "fonts" else POOLS[pool]
+
+
+def pick_pool(pool, rnd, script):
+    return rnd.choice(pool_values(pool, script))
+
+
 def draw(seed, script, forced):
     rnd = random.Random(seed)
     r = {}
-    for pool, items in POOLS.items():
-        if pool == "fonts":
-            items = FONTS_FOR[script]
+    for pool in POOLS:
+        items = pool_values(pool, script)
         want = forced.get(pool)
         if want and want != "random":
             if want not in items:
                 raise StepError("quiz_recipe", f"{pool}={want} is not one of: {', '.join(items)}", retry=False)
             r[pool] = want
         else:
-            r[pool] = rnd.choice(items)
+            r[pool] = pick_pool(pool, rnd, script)
     r["think"] = int(forced["think"]) if str(forced.get("think", "")).isdigit() else rnd.choice(THINK_CHOICES)
     if not 3 <= r["think"] <= 20:
         raise StepError("quiz_recipe", "think must be 3-20 seconds", retry=False)
@@ -288,7 +308,53 @@ def draw(seed, script, forced):
     r["music_seed"] = rnd.randrange(1 << 30)
     r["say_seed"] = rnd.randrange(1 << 30)
     r["shuffle_seed"] = rnd.randrange(1 << 30)
+    h = forced.get("hue", "")
+    if str(h).lstrip("-").isdigit():
+        r["hue"] = max(-30, min(30, int(h)))
+    else:
+        r["hue"] = rnd.randint(-14, 14)        # every palette turned a little: 100 sets become thousands of shades
     return r
+
+
+LOOK_ORDER = tuple(POOLS)
+
+
+def pack(r):
+    """a look as one short string ("v" in quiz_looks.json: about 180 bytes a video)"""
+    return "|".join(str(r.get(k, "")) for k in LOOK_ORDER)
+
+
+def unpack(entry):
+    """quiz_looks.json entry -> {pool: value}: the new {"v": "a|b|..."} or the old {"recipe": {...}}"""
+    if isinstance(entry, dict) and isinstance(entry.get("v"), str):
+        return dict(zip(LOOK_ORDER, entry["v"].split("|")))
+    if isinstance(entry, dict) and isinstance(entry.get("recipe"), dict):
+        return dict(entry["recipe"])
+    return {}
+
+
+def tint(pal, deg):
+    """the palette turned by deg degrees of hue (bg1, bg2, accent, qcard, card; greys stay), text re-checked"""
+    import colorsys
+    if not deg:
+        return dict(pal)
+
+    def turn(h):
+        r_, g_, b_, _ = hexrgb(h)
+        hh, ll, ss = colorsys.rgb_to_hls(r_ / 255, g_ / 255, b_ / 255)
+        if ss < 0.08:
+            return h
+        r2, g2, b2 = colorsys.hls_to_rgb((hh + deg / 360) % 1, ll, ss)
+        return "#%02x%02x%02x" % (int(round(r2 * 255)), int(round(g2 * 255)), int(round(b2 * 255)))
+    p = dict(pal)
+    for k in ("bg1", "bg2", "accent", "qcard", "card"):
+        p[k] = turn(p[k])
+    p["ctext"] = _readable(p["ctext"], p["card"])
+    p["qtext"] = _readable(p["qtext"], p["qcard"])
+    p["atext"] = _readable(p["atext"], p["accent"])
+    if min(_contrast(p["head"], p["bg1"]), _contrast(p["head"], p["bg2"])) < 3:
+        p["head"] = _readable(p["head"], p["bg1"]) if _contrast(p["head"], p["bg1"]) < 3 else _readable(p["head"], p["bg2"])
+    return p
 
 
 def overlap(a, b):

@@ -46,7 +46,6 @@ TRANS = 10                 # frames of a screen change
 TRANS_LONG = 16            # drip and iris changes need a little longer to read
 READ_LEAD = 0.30           # the voice starts this long after a question screen comes in
 POP = 7                    # frames an answer takes to pop in
-LOOKS_KEEP = 40
 
 
 def work_dir(job):
@@ -84,20 +83,132 @@ def title_spec(title):
     return out
 
 
+# ------------------------------------------------------------------------------------------------ never the same look
+_VAL_INDEX = {p: {v: i for i, v in enumerate(FX.POOLS[p])} for p in FX.LOOK_ORDER}
+_IS_SCREEN = None
+
+
+def look_matrix(job):
+    """every earlier quiz look of this channel (this Muse's and merged ones), newest first, as value numbers
+    (-1 = a value this version doesn't know: never counts as the same)"""
+    import numpy as np
+    looks = read_json(work_dir(job) / "quiz_looks.json", {}) or {}
+    me = jid(job)
+    rows = sorted(((v.get("t", 0), v) for k, v in looks.items() if k != me and isinstance(v, dict)),
+                  key=lambda tv: -float(tv[0] or 0))
+    M = np.full((len(rows), len(FX.LOOK_ORDER)), -1, np.int16)
+    for i, (_, v) in enumerate(rows):
+        d = FX.unpack(v)
+        for j, p in enumerate(FX.LOOK_ORDER):
+            M[i, j] = _VAL_INDEX[p].get(d.get(p), -1)
+    return M
+
+
+def _vec(r):
+    import numpy as np
+    return np.array([_VAL_INDEX[p].get(r.get(p), -2) for p in FX.LOOK_ORDER], np.int16)
+
+
+def _screen_mask():
+    import numpy as np
+    global _IS_SCREEN
+    if _IS_SCREEN is None:
+        _IS_SCREEN = np.array([p in FX.SCREEN_POOLS for p in FX.LOOK_ORDER], bool)
+    return _IS_SCREEN
+
+
+def _penalty(s_scr, s_all):
+    """per earlier video: how far over the rules a look is (0 = fine). Rows are newest first."""
+    import numpy as np
+    pen = 3 * np.maximum(0, s_scr - FX.EVER_SCREEN_MAX) + np.maximum(0, s_all - FX.EVER_ALL_MAX)
+    n = min(FX.RECENT_N, len(s_scr))
+    if n:
+        pen[:n] += 3 * np.maximum(0, s_scr[:n] - FX.RECENT_SCREEN_MAX) + np.maximum(0, s_all[:n] - FX.RECENT_ALL_MAX)
+    return pen
+
+
+def look_search(r, M, fixed, script, rnd, sweeps=6):
+    """coordinate descent: for each pool not forced in Notes (random order), try every value and keep the one that
+    breaks the look rules least; up to `sweeps` rounds, stop at 0. Changes r in place, returns the penalty."""
+    import numpy as np
+    if not len(M):
+        return 0
+    scr = _screen_mask()
+    v = _vec(r)
+    eq = M == v[None, :]
+    s_scr = eq[:, scr].sum(1).astype(np.int32)
+    s_all = eq.sum(1).astype(np.int32)
+    total = int(_penalty(s_scr, s_all).sum())
+    free = [j for j, p in enumerate(FX.LOOK_ORDER) if p not in fixed]
+    for _ in range(sweeps):
+        if total == 0:
+            break
+        changed = False
+        rnd.shuffle(free)
+        for j in free:
+            p = FX.LOOK_ORDER[j]
+            e = eq[:, j].astype(np.int32)
+            isc = int(scr[j])
+            sc0, sa0 = s_scr - e * isc, s_all - e
+            f0 = _penalty(sc0, sa0)
+            delta = _penalty(sc0 + isc, sa0 + 1) - f0
+            col = M[:, j]
+            ok = col >= 0
+            costs = np.bincount(col[ok], weights=delta[ok], minlength=len(FX.POOLS[p]))
+            allowed = [_VAL_INDEX[p][x] for x in FX.pool_values(p, script)]
+            c = costs[allowed]
+            low = c.min()
+            cands = [allowed[i] for i in np.flatnonzero(c == low)]
+            pick = int(v[j]) if int(v[j]) in cands else rnd.choice(cands)
+            if pick != int(v[j]):
+                v[j] = pick
+                r[p] = FX.POOLS[p][pick]
+                changed = True
+            ne = (col == v[j]).astype(np.int32)
+            s_scr, s_all = sc0 + ne * isc, sa0 + ne
+            eq[:, j] = ne.astype(bool)
+            total = int((f0 + delta * ne).sum())
+            if total == 0:
+                break
+        if not changed:
+            break
+    return total
+
+
+def look_check(r, M):
+    """how close the chosen look is to the closest earlier video, and how many look rules it breaks"""
+    import numpy as np
+    if not len(M):
+        return {"ever_screen": 0, "ever_all": 0, "recent_screen": 0, "recent_all": 0, "videos_compared": 0,
+                "rules_broken": 0}
+    eq = M == _vec(r)[None, :]
+    s_scr, s_all = eq[:, _screen_mask()].sum(1), eq.sum(1)
+    n = min(FX.RECENT_N, len(M))
+    broken = int(((s_scr > FX.EVER_SCREEN_MAX) | (s_all > FX.EVER_ALL_MAX)).sum()
+                 + ((s_scr[:n] > FX.RECENT_SCREEN_MAX) | (s_all[:n] > FX.RECENT_ALL_MAX)).sum())
+    return {"ever_screen": int(s_scr.max()), "ever_all": int(s_all.max()), "recent_screen": int(s_scr[:n].max()),
+            "recent_all": int(s_all[:n].max()), "videos_compared": int(len(M)), "rules_broken": broken}
+
+
 def make_recipe(job, notes, language, title=""):
     forced = FX.parse_notes(notes)
     language = forced.get("lang") or language or "en"
     L = FX.lang(language)
     seed = job_seed(job, 8)            # salted per Muse install (common.channel_salt)
-    looks = read_json(work_dir(job) / "quiz_looks.json", {}) or {}
-    recent = [v["recipe"] for k, v in sorted(looks.items(), key=lambda kv: -kv[1].get("t", 0)) if k != jid(job)][:LOOKS_KEEP]
-    tries = 0
-    while True:
-        r = FX.draw(seed + 7919 * tries, L["script"], forced)
-        worst = max([FX.overlap(r, x) for x in recent] or [0])
-        if worst <= FX.POOL_LIMIT or tries >= 60:
+    M = look_matrix(job)
+    fixed = {k for k in FX.POOLS if forced.get(k) and forced[k] != "random"}
+    best, best_pen = None, None
+    for start in range(40):            # fresh starts, each improved by look_search, until one breaks no rule; keep the best
+        cand = FX.draw(seed + 7919 * start, L["script"], forced)
+        pen = look_search(cand, M, fixed, L["script"], random.Random(seed + start), sweeps=8)
+        if best is None or pen < best_pen:
+            best, best_pen = cand, pen
+        if pen == 0:
             break
-        tries += 1
+    r = best
+    check = look_check(r, M)
+    if check["rules_broken"]:
+        log(f"quiz look: {check['rules_broken']} look rules broken (Notes force {len(fixed)} options)")
     pics = forced.get("pictures", "every")
     if pics not in ("every", "half", "off"):
         raise StepError("quiz_recipe", "pictures must be every, half or off", retry=False)
@@ -107,8 +218,7 @@ def make_recipe(job, notes, language, title=""):
     elif spec.get("questions") and spec.get("minutes") and not str(forced.get("think", "")).isdigit():
         # '95 Questions (30-Minute Quiz)': the answer time is what makes both numbers true
         r["think"] = int(max(4, min(10, round((spec["minutes"] * 60 - 30) / spec["questions"] - 13.5))))
-    r.update(language=language, pictures=pics, closest_recent=worst, redraws=tries, notes=notes or "", title=title or "",
-             title_spec=spec)
+    r.update(language=language, pictures=pics, look_check=check, notes=notes or "", title=title or "", title_spec=spec)
     write_json(Path(job) / "quiz_recipe.json", r)
     return r
 
@@ -124,7 +234,7 @@ def cmd_recipe(a):
     else:
         r = make_recipe(job, a.notes, want_lang, a.title)
     out = {"recipe": {k: r[k] for k in FX.POOLS}, "think": r["think"], "language": r["language"], "pictures": r["pictures"],
-           "closest_recent_video_shares": r.get("closest_recent", 0), "title_promises": r.get("title_spec", {})}
+           "look_check": r.get("look_check", {}), "title_promises": r.get("title_spec", {})}
     spec = r.get("title_spec") or {}
     minutes = spec.get("minutes") or a.minutes
     if spec.get("questions"):
@@ -539,7 +649,8 @@ class Screens:
         import numpy as np
         self.np = np
         self.job, self.r, self.fz = Path(job), r, fz
-        self.pal = FX.PALETTES[r["palette"]]
+        self.pal = FX.tint(FX.PALETTES[r["palette"]], r.get("hue", 0))
+        r["_pal"] = self.pal              # FX.card outlines use the tinted palette too (not saved)
         self.L = FX.lang(r["language"])
         self.fs = FX.FONT_SETS[r["fonts"]]
         self.bg = FX.background(r, self.pal)
@@ -1315,9 +1426,7 @@ def record(job, r, fz):
         led[sig_of(q)] = {"job": me, "t": now, "a": q["options"][q["answer"]][:60]}
     write_json(wd / "quiz_ledger.json", led)
     looks = read_json(wd / "quiz_looks.json", {}) or {}
-    looks[me] = {"t": now, "recipe": {k: r[k] for k in FX.POOLS}}
-    if len(looks) > 400:
-        looks = dict(sorted(looks.items(), key=lambda kv: -kv[1]["t"])[:400])
+    looks[me] = {"t": now, "v": FX.pack(r)}       # every video, never trimmed (about 180 bytes a video)
     write_json(wd / "quiz_looks.json", looks)
 
 
