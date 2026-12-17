@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ASSETS_DIR, StepError, load_style, log, main_wrap, probe, read_json, run, write_json  # noqa: E402
+from common import ASSETS_DIR, StepError, job_seed, load_style, log, main_wrap, probe, read_json, run, write_json  # noqa: E402
 import plan as P  # noqa: E402  (word timing from the AI33 transcript, the same way plan.py times scenes)
 
 W, H, FPS = 1920, 1080, 30
@@ -346,7 +346,7 @@ def cmd_render(a):
     tw, dur, _ = timed_words(job)
     rd = job / "render" / "slow"
     rd.mkdir(parents=True, exist_ok=True)
-    seed = sum(ord(c) for c in job.resolve().name)
+    seed = job_seed(job, 6)   # salted per Muse install
     durs = [s["end"] - s["start"] for s in slots]
     parts = []
     for k, s in enumerate(slots):

@@ -247,6 +247,11 @@
           "set by Setup"
         ],
         [
+          "shared_history_folder",
+          "",
+          "Drive folder link every Muse of this channel can read and write: they share which looks, questions and clips were used, so no two Muses repeat each other. Blank = this Muse only"
+        ],
+        [
           "language",
           "English",
           "script language"

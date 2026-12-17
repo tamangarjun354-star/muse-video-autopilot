@@ -38,14 +38,14 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import StepError, log, main_wrap, probe, read_json, write_json  # noqa: E402
+from common import StepError, job_seed, log, main_wrap, probe, read_json, write_json  # noqa: E402
 import quiz_fx as FX  # noqa: E402
 
 W, H, FPS, SR = 1920, 1080, 30, 48000
 TRANS = 10                 # frames of a screen change
+TRANS_LONG = 16            # drip and iris changes need a little longer to read
 READ_LEAD = 0.30           # the voice starts this long after a question screen comes in
 POP = 7                    # frames an answer takes to pop in
-LOOKS_KEEP = 40
 
 
 def work_dir(job):
@@ -83,20 +83,132 @@ def title_spec(title):
     return out
 
 
+# ------------------------------------------------------------------------------------------------ never the same look
+_VAL_INDEX = {p: {v: i for i, v in enumerate(FX.POOLS[p])} for p in FX.LOOK_ORDER}
+_IS_SCREEN = None
+
+
+def look_matrix(job):
+    """every earlier quiz look of this channel (this Muse's and merged ones), newest first, as value numbers
+    (-1 = a value this version doesn't know: never counts as the same)"""
+    import numpy as np
+    looks = read_json(work_dir(job) / "quiz_looks.json", {}) or {}
+    me = jid(job)
+    rows = sorted(((v.get("t", 0), v) for k, v in looks.items() if k != me and isinstance(v, dict)),
+                  key=lambda tv: -float(tv[0] or 0))
+    M = np.full((len(rows), len(FX.LOOK_ORDER)), -1, np.int16)
+    for i, (_, v) in enumerate(rows):
+        d = FX.unpack(v)
+        for j, p in enumerate(FX.LOOK_ORDER):
+            M[i, j] = _VAL_INDEX[p].get(d.get(p), -1)
+    return M
+
+
+def _vec(r):
+    import numpy as np
+    return np.array([_VAL_INDEX[p].get(r.get(p), -2) for p in FX.LOOK_ORDER], np.int16)
+
+
+def _screen_mask():
+    import numpy as np
+    global _IS_SCREEN
+    if _IS_SCREEN is None:
+        _IS_SCREEN = np.array([p in FX.SCREEN_POOLS for p in FX.LOOK_ORDER], bool)
+    return _IS_SCREEN
+
+
+def _penalty(s_scr, s_all):
+    """per earlier video: how far over the rules a look is (0 = fine). Rows are newest first."""
+    import numpy as np
+    pen = 3 * np.maximum(0, s_scr - FX.EVER_SCREEN_MAX) + np.maximum(0, s_all - FX.EVER_ALL_MAX)
+    n = min(FX.RECENT_N, len(s_scr))
+    if n:
+        pen[:n] += 3 * np.maximum(0, s_scr[:n] - FX.RECENT_SCREEN_MAX) + np.maximum(0, s_all[:n] - FX.RECENT_ALL_MAX)
+    return pen
+
+
+def look_search(r, M, fixed, script, rnd, sweeps=6):
+    """coordinate descent: for each pool not forced in Notes (random order), try every value and keep the one that
+    breaks the look rules least; up to `sweeps` rounds, stop at 0. Changes r in place, returns the penalty."""
+    import numpy as np
+    if not len(M):
+        return 0
+    scr = _screen_mask()
+    v = _vec(r)
+    eq = M == v[None, :]
+    s_scr = eq[:, scr].sum(1).astype(np.int32)
+    s_all = eq.sum(1).astype(np.int32)
+    total = int(_penalty(s_scr, s_all).sum())
+    free = [j for j, p in enumerate(FX.LOOK_ORDER) if p not in fixed]
+    for _ in range(sweeps):
+        if total == 0:
+            break
+        changed = False
+        rnd.shuffle(free)
+        for j in free:
+            p = FX.LOOK_ORDER[j]
+            e = eq[:, j].astype(np.int32)
+            isc = int(scr[j])
+            sc0, sa0 = s_scr - e * isc, s_all - e
+            f0 = _penalty(sc0, sa0)
+            delta = _penalty(sc0 + isc, sa0 + 1) - f0
+            col = M[:, j]
+            ok = col >= 0
+            costs = np.bincount(col[ok], weights=delta[ok], minlength=len(FX.POOLS[p]))
+            allowed = [_VAL_INDEX[p][x] for x in FX.pool_values(p, script)]
+            c = costs[allowed]
+            low = c.min()
+            cands = [allowed[i] for i in np.flatnonzero(c == low)]
+            pick = int(v[j]) if int(v[j]) in cands else rnd.choice(cands)
+            if pick != int(v[j]):
+                v[j] = pick
+                r[p] = FX.POOLS[p][pick]
+                changed = True
+            ne = (col == v[j]).astype(np.int32)
+            s_scr, s_all = sc0 + ne * isc, sa0 + ne
+            eq[:, j] = ne.astype(bool)
+            total = int((f0 + delta * ne).sum())
+            if total == 0:
+                break
+        if not changed:
+            break
+    return total
+
+
+def look_check(r, M):
+    """how close the chosen look is to the closest earlier video, and how many look rules it breaks"""
+    import numpy as np
+    if not len(M):
+        return {"ever_screen": 0, "ever_all": 0, "recent_screen": 0, "recent_all": 0, "videos_compared": 0,
+                "rules_broken": 0}
+    eq = M == _vec(r)[None, :]
+    s_scr, s_all = eq[:, _screen_mask()].sum(1), eq.sum(1)
+    n = min(FX.RECENT_N, len(M))
+    broken = int(((s_scr > FX.EVER_SCREEN_MAX) | (s_all > FX.EVER_ALL_MAX)).sum()
+                 + ((s_scr[:n] > FX.RECENT_SCREEN_MAX) | (s_all[:n] > FX.RECENT_ALL_MAX)).sum())
+    return {"ever_screen": int(s_scr.max()), "ever_all": int(s_all.max()), "recent_screen": int(s_scr[:n].max()),
+            "recent_all": int(s_all[:n].max()), "videos_compared": int(len(M)), "rules_broken": broken}
+
+
 def make_recipe(job, notes, language, title=""):
     forced = FX.parse_notes(notes)
     language = forced.get("lang") or language or "en"
     L = FX.lang(language)
-    seed = int(hashlib.md5(jid(job).encode()).hexdigest()[:8], 16)
-    looks = read_json(work_dir(job) / "quiz_looks.json", {}) or {}
-    recent = [v["recipe"] for k, v in sorted(looks.items(), key=lambda kv: -kv[1].get("t", 0)) if k != jid(job)][:LOOKS_KEEP]
-    tries = 0
-    while True:
-        r = FX.draw(seed + 7919 * tries, L["script"], forced)
-        worst = max([FX.overlap(r, x) for x in recent] or [0])
-        if worst <= FX.POOL_LIMIT or tries >= 60:
+    seed = job_seed(job, 8)            # salted per Muse install (common.channel_salt)
+    M = look_matrix(job)
+    fixed = {k for k in FX.POOLS if forced.get(k) and forced[k] != "random"}
+    best, best_pen = None, None
+    for start in range(40):            # fresh starts, each improved by look_search, until one breaks no rule; keep the best
+        cand = FX.draw(seed + 7919 * start, L["script"], forced)
+        pen = look_search(cand, M, fixed, L["script"], random.Random(seed + start), sweeps=8)
+        if best is None or pen < best_pen:
+            best, best_pen = cand, pen
+        if pen == 0:
             break
-        tries += 1
+    r = best
+    check = look_check(r, M)
+    if check["rules_broken"]:
+        log(f"quiz look: {check['rules_broken']} look rules broken (Notes force {len(fixed)} options)")
     pics = forced.get("pictures", "every")
     if pics not in ("every", "half", "off"):
         raise StepError("quiz_recipe", "pictures must be every, half or off", retry=False)
@@ -106,8 +218,7 @@ def make_recipe(job, notes, language, title=""):
     elif spec.get("questions") and spec.get("minutes") and not str(forced.get("think", "")).isdigit():
         # '95 Questions (30-Minute Quiz)': the answer time is what makes both numbers true
         r["think"] = int(max(4, min(10, round((spec["minutes"] * 60 - 30) / spec["questions"] - 13.5))))
-    r.update(language=language, pictures=pics, closest_recent=worst, redraws=tries, notes=notes or "", title=title or "",
-             title_spec=spec)
+    r.update(language=language, pictures=pics, look_check=check, notes=notes or "", title=title or "", title_spec=spec)
     write_json(Path(job) / "quiz_recipe.json", r)
     return r
 
@@ -123,7 +234,7 @@ def cmd_recipe(a):
     else:
         r = make_recipe(job, a.notes, want_lang, a.title)
     out = {"recipe": {k: r[k] for k in FX.POOLS}, "think": r["think"], "language": r["language"], "pictures": r["pictures"],
-           "closest_recent_video_shares": r.get("closest_recent", 0), "title_promises": r.get("title_spec", {})}
+           "look_check": r.get("look_check", {}), "title_promises": r.get("title_spec", {})}
     spec = r.get("title_spec") or {}
     minutes = spec.get("minutes") or a.minutes
     if spec.get("questions"):
@@ -538,10 +649,12 @@ class Screens:
         import numpy as np
         self.np = np
         self.job, self.r, self.fz = Path(job), r, fz
-        self.pal = FX.PALETTES[r["palette"]]
+        self.pal = FX.tint(FX.PALETTES[r["palette"]], r.get("hue", 0))
+        r["_pal"] = self.pal              # FX.card outlines use the tinted palette too (not saved)
         self.L = FX.lang(r["language"])
         self.fs = FX.FONT_SETS[r["fonts"]]
-        self.bg = FX.background(r)
+        self.bg = FX.background(r, self.pal)
+        self._qbg = {}
         self.total = fz["total"]
         self.logo = None
         if logo and Path(logo).exists():
@@ -636,6 +749,26 @@ class Screens:
         f = FX.font(self.fs[0], 34)
         txt = f"{self.L['ui']['question']} {n} / {self.total}"
         rd = self.fz["rounds"][q["round"]]["name"] if len(self.fz["rounds"]) > 1 else ""
+        if r["header"] == "badge":     # a big number badge top left, "/ total" beside it, nothing on the right
+            fb = FX.font(self.fs[0], 52)
+            num = str(n)
+            bw = max(84, int(d.textlength(num, font=fb)) + 40)
+            d.rounded_rectangle((94, 18, 100 + bw + 6, 108), 26, fill=(255, 255, 255, 255))
+            d.rounded_rectangle((100, 24, 100 + bw, 102), 22, fill=FX.hexrgb(pal["accent"]))
+            d.text((100 + bw / 2, 63), num, font=fb, fill=FX.hexrgb(pal["atext"]), anchor="mm")
+            ft = FX.font(self.fs[0], 38)
+            tot = f"/ {self.total}"
+            d.text((100 + bw + 22, 66), tot, font=ft, fill=head, anchor="lm")
+            x_after = 100 + bw + 22 + d.textlength(tot, font=ft) + 30
+            if rd:
+                fr = FX.font(self.fs[0], 30)
+                w = d.textlength(rd.upper(), font=fr) + 44
+                d.rounded_rectangle((x_after, 38, x_after + w, 88), 25, fill=FX.hexrgb(pal["accent"]))
+                d.text((x_after + w / 2, 63), rd.upper(), font=fr, fill=FX.hexrgb(pal["atext"]), anchor="mm")
+                x_after += w + 30
+            if self.logo is not None:
+                img.alpha_composite(self.logo, (int(x_after), 63 - self.logo.height // 2))
+            return
         if r["header"] == "pill":
             w = d.textlength(txt, font=f) + 56
             d.rounded_rectangle((1820 - w, 34, 1820, 92), 29, fill=FX.hexrgb(pal["accent"]))
@@ -681,6 +814,15 @@ class Screens:
             FX.card(img, (x0 + 6, y0 + 6, x1 - 6, y1 - 6), (0, 0, 0, 0), {"card": "soft_shadow", "palette": self.r["palette"]})
             img.alpha_composite(card, (x0 + (w - card.width) // 2, y0 + (h - card.height) // 2))
             return
+        if fr == "sticker":       # photo inset 12 px, radius 18, in a white rounded card with a drop shadow
+            FX.card(img, box, (255, 255, 255, 255), {"card": "round_shadow", "palette": self.r["palette"]})
+            m = 12
+            ph = ImageOps.fit(src, (w - 2 * m, h - 2 * m), Image.LANCZOS).convert("RGBA")
+            mask = Image.new("L", ph.size, 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, ph.width - 1, ph.height - 1), 18, fill=255)
+            ph.putalpha(mask)
+            img.alpha_composite(ph, (x0 + m, y0 + m))
+            return
         ph = ImageOps.fit(src, (w, h), Image.LANCZOS).convert("RGBA")
         rad = {"rounded": 26, "plain": 0, "border": 18}[fr]
         mask = Image.new("L", (w, h), 0)
@@ -700,6 +842,7 @@ class Screens:
         lb = (pad, pad, pad + x1 - x0, pad + y1 - y0)
         pal, r = self.pal, self.r
         fill, tcol, outline, glow = FX.hexrgb(pal["card"]), FX.hexrgb(pal["ctext"]), None, None
+        cross = r["reveal"] == "cross"
         if state == "good":
             if r["reveal"] == "outline":
                 outline, glow = FX.hexrgb(pal["good"]), FX.hexrgb(pal["good"], 170)
@@ -711,7 +854,7 @@ class Screens:
             ImageDraw.Draw(im).rounded_rectangle(lb, rad, outline=FX.hexrgb(pal["good"]), width=9)
         tx = FX.label(im, k, lb, r, self.L["letters"], state, pal, filled=not (state == "good" and r["reveal"] == "outline"))
         d = ImageDraw.Draw(im)
-        right = lb[2] - (80 if state == "good" else 26)
+        right = lb[2] - (80 if state == "good" or cross else 26)
         f, lines, lh = FX.fit(d, q["options"][k], self.fs[2], right - tx, lb[3] - lb[1] - 20, 58, 26, max_lines=2)
         FX.draw_lines(d, lines, f, lh, 0, (lb[1] + lb[3]) / 2, tcol, x_left=tx)
         if state == "good" and r["reveal"] != "stamp":
@@ -721,6 +864,14 @@ class Screens:
         if state == "dim":
             a = im.getchannel("A").point(lambda v: int(v * 0.42))
             im.putalpha(a)
+            if cross:              # a red circle with a white X on every wrong answer (drawn after the dimming)
+                d = ImageDraw.Draw(im)
+                cx, cy = lb[2] - 46, (lb[1] + lb[3]) / 2
+                rr = min(28, (lb[3] - lb[1]) / 2 - 8)
+                d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(229, 57, 53, 255), outline=(255, 255, 255, 255), width=3)
+                q_ = rr * 0.45
+                d.line([(cx - q_, cy - q_), (cx + q_, cy + q_)], fill=(255, 255, 255, 255), width=6)
+                d.line([(cx - q_, cy + q_), (cx + q_, cy - q_)], fill=(255, 255, 255, 255), width=6)
         return im, x0 - pad, y0 - pad
 
     def stamp_patch(self, size):
@@ -753,10 +904,26 @@ class Screens:
         return im, x0, y0
 
     # ---------------------------------------------------------------- screens
-    def bg_arr(self):
+    def bg_arr(self, bg=None):
+        if bg is not None and bg is not self.bg:
+            return self.arr(bg)
         if not hasattr(self, "_bga"):
             self._bga = self.arr(self.bg)
         return self._bga
+
+    def bg_for(self, q):
+        """bg_shift=per_question: question n gets background copy (n-1) % count (same layout, a new colour)"""
+        if self.r.get("bg_shift", "off") != "per_question":
+            return self.bg
+        if "pals" not in self._qbg:
+            self._qbg["pals"] = FX.question_palettes(self.pal)
+        pals = self._qbg["pals"]
+        i = (q["n"] - 1) % len(pals)
+        if i == 0:
+            return self.bg
+        if i not in self._qbg:
+            self._qbg[i] = FX.background(self.r, pals[i])
+        return self._qbg[i]
 
     def arr(self, img):
         return self.np.ascontiguousarray(self.np.asarray(img.convert("RGB")))
@@ -765,7 +932,8 @@ class Screens:
         """-> dict of numpy frames and patches for one question"""
         from PIL import ImageDraw
         g = self.geom(q)
-        base = self.bg.copy()
+        qbg = self.bg_for(q)
+        base = qbg.copy()
         self.header(base, q)
         FX.card(base, g["q"], FX.hexrgb(self.pal["qcard"]), self.r)
         d = ImageDraw.Draw(base)
@@ -793,10 +961,10 @@ class Screens:
         rev_fact.alpha_composite(fim, (fx, fy))
         gb = g["opts"][good_k]
         A = {"base": self.arr(base), "full": self.arr(full), "rev_fact": self.arr(rev_fact)}
-        bga = self.bg_arr()
+        bga = self.bg_arr(qbg)
         m = (A["base"] == bga).all(2) & (A["full"] == bga).all(2) & (A["rev_fact"] == bga).all(2)
-        if self.r["timer"] == "bar":
-            bx, by, bw, bh = g["bar"]; m[max(0, by - 40):by + bh + 40, max(0, bx - 20):bx + bw + 120] = False
+        if self.r["timer"] in ("bar", "traffic"):
+            bx, by, bw, bh = g["bar"]; m[max(0, by - 60):by + bh + 60, max(0, bx - 40):bx + bw + 150] = False
         else:
             _, cx, cy, sz = g["timer"]; m[max(0, cy - sz):cy + sz, max(0, cx - sz):cx + sz] = False
         zoom = None
@@ -806,8 +974,11 @@ class Screens:
             w, h = x1 - x0, y1 - y0
             src = Image.open(self.job / "media" / f"q{q['n']:03d}.png").convert("RGB")
             big = self.np.asarray(ImageOps.fit(src, (int(w * 1.12), int(h * 1.12)), Image.LANCZOS))
-            rad = {"rounded": 26, "plain": 0, "border": 18}[self.r["frame"]]
+            rad = {"rounded": 26, "plain": 0, "border": 18, "sticker": 18}[self.r["frame"]]
             inset = 5 if self.r["frame"] == "border" else 0
+            if self.r["frame"] == "sticker":          # the photo sits 12 px inside its white card
+                x0, y0, w, h, inset = x0 + 12, y0 + 12, w - 24, h - 24, 0
+                big = self.np.asarray(ImageOps.fit(src, (int(w * 1.12), int(h * 1.12)), Image.LANCZOS))
             mk = Image.new("L", (w, h), 0)
             ImageDraw.Draw(mk).rounded_rectangle((inset, inset, w - 1 - inset, h - 1 - inset), rad, fill=255)
             zoom = {"big": big, "a": (self.np.asarray(mk).astype(self.np.float32) / 255)[..., None], "box": (x0, y0, w, h)}
@@ -888,13 +1059,67 @@ def blend(a, b, t):
         return (a.astype(np.float32) * (1 - t) + b.astype(np.float32) * t).astype(np.uint8)
 
 
-def change(prev, new, kind, k, n):
-    """frame k of n of a screen change from prev to new"""
+_DRIP = {}
+
+
+def drip_profile():
+    """per-column drip lengths (fixed): two sine waves plus 16 half-ellipse drops, 0..max"""
+    import numpy as np
+    if "p" not in _DRIP:
+        x = np.arange(W, dtype=np.float32)
+        p = 22 * np.sin(x / 97.0) + 14 * np.sin(x / 37.0 + 1.3)
+        rnd = random.Random(1717)
+        for _ in range(16):
+            cx, hw, ln = rnd.uniform(0, W), rnd.uniform(14, 36), rnd.uniform(60, 170)
+            u = (x - cx) / hw
+            p += np.where(np.abs(u) < 1, ln * np.sqrt(np.clip(1 - u * u, 0, 1)), 0)
+        p -= p.min()
+        _DRIP["p"] = p.astype(np.float32)
+    return _DRIP["p"]
+
+
+def change(prev, new, kind, k, n, col=None):
+    """frame k of n of a screen change from prev to new (col = the accent colour for drip / iris)"""
     import numpy as np
     t = (k + 1) / n
     e = 1 - (1 - t) ** 3
     if kind == "fade" or prev is None:
         return blend(prev if prev is not None else new, new, e)
+    if kind == "drip":         # a curtain in the accent colour pours down with drops, its top edge follows and uncovers
+        prof = drip_profile()
+        D = float(prof.max())
+        ease = lambda v: v * v * (3 - 2 * v)
+        e1 = ease(min(1.0, t / 0.62))
+        e2 = ease(max(0.0, (t - 0.38) / 0.62))
+        bottom = e1 * (H + D) - D + prof
+        top = e2 * (H + D) - D + 0.6 * prof
+        y = np.arange(H, dtype=np.float32)[:, None]
+        newm = y < top[None, :]
+        curm = (y < bottom[None, :]) & ~newm
+        c = np.array(col if col is not None else (255, 196, 0), np.uint8)
+        out = prev.copy()
+        out[curm] = c
+        out[newm] = new[newm]
+        return out
+    if kind == "iris":         # the new screen opens as a circle from the centre, ringed white and accent, over the old one
+        if "d" not in _DRIP:
+            yy, xx = np.mgrid[0:H, 0:W]
+            _DRIP["d"] = np.sqrt((xx - W / 2) ** 2 + (yy - H / 2) ** 2).astype(np.float32)
+        dist = _DRIP["d"]
+        rad = e * (math.hypot(W, H) / 2 + 24)
+        R = int(min(math.hypot(W, H) / 2 + 2, rad + 20))
+        x0, x1 = max(0, int(W / 2 - R)), min(W, int(W / 2 + R) + 1)
+        y0, y1 = max(0, int(H / 2 - R)), min(H, int(H / 2 + R) + 1)
+        dd = dist[y0:y1, x0:x1]
+        out = prev.copy()
+        reg = prev[y0:y1, x0:x1].astype(np.float32)
+        c = np.array(col if col is not None else (255, 196, 0), np.float32)
+        for edge, src in ((rad + 18, c), (rad + 12, np.array((255, 255, 255), np.float32)),
+                          (rad, new[y0:y1, x0:x1].astype(np.float32))):   # outermost first
+            a = np.clip(edge - dd + 0.5, 0, 1)[..., None]
+            reg = reg + (src - reg) * a
+        out[y0:y1, x0:x1] = reg.astype(np.uint8)
+        return out
     s = int(W * e)
     out = np.empty_like(new)
     if kind == "slide":
@@ -1046,6 +1271,7 @@ def cmd_render(a):
 
     cur_q = None
     timer_kind = r["timer"]
+    accent = FX.hexrgb(sc.pal["accent"])[:3]
     for s in pl["segments"]:
         nf = s["f1"] - s["f0"]
         if nf <= 0:
@@ -1054,22 +1280,22 @@ def cmd_render(a):
         if typ in ("intro", "round", "outro"):
             scr = sc.title_card(typ, s.get("round"))
             ctx.update(mask=(scr == sc.bg_arr()).all(2).astype(np.float32), zoom=None, burst=None)
-            k = min(TRANS, nf)
+            k = min(TRANS_LONG if r["transition"] in ("drip", "iris") else TRANS, nf)
             prev = last[0]
             for i in range(k):
-                emit(change(prev, scr, r["transition"], i, k))
+                emit(change(prev, scr, r["transition"], i, k, accent))
             emit(scr, nf - k)
             continue
         q = qmap[s["n"]]
         if typ == "read":
             cur_q = sc.question(q)
             base = cur_q["base"]
-            k = min(TRANS, nf)
+            k = min(TRANS_LONG if r["transition"] in ("drip", "iris") else TRANS, nf)
             prev = last[0]
             ctx.update(mask=cur_q["mask"], zoom=cur_q["zoom"], z0=s["f0"] + k, zlen=qframes[q["n"]] - k, burst=None,
                        no_zoom=True)
             for i in range(k):
-                emit(change(prev, base, r["transition"], i, k))
+                emit(change(prev, base, r["transition"], i, k, accent))
             ctx["no_zoom"] = False
             cur = base.copy()
             pops = [int(round(t * FPS)) for t in s["appear"]]
@@ -1106,18 +1332,21 @@ def cmd_render(a):
                 f_in = 0 if secs != sec_prev else f_in + 1
                 sec_prev = secs
                 pu = round(pulse_of(f_in), 3)
-                if timer_kind == "bar":
+                if timer_kind in ("bar", "traffic"):
                     bx, by, bw, bh = g["bar"]
                     key = (round(left * bw), secs, pu)
                     if key != last_key:
                         fr[:] = full
-                        patch = np.asarray(FX.timer_patch("bar", left, secs, sc.pal, (bw, bh)))
-                        blit(fr, patch, bx, by)
+                        patch = np.asarray(FX.timer_patch(timer_kind, left, secs, sc.pal, (bw, bh)))
+                        if timer_kind == "traffic":      # the patch is padded by the bar height on every side
+                            blit(fr, patch, bx - bh, by - bh)
+                        else:
+                            blit(fr, patch, bx, by)
                         fnum = FX.font(("Inter.ttf", "Black"), int(40 * pu))
                         from PIL import Image, ImageDraw
                         lab = Image.new("RGBA", (110, 70), (0, 0, 0, 0))
                         ImageDraw.Draw(lab).text((45, 35), str(secs), font=fnum, fill=FX.hexrgb(sc.pal["head"]), anchor="mm")
-                        blit(fr, np.asarray(lab), bx + bw + 14, by + bh / 2 - 35)
+                        blit(fr, np.asarray(lab), bx + bw + 14 + (16 if timer_kind == "traffic" else 0), by + bh / 2 - 35)
                         last_key = key
                 else:
                     _, cx, cy, size = g["timer"]
@@ -1136,7 +1365,7 @@ def cmd_render(a):
             k = min(9, nf)
             for i in range(k):
                 fr = blend(prev, rev, (i + 1) / k)
-                if r["reveal"] == "pop":
+                if r["reveal"] in ("pop", "cross"):
                     gim, gx, gy = cur_q["good"]
                     sc_ = 1 + 0.07 * math.sin(math.pi * (i + 1) / k)
                     from PIL import Image
@@ -1197,9 +1426,7 @@ def record(job, r, fz):
         led[sig_of(q)] = {"job": me, "t": now, "a": q["options"][q["answer"]][:60]}
     write_json(wd / "quiz_ledger.json", led)
     looks = read_json(wd / "quiz_looks.json", {}) or {}
-    looks[me] = {"t": now, "recipe": {k: r[k] for k in FX.POOLS}}
-    if len(looks) > 400:
-        looks = dict(sorted(looks.items(), key=lambda kv: -kv[1]["t"])[:400])
+    looks[me] = {"t": now, "v": FX.pack(r)}       # every video, never trimmed (about 180 bytes a video)
     write_json(wd / "quiz_looks.json", looks)
 
 

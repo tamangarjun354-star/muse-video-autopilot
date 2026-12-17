@@ -1,18 +1,24 @@
 """The look, sound and spoken words of the `quiz` style (17 Dec 2026), drawn per video so 10,000 quiz videos don't
 look or sound like one template.
 
-Every pool below is picked once per video from its ID (seeded), saved in quiz_recipe.json and kept on a re-render.
-quiz.py redraws a recipe while it shares more than POOL_LIMIT picks with one of the last 40 quiz videos made on this
-computer ($WORK/quiz_looks.json), so two videos in a row never look alike.
+Every pool below is picked once per video (seeded with this Muse's salt + the job name), saved in quiz_recipe.json
+and kept on a re-render. quiz.py checks it against EVERY earlier quiz look of the channel ($WORK/quiz_looks.json,
+never trimmed; other Muses' looks merged in by history.py) and improves it until no look rule below is broken, so
+video 10,000 never looks like video 3. Each palette is also turned by a random hue per video.
 
-  palette     100 colour sets          bg          10 background patterns     layout      5 screen layouts
-  card        12 option-card shapes   label       4 answer-label styles       fonts       10 type sets (3 for Hindi)
-  timer       6 countdown styles      reveal      4 answer reveals            header      4 progress styles
-  transition  3 question changes      intro       3 title-card styles         frame       4 picture frames
+  palette     100 colour sets          bg          11 background patterns     layout      5 screen layouts
+  card        16 option-card shapes   label       4 answer-label styles       fonts       13 type sets (4 for Hindi)
+  timer       7 countdown styles      reveal      5 answer reveals            header      5 progress styles
+  transition  5 question changes      intro       3 title-card styles         frame       5 picture frames
   tick        4 tick sounds           chime       3 answer sounds             music       5 music moods (made new)
   pic_look    8 picture looks         voice text  several ways to say every line, chosen per question
-  ambient     5 moving backgrounds    zoom        4 picture zooms             sparkle     4 right-answer bursts
-  vignette    2
+  ambient     6 moving backgrounds    zoom        4 picture zooms             sparkle     4 right-answer bursts
+  vignette    2                       bg_shift    2 (per_question: a new background colour for every question)
+
+v2 (17 Dec 2026), from the most-watched quiz videos: sticker cards and photo frames, a traffic-light timer bar,
+a red-X reveal, a big number badge, ? ! * wallpaper, round friendly type (Fredoka, Lilita One, Baloo 2), a dripping
+curtain or a ringed circle opening between questions, a new background colour per question. New values are added at the END of their pools
+and bg_shift is the last pool: never reorder, so older recipes keep drawing and rendering exactly as before.
 
 Options a row can force (Notes: "quiz: layout=flank; timer=bar; palette=ocean; music=keys; think=7; ..."):
 any pool name above with one of its values, or `random`.
@@ -147,35 +153,43 @@ FONT_SETS = {
     "hind": [("Hind-Bold.ttf", None), ("Hind-Bold.ttf", None), ("Hind-SemiBold.ttf", None)],
     "mukta": [("Mukta-ExtraBold.ttf", None), ("Hind-Bold.ttf", None), ("Hind-SemiBold.ttf", None)],
     "kalam": [("Kalam-Bold.ttf", None), ("Hind-Bold.ttf", None), ("Hind-SemiBold.ttf", None)],
+    # v2 (17 Dec 2026): the round, friendly type of the most-watched quiz channels
+    "fredoka": [("Fredoka.ttf", "Bold"), ("Fredoka.ttf", "SemiBold"), ("Fredoka.ttf", "Medium")],
+    "lilita": [("LilitaOne-Regular.ttf", None), ("Fredoka.ttf", "SemiBold"), ("Fredoka.ttf", "Medium")],
+    "baloo": [("Baloo2.ttf", "ExtraBold"), ("Baloo2.ttf", "Bold"), ("Baloo2.ttf", "SemiBold")],      # Latin + Devanagari
 }
 FONTS_FOR = {
-    "latin": ["montserrat", "inter", "oswald", "condensed", "playfair", "merri", "archivo", "anton", "grotesk", "dmserif"],
+    "latin": ["montserrat", "inter", "oswald", "condensed", "playfair", "merri", "archivo", "anton", "grotesk", "dmserif",
+              "fredoka", "lilita", "baloo"],
     "cyrillic": ["montserrat", "inter", "oswald", "condensed", "playfair", "merri"],
-    "devanagari": ["hind", "mukta", "kalam"],
+    "devanagari": ["hind", "mukta", "kalam", "baloo"],
 }
 
 POOLS = {
     "palette": list(PALETTES),            # 100 colour sets
-    "bg": ["plain", "dots", "stars", "stripes", "blobs", "grid", "rays", "waves", "confetti", "rings"],
+    "bg": ["plain", "dots", "stars", "stripes", "blobs", "grid", "rays", "waves", "confetti", "rings", "icons"],
     "layout": ["grid", "flank", "side", "top_pic", "list"],
-    "card": [f"{s}_{d}" for s in ("round", "pill", "soft", "sharp") for d in ("shadow", "outline", "flat")],
+    "card": [f"{s}_{d}" for s in ("round", "pill", "soft", "sharp") for d in ("shadow", "outline", "flat")]
+            + [f"{s}_sticker" for s in ("round", "pill", "soft", "sharp")],
     "label": ["circle", "square", "plain", "number"],
     "fonts": list(FONT_SETS),
-    "timer": ["ring", "bar", "pie", "dots", "number", "segments"],
-    "reveal": ["fill", "outline", "stamp", "pop"],
-    "header": ["bar", "dots", "pill", "minimal"],
-    "transition": ["fade", "slide", "wipe"],
+    "timer": ["ring", "bar", "pie", "dots", "number", "segments", "traffic"],
+    "reveal": ["fill", "outline", "stamp", "pop", "cross"],
+    "header": ["bar", "dots", "pill", "minimal", "badge"],
+    "transition": ["fade", "slide", "wipe", "drip", "iris"],
     "intro": ["center", "stripe", "boxed"],
-    "frame": ["rounded", "polaroid", "plain", "border"],
+    "frame": ["rounded", "polaroid", "plain", "border", "sticker"],
     "tick": ["wood", "click", "beep", "soft"],
     "chime": ["bell", "marimba", "rise"],
     "music": ["pluck", "mallet", "keys", "lofi", "bounce"],
     "pic_look": ["flat_vector", "watercolor", "paper_cut", "digital_paint", "vintage_poster", "photo", "clay", "pencil"],
     # light effects (17 Dec 2026): soft, never busy
-    "ambient": ["particles", "bokeh", "twinkle", "rise", "none"],
+    "ambient": ["particles", "bokeh", "twinkle", "rise", "none", "snow"],
     "zoom": ["slow_in", "in_left", "in_right", "off"],
     "sparkle": ["sparkle", "confetti", "ring", "none"],
     "vignette": ["soft", "off"],
+    # v2: a new background colour for every question, as the top channels do (added last: older recipes keep theirs)
+    "bg_shift": ["per_question", "off"],
 }
 PIC_LOOKS = {
     "flat_vector": "clean flat vector illustration, bold simple shapes, smooth gradients",
@@ -189,7 +203,18 @@ PIC_LOOKS = {
 }
 PIC_TAIL = ("16:9 wide frame, one clear subject, uncluttered background. No text, no letters, no numbers, no signs, "
             "no logos, no watermark, no real or famous person's face.")
-POOL_LIMIT = 10         # a new recipe may share at most this many picks (of 20) with any of the last 40 quiz videos
+POOL_LIMIT = 10         # (old rule, kept for reference) picks a recipe may share with one of the last 40 videos
+
+# Every video different at 10,000-100,000 videos (17 Dec 2026). A new look is compared with EVERY earlier quiz look of
+# this channel (quiz_looks.json, never trimmed, other Muses' looks merged in by history.py), not only the last 40:
+#   ever:   at most EVER_SCREEN_MAX of the 10 SCREEN_POOLS (what a viewer sees first) and EVER_ALL_MAX of all pools
+#           the same as any earlier video;
+#   recent: at most RECENT_SCREEN_MAX screen picks and RECENT_ALL_MAX of all picks the same as any of the last
+#           RECENT_N videos.
+# quiz.look_search() finds such a look by coordinate descent (a few ms for 3,000 videos, ~1-15 s for 100,000).
+SCREEN_POOLS = ("palette", "bg", "layout", "card", "fonts", "timer", "header", "reveal", "transition", "frame")
+EVER_SCREEN_MAX, EVER_ALL_MAX = 6, 12
+RECENT_N, RECENT_SCREEN_MAX, RECENT_ALL_MAX = 40, 4, 8
 THINK_CHOICES = [5, 6, 7, 8]
 
 # ------------------------------------------------------------------------------------------------ languages
@@ -255,19 +280,27 @@ def parse_notes(notes):
     return out
 
 
+def pool_values(pool, script):
+    """the values a video in this script may use for a pool"""
+    return FONTS_FOR[script] if pool == "fonts" else POOLS[pool]
+
+
+def pick_pool(pool, rnd, script):
+    return rnd.choice(pool_values(pool, script))
+
+
 def draw(seed, script, forced):
     rnd = random.Random(seed)
     r = {}
-    for pool, items in POOLS.items():
-        if pool == "fonts":
-            items = FONTS_FOR[script]
+    for pool in POOLS:
+        items = pool_values(pool, script)
         want = forced.get(pool)
         if want and want != "random":
             if want not in items:
                 raise StepError("quiz_recipe", f"{pool}={want} is not one of: {', '.join(items)}", retry=False)
             r[pool] = want
         else:
-            r[pool] = rnd.choice(items)
+            r[pool] = pick_pool(pool, rnd, script)
     r["think"] = int(forced["think"]) if str(forced.get("think", "")).isdigit() else rnd.choice(THINK_CHOICES)
     if not 3 <= r["think"] <= 20:
         raise StepError("quiz_recipe", "think must be 3-20 seconds", retry=False)
@@ -275,7 +308,53 @@ def draw(seed, script, forced):
     r["music_seed"] = rnd.randrange(1 << 30)
     r["say_seed"] = rnd.randrange(1 << 30)
     r["shuffle_seed"] = rnd.randrange(1 << 30)
+    h = forced.get("hue", "")
+    if str(h).lstrip("-").isdigit():
+        r["hue"] = max(-30, min(30, int(h)))
+    else:
+        r["hue"] = rnd.randint(-14, 14)        # every palette turned a little: 100 sets become thousands of shades
     return r
+
+
+LOOK_ORDER = tuple(POOLS)
+
+
+def pack(r):
+    """a look as one short string ("v" in quiz_looks.json: about 180 bytes a video)"""
+    return "|".join(str(r.get(k, "")) for k in LOOK_ORDER)
+
+
+def unpack(entry):
+    """quiz_looks.json entry -> {pool: value}: the new {"v": "a|b|..."} or the old {"recipe": {...}}"""
+    if isinstance(entry, dict) and isinstance(entry.get("v"), str):
+        return dict(zip(LOOK_ORDER, entry["v"].split("|")))
+    if isinstance(entry, dict) and isinstance(entry.get("recipe"), dict):
+        return dict(entry["recipe"])
+    return {}
+
+
+def tint(pal, deg):
+    """the palette turned by deg degrees of hue (bg1, bg2, accent, qcard, card; greys stay), text re-checked"""
+    import colorsys
+    if not deg:
+        return dict(pal)
+
+    def turn(h):
+        r_, g_, b_, _ = hexrgb(h)
+        hh, ll, ss = colorsys.rgb_to_hls(r_ / 255, g_ / 255, b_ / 255)
+        if ss < 0.08:
+            return h
+        r2, g2, b2 = colorsys.hls_to_rgb((hh + deg / 360) % 1, ll, ss)
+        return "#%02x%02x%02x" % (int(round(r2 * 255)), int(round(g2 * 255)), int(round(b2 * 255)))
+    p = dict(pal)
+    for k in ("bg1", "bg2", "accent", "qcard", "card"):
+        p[k] = turn(p[k])
+    p["ctext"] = _readable(p["ctext"], p["card"])
+    p["qtext"] = _readable(p["qtext"], p["qcard"])
+    p["atext"] = _readable(p["atext"], p["accent"])
+    if min(_contrast(p["head"], p["bg1"]), _contrast(p["head"], p["bg2"])) < 3:
+        p["head"] = _readable(p["head"], p["bg1"]) if _contrast(p["head"], p["bg1"]) < 3 else _readable(p["head"], p["bg2"])
+    return p
 
 
 def overlap(a, b):
@@ -349,10 +428,11 @@ def draw_lines(d, lines, f, lh, cx, cy, fill, anchor="mm", x_left=None):
 
 
 # ------------------------------------------------------------------------------------------------ background
-def background(r):
+def background(r, pal=None):
+    import hashlib
     import numpy as np
     from PIL import Image, ImageDraw, ImageFilter
-    pal = PALETTES[r["palette"]]
+    pal = pal or PALETTES[r["palette"]]
     a, b = np.array(hexrgb(pal["bg1"])[:3], float), np.array(hexrgb(pal["bg2"])[:3], float)
     y = np.linspace(0, 1, H)[:, None, None]
     g = (a + (b - a) * y).astype(np.uint8)
@@ -361,7 +441,7 @@ def background(r):
     ink = (0, 0, 0) if light else (255, 255, 255)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    rnd = random.Random(hash(r["palette"] + r["bg"]) & 0xffff)
+    rnd = random.Random(int(hashlib.md5((r["palette"] + r["bg"]).encode()).hexdigest()[:8], 16))
     kind = r["bg"]
     if kind == "dots":
         for yy in range(30, H, 60):
@@ -401,6 +481,15 @@ def background(r):
             x, yy = rnd.randrange(W), rnd.randrange(H)
             ang, L = rnd.uniform(0, math.pi), rnd.randrange(10, 22)
             d.line([(x, yy), (x + L * math.cos(ang), yy + L * math.sin(ang))], fill=rnd.choice(cols) + (70,), width=5)
+    elif kind == "icons":      # faint tilted ? ! * glyphs on a loose grid (quiz-channel wallpaper)
+        f = font(("Fredoka.ttf", "Bold"), 110)
+        for gy in range(-40, H + 80, 230):
+            for gx in range(-40 + (gy // 230 % 2) * 130, W + 80, 260):
+                ch = rnd.choice("??!*")
+                g = Image.new("RGBA", (180, 180), (0, 0, 0, 0))
+                ImageDraw.Draw(g).text((90, 90), ch, font=f, fill=ink + (30,), anchor="mm")
+                g = g.rotate(rnd.uniform(-28, 28), resample=Image.BICUBIC)
+                lay.alpha_composite(g, (gx + rnd.randrange(-40, 40), gy + rnd.randrange(-30, 30)))
     elif kind == "rings":
         for _ in range(14):
             x, yy, s = rnd.randrange(W), rnd.randrange(H), rnd.randrange(40, 180)
@@ -414,6 +503,33 @@ def background(r):
         a[..., :3] *= k
         img = Image.fromarray(a.astype(np.uint8), "RGBA")
     return img
+
+
+def question_palettes(pal):
+    """bg_shift=per_question: the palette plus up to 5 copies whose background is turned in hue (same lightness and
+    saturation; greys stay grey), kept only while the header text and the accent still read on it"""
+    import colorsys
+    out = [pal]
+
+    def turn(h, deg):
+        r_, g_, b_, _ = hexrgb(h)
+        hh, ll, ss = colorsys.rgb_to_hls(r_ / 255, g_ / 255, b_ / 255)
+        if ss < 0.08:
+            return h
+        r2, g2, b2 = colorsys.hls_to_rgb((hh + deg / 360) % 1, ll, ss)
+        return "#%02x%02x%02x" % (int(r2 * 255), int(g2 * 255), int(b2 * 255))
+    base_head = min(_contrast(pal["head"], pal["bg1"]), _contrast(pal["head"], pal["bg2"]))
+    for deg in (55, 110, 165, 220, 290):
+        p = dict(pal, bg1=turn(pal["bg1"], deg), bg2=turn(pal["bg2"], deg))
+        if p["bg1"] == pal["bg1"] and p["bg2"] == pal["bg2"]:
+            continue
+        need = min(3.0, base_head)
+        if (_contrast(p["head"], p["bg1"]) >= need and _contrast(p["head"], p["bg2"]) >= need
+                and _contrast(p["accent"], p["bg1"]) >= 1.5):
+            out.append(p)
+        if len(out) == 6:
+            break
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ cards
@@ -431,17 +547,22 @@ def card(img, box, fill, r, outline=None, glow=None):
     rad, deco = card_geom(r, box)
     x0, y0, x1, y1 = [int(v) for v in box]
     pad = 40
-    if deco == "shadow" or glow:
+    edge = 9 if deco == "sticker" else 0       # sticker: a white edge round the card, like a cut-out sticker
+    if deco in ("shadow", "sticker") or glow:
         sh = Image.new("RGBA", (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), (0, 0, 0, 0))
-        ImageDraw.Draw(sh).rounded_rectangle((pad, pad + 10, pad + x1 - x0, pad + y1 - y0 + 10), rad,
-                                             fill=glow or (0, 0, 0, 105))
+        ImageDraw.Draw(sh).rounded_rectangle((pad - edge, pad + 10 - edge, pad + x1 - x0 + edge, pad + y1 - y0 + 10 + edge),
+                                             rad + edge, fill=glow or (0, 0, 0, 105))
         sh = sh.filter(ImageFilter.GaussianBlur(14))
         img.alpha_composite(sh, (x0 - pad, y0 - pad))
     d = ImageDraw.Draw(img)
+    if edge:
+        white = len(fill) >= 3 and min(fill[:3]) >= 240 and (len(fill) < 4 or fill[3] > 200)
+        d.rounded_rectangle((x0 - edge, y0 - edge, x1 + edge, y1 + edge), rad + edge, fill=(255, 255, 255, 255),
+                            outline=(170, 170, 180, 150) if white else None, width=2 if white else 0)
     ow = 0
     if deco == "outline":
         ow = 5
-        outline = outline or hexrgb(PALETTES[r["palette"]]["accent"])
+        outline = outline or hexrgb((r.get("_pal") or PALETTES[r["palette"]])["accent"])
     d.rounded_rectangle((x0, y0, x1, y1), rad, fill=fill, outline=outline, width=ow if outline else 0)
 
 
@@ -467,7 +588,7 @@ def label(img, k, box, r, letters, state, pal, filled=True):
     elif r["label"] in ("square", "number"):
         d.rounded_rectangle((cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2), 14, fill=fill)
     else:   # plain: a bold letter in the accent colour, no badge
-        ink = pal["accent"] if abs(lum(pal["accent"]) - lum(pal["card"])) > 70 else pal["ctext"]
+        ink = pal["accent"] if _contrast(pal["accent"], pal["card"]) >= 3 else pal["ctext"]   # 17 Dec: yellow on white was faint
         tcol = (hexrgb(pal["gtext"]) if filled else hexrgb(pal["good"])) if state == "good" else \
             hexrgb(ink, 130 if state == "dim" else 255)
         f = font(FONT_SETS["inter"][0] if r["fonts"] in FONTS_FOR["latin"] else FONT_SETS["montserrat"][0], int(s * 0.7))
@@ -484,6 +605,23 @@ def timer_patch(kind, frac, secs_left, pal, size, pulse=1.0):
     warn = (239, 68, 68, 255)
     col = acc if secs_left > 2 else warn
     track = (255, 255, 255, 70) if lum(pal["bg1"]) < 150 else (0, 0, 0, 50)
+    if kind == "traffic":      # green -> yellow -> red bar with a knob on its edge; padded by h on every side
+        w, h = size
+        P = h
+        im = Image.new("RGBA", ((w + 2 * P) * S, (h + 2 * P) * S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        x0, y0, x1, y1 = P * S, P * S, (P + w) * S, (P + h) * S
+        rim = 4 * S
+        d.rounded_rectangle((x0 - rim, y0 - rim, x1 + rim, y1 + rim), (h * S) // 2 + rim, fill=(255, 255, 255, 255))
+        d.rounded_rectangle((x0, y0, x1, y1), (h * S) // 2, fill=(40, 40, 52, 255))
+        tc = (34, 197, 94, 255) if frac > 0.5 else (250, 204, 21, 255) if frac > 0.25 else (239, 68, 68, 255)
+        xe = x0 + max(h * S, int(w * S * frac))
+        if frac > 0:
+            d.rounded_rectangle((x0, y0, xe, y1), (h * S) // 2, fill=tc)
+        kr = int(h * S * 0.95)
+        cy = (y0 + y1) // 2
+        d.ellipse((xe - kr, cy - kr, xe + kr, cy + kr), fill=(255, 255, 255, 255), outline=tc, width=max(3, kr // 3))
+        return im.resize(((w + 2 * P), (h + 2 * P)), Image.LANCZOS)
     if kind == "bar":
         w, h = size
         im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
@@ -731,6 +869,13 @@ class Ambient:
                 r = rnd.uniform(1.5, 3.5)
                 self.items.append(dict(x=rnd.uniform(0, W), y=rnd.uniform(0, H), vx=0, vy=0,
                                        sp=_sprite(r, ink, 200, 0.8), tw=rnd.uniform(0.4, 1.1), ph=rnd.uniform(0, 6.3)))
+        elif kind == "snow":       # a light snowfall: small, faint flakes, behind the cards only
+            flake = (255, 255, 255) if dark else (150, 162, 188)
+            for _ in range(rnd.randint(30, 44)):
+                r = rnd.uniform(1.8, 4.6)
+                fall = rnd.uniform(22, 55) * (0.75 + 0.5 * (r - 1.8) / 2.8)      # bigger flakes fall a bit faster
+                self.items.append(dict(x=rnd.uniform(0, W), y=rnd.uniform(0, H), vx=rnd.uniform(-6, 6), vy=fall,
+                                       sp=_sprite(r, flake, rnd.randrange(80, 150), 1.1), tw=0, wob=rnd.uniform(0, 6.3)))
         elif kind == "rise":
             for _ in range(32):
                 r = rnd.uniform(3, 9)

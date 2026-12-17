@@ -77,6 +77,7 @@ Reference files: read them when you reach their step.
 6. `netcheck.py --quick` (20 s, nobody needs to click): its `blocked_sites` go to the Dashboard's `Needs you` as "approve <sites>: say 'run netcheck' while you're here", and fetch_media.py leaves those search sources out of this run from the start (so no card sits unanswered at night). It never stops the run; only a blocked essential site (ai33.pro, googleapis) is a problem, and then the step that needs it fails as usual.
 7. `selftest.py`: if it fails, log the reason, write it to the Dashboard ("stopped: …"), clear the lock, and stop.
 8. **Relay check** (any row `RUNNING` with `Step` = `upload: waiting for PC relay`): see "Relay check" below.
+8b. **Shared history** (only when `Settings.shared_history_folder` is set: several Muse accounts making videos for one channel): download every `history_*.json` in that Drive folder into `$WORK/shared_in/` (replace what is there), then `python3 $SKILL_DIR/scripts/history.py merge --work $WORK --in $WORK/shared_in/*.json`. Log its `installs` and `videos_added`. If the folder can't be read, log it and go on (never stop the run for it).
 9. If `sfx_source` = `ai33` and `$WORK/sfx_ai33/` has fewer than 12 sounds, run `ai33.py sfx-library` once.
 10. **Dashboard:** fill the `Dashboard` tab (format in sheet_schema.json): run status, queue, counts, what needs the user, recent problems, version, credits. If the selftest reports `stock_keys` empty, `Needs you` says: "add your free Pexels and Pixabay keys (say 'set up the Pexels and Pixabay keys'): without them videos use photos only", and every row's `visuals` log line repeats it.
 
@@ -115,7 +116,7 @@ Resolve per row (row value → Settings default): style (`documentary`, or `folk
    3. `Status` stays `RUNNING`, `Step` = `upload: waiting for PC relay`, `Notes` += "full <size> MB video: pieces uploaded, the PC joins them", Log it. Delete the local `out/relay/video.mp4.part*` (keep `relay.json` and `out/video.mp4`). Go on with the next row; the relay check finishes this one.
    A piece that fails 3 times → use 1-3 above instead (log why).
 
-10. **done**: `Status`=`DONE`, clear `Step`/`Error`, fill `Video Link`, `Folder Link`, `Script File`, `Duration` (mm:ss), `Updated At`. Delete `media/`, `render/` and `candidates/` in the job folder (keep the rest 7 days).
+10. **done**: `Status`=`DONE`, clear `Step`/`Error`, fill `Video Link`, `Folder Link`, `Script File`, `Duration` (mm:ss), `Updated At`. Delete `media/`, `render/` and `candidates/` in the job folder (keep the rest 7 days). If `Settings.shared_history_folder` is set: `python3 $SKILL_DIR/scripts/history.py export --work $WORK --out $WORK/history_<first 8 characters of $WORK/channel_salt.txt>.json` and upload that file to the folder, replacing this Muse's earlier one (same name). A failed upload is logged and retried after the next video; it never fails the row.
 
 ### Relay check
 For each row `RUNNING` with `Step` = `upload: waiting for PC relay` (at the start of every run, and at the end, see R5):
