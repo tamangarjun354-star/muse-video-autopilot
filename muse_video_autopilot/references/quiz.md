@@ -53,7 +53,7 @@ video 500 could look like video 3. Now:
 | `lang` | `en` · `es` · `hi` · `ru` (blank: Settings `language`, else `en`) |
 | `palette` `bg` `layout` `card` `label` `fonts` `timer` `reveal` `header` `transition` `intro` `frame` `tick` `chime` `music` `pic_look` | `random` (default) or one of the names listed in `scripts/quiz_fx.py` (100 colour sets, e.g. `teal_night`, `rose_pastel`, `midnight`). Every option you force makes it harder to keep the look rules above |
 | `hue` | a number -30..30: how far the palette is turned (default random -14..14) |
-| `ambient` | light moving background: `particles` · `bokeh` · `twinkle` · `rise` · `none` (random) |
+| `ambient` | light moving background: `particles` · `bokeh` · `twinkle` · `rise` · `snow` (small faint flakes falling, only behind the cards) · `none` (random) |
 | `zoom` | slow picture zoom: `slow_in` · `in_left` · `in_right` · `off` (random) |
 | `sparkle` | on the right answer: `sparkle` · `confetti` · `ring` · `none` (random) |
 | `vignette` | `soft` (corners 18 % darker) · `off` (random) |

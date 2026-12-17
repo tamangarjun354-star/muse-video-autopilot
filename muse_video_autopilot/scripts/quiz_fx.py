@@ -12,7 +12,7 @@ video 10,000 never looks like video 3. Each palette is also turned by a random h
   transition  5 question changes      intro       3 title-card styles         frame       5 picture frames
   tick        4 tick sounds           chime       3 answer sounds             music       5 music moods (made new)
   pic_look    8 picture looks         voice text  several ways to say every line, chosen per question
-  ambient     5 moving backgrounds    zoom        4 picture zooms             sparkle     4 right-answer bursts
+  ambient     6 moving backgrounds    zoom        4 picture zooms             sparkle     4 right-answer bursts
   vignette    2                       bg_shift    2 (per_question: a new background colour for every question)
 
 v2 (17 Dec 2026), from the most-watched quiz videos: sticker cards and photo frames, a traffic-light timer bar,
@@ -184,7 +184,7 @@ POOLS = {
     "music": ["pluck", "mallet", "keys", "lofi", "bounce"],
     "pic_look": ["flat_vector", "watercolor", "paper_cut", "digital_paint", "vintage_poster", "photo", "clay", "pencil"],
     # light effects (17 Dec 2026): soft, never busy
-    "ambient": ["particles", "bokeh", "twinkle", "rise", "none"],
+    "ambient": ["particles", "bokeh", "twinkle", "rise", "none", "snow"],
     "zoom": ["slow_in", "in_left", "in_right", "off"],
     "sparkle": ["sparkle", "confetti", "ring", "none"],
     "vignette": ["soft", "off"],
@@ -869,6 +869,13 @@ class Ambient:
                 r = rnd.uniform(1.5, 3.5)
                 self.items.append(dict(x=rnd.uniform(0, W), y=rnd.uniform(0, H), vx=0, vy=0,
                                        sp=_sprite(r, ink, 200, 0.8), tw=rnd.uniform(0.4, 1.1), ph=rnd.uniform(0, 6.3)))
+        elif kind == "snow":       # a light snowfall: small, faint flakes, behind the cards only
+            flake = (255, 255, 255) if dark else (150, 162, 188)
+            for _ in range(rnd.randint(30, 44)):
+                r = rnd.uniform(1.8, 4.6)
+                fall = rnd.uniform(22, 55) * (0.75 + 0.5 * (r - 1.8) / 2.8)      # bigger flakes fall a bit faster
+                self.items.append(dict(x=rnd.uniform(0, W), y=rnd.uniform(0, H), vx=rnd.uniform(-6, 6), vy=fall,
+                                       sp=_sprite(r, flake, rnd.randrange(80, 150), 1.1), tw=0, wob=rnd.uniform(0, 6.3)))
         elif kind == "rise":
             for _ in range(32):
                 r = rnd.uniform(3, 9)
