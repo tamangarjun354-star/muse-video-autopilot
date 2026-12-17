@@ -181,6 +181,29 @@ def apply_recipe(style, r):
 FINGERPRINT_KEEP = 30
 
 
+def channel_salt(job):
+    """this Muse's own random salt ($WORK/channel_salt.txt, made once). Job folders are V0001, V0002... on every
+    Muse, so seeds made from the folder name alone gave two Muse accounts the same looks (17 Dec 2026)."""
+    import uuid
+    p = Path(job).resolve().parent.parent / "channel_salt.txt"
+    if p.exists():
+        s = p.read_text(encoding="utf-8").strip()
+        if s:
+            return s
+    s = uuid.uuid4().hex
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(s + "\n", encoding="utf-8")
+    os.replace(tmp, p)
+    return s
+
+
+def job_seed(job, hexlen=8):
+    """a video's seed: this Muse's salt + the job folder name"""
+    import hashlib
+    return int(hashlib.md5(f"{channel_salt(job)}:{Path(job).resolve().name}".encode()).hexdigest()[:hexlen], 16)
+
+
 def fingerprints(job):
     """{job name: {t, structure, layouts, recipe}} of this channel's recent videos (written by plan.py timeline)"""
     return read_json(Path(job).resolve().parent.parent / "fingerprints.json", default={})
@@ -214,7 +237,7 @@ def load_style(name, job=None):
     rp = Path(job) / "recipe.json"
     r = read_json(rp) if rp.exists() else None
     if not r:
-        seed = int(hashlib.md5(Path(job).resolve().name.encode()).hexdigest()[:8], 16)
+        seed = job_seed(job, 8)
         r = make_recipe(style, seed, lean)
         # v6: never the same look as a recent video. With 14 pools two random recipes rarely match much, but
         # across hundreds of videos some would: redraw while it shares more than half its picks with one of the

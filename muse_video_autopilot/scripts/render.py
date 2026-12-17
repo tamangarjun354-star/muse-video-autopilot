@@ -28,7 +28,7 @@ import fx  # noqa: E402
 import motion  # noqa: E402
 import gfx  # noqa: E402
 import frames  # noqa: E402
-from common import ASSETS_DIR, StepError, load_style, log, main_wrap, need_tool, probe, read_json, run, write_json  # noqa: E402
+from common import ASSETS_DIR, StepError, job_seed, load_style, log, main_wrap, need_tool, probe, read_json, run, write_json  # noqa: E402
 
 FPS = 30
 W, H = 1920, 1080
@@ -981,7 +981,7 @@ def main(a):
     if any(s["frames"] <= 0 for s in shots):
         raise StepError("render", "a shot has no frames: rebuild the timeline", retry=False)
 
-    seed = int(hashlib.md5(job.name.encode()).hexdigest()[:6], 16)   # each video its own pattern
+    seed = job_seed(job, 6)   # each video its own pattern (salted per Muse install)
     prev_t = None
     for s in shots:
         if s["layout"] != "full":

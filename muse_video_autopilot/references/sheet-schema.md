@@ -48,6 +48,7 @@ Every key, its default and its meaning are in `sheet_schema.json`. The main ones
 - **Editing:** `intro_card`, `chapter_cards`, `footage_ranking`, `candidates_per_shot`
 - **Limits:** `max_videos_per_run`, `ai_images_max_per_video`
 - **Big videos:** `pc_relay` (`off` default; `on` = videos over 1 GB are uploaded in pieces and joined back to full size by your always-on PC, see `pc_relay/README.md` on GitHub)
+- **Several Muses, one channel:** `shared_history_folder` (blank = off). A Drive folder link every Muse of the channel can read and write. Each Muse uploads `history_<its salt>.json` there after every video (the looks, quiz questions and stock clips it used) and reads the others' files at the start of every run, so two Muse accounts never make the same look, ask the same question or reuse the same clip. Every Muse also has its own random `channel_salt.txt`, so even without the folder two Muses draw different looks for V0001, V0002...
 - **Script:** `language`, `channel_notes`
 - **Upkeep:** `auto_update`, `update_channel` (`stable`: only versions proven by a real test video; `main`: the newest, untested work)
 - **Managed by Muse, don't edit:** `run_lock`, `last_run`, `render_speed`, `skill_version`, `schema_version`
