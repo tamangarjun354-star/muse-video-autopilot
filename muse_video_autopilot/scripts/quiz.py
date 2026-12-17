@@ -990,6 +990,25 @@ def change(prev, new, kind, k, n, col=None):
         out[curm] = c
         out[newm] = new[newm]
         return out
+    if kind == "iris":         # the new screen opens as a circle from the centre, ringed white and accent, over the old one
+        if "d" not in _DRIP:
+            yy, xx = np.mgrid[0:H, 0:W]
+            _DRIP["d"] = np.sqrt((xx - W / 2) ** 2 + (yy - H / 2) ** 2).astype(np.float32)
+        dist = _DRIP["d"]
+        rad = e * (math.hypot(W, H) / 2 + 24)
+        R = int(min(math.hypot(W, H) / 2 + 2, rad + 20))
+        x0, x1 = max(0, int(W / 2 - R)), min(W, int(W / 2 + R) + 1)
+        y0, y1 = max(0, int(H / 2 - R)), min(H, int(H / 2 + R) + 1)
+        dd = dist[y0:y1, x0:x1]
+        out = prev.copy()
+        reg = prev[y0:y1, x0:x1].astype(np.float32)
+        c = np.array(col if col is not None else (255, 196, 0), np.float32)
+        for edge, src in ((rad + 18, c), (rad + 12, np.array((255, 255, 255), np.float32)),
+                          (rad, new[y0:y1, x0:x1].astype(np.float32))):   # outermost first
+            a = np.clip(edge - dd + 0.5, 0, 1)[..., None]
+            reg = reg + (src - reg) * a
+        out[y0:y1, x0:x1] = reg.astype(np.uint8)
+        return out
     s = int(W * e)
     out = np.empty_like(new)
     if kind == "slide":

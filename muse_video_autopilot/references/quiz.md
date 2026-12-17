@@ -55,6 +55,7 @@ them, not copies of any one channel: every video still draws its own mix.
 | a wallpaper of faint ? ! * marks | `bg=icons` |
 | round, friendly, heavy type | `fonts=fredoka` · `lilita` · `baloo` (baloo also does Hindi) |
 | a bold paint curtain between questions | `transition=drip` |
+| the next question opening as a ringed circle from the centre | `transition=iris` |
 | a new background colour every question | `bg_shift=per_question` |
 
 Leave everything on random unless the user asked for a look: that is what keeps videos apart.

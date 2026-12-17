@@ -8,7 +8,7 @@ computer ($WORK/quiz_looks.json), so two videos in a row never look alike.
   palette     100 colour sets          bg          11 background patterns     layout      5 screen layouts
   card        16 option-card shapes   label       4 answer-label styles       fonts       13 type sets (4 for Hindi)
   timer       7 countdown styles      reveal      5 answer reveals            header      5 progress styles
-  transition  4 question changes      intro       3 title-card styles         frame       5 picture frames
+  transition  5 question changes      intro       3 title-card styles         frame       5 picture frames
   tick        4 tick sounds           chime       3 answer sounds             music       5 music moods (made new)
   pic_look    8 picture looks         voice text  several ways to say every line, chosen per question
   ambient     5 moving backgrounds    zoom        4 picture zooms             sparkle     4 right-answer bursts
@@ -16,7 +16,7 @@ computer ($WORK/quiz_looks.json), so two videos in a row never look alike.
 
 v2 (17 Dec 2026), from the most-watched quiz videos: sticker cards and photo frames, a traffic-light timer bar,
 a red-X reveal, a big number badge, ? ! * wallpaper, round friendly type (Fredoka, Lilita One, Baloo 2), a dripping
-curtain between questions, a new background colour per question. New values are added at the END of their pools
+curtain or a ringed circle opening between questions, a new background colour per question. New values are added at the END of their pools
 and bg_shift is the last pool: never reorder, so older recipes keep drawing and rendering exactly as before.
 
 Options a row can force (Notes: "quiz: layout=flank; timer=bar; palette=ocean; music=keys; think=7; ..."):
@@ -175,7 +175,7 @@ POOLS = {
     "timer": ["ring", "bar", "pie", "dots", "number", "segments", "traffic"],
     "reveal": ["fill", "outline", "stamp", "pop", "cross"],
     "header": ["bar", "dots", "pill", "minimal", "badge"],
-    "transition": ["fade", "slide", "wipe", "drip"],
+    "transition": ["fade", "slide", "wipe", "drip", "iris"],
     "intro": ["center", "stripe", "boxed"],
     "frame": ["rounded", "polaroid", "plain", "border", "sticker"],
     "tick": ["wood", "click", "beep", "soft"],
