@@ -1,8 +1,8 @@
 """Share what was already used between several Muse accounts that make videos for the same channel (17 Dec 2026).
 
-Each Muse keeps its own history in $WORK: fingerprints.json (documentary looks and plans) and used_clips.json (stock
-clips, 120 days). Two Muse accounts never saw each other's files, so the second one could repeat the first one's
-looks and clips.
+Each Muse keeps its own history in $WORK: fingerprints.json (documentary looks and plans), used_clips.json (stock
+clips, 120 days), quiz_looks.json (quiz looks) and quiz_ledger.json (quiz questions). Two Muse accounts never saw
+each other's files, so the second one could repeat the first one's looks, clips and questions.
 
   python3 history.py export --work <WORK> --out <file.json>
       -> this Muse's OWN entries (keys / jobs without "@") of those files, plus its salt
@@ -26,6 +26,8 @@ CLIP_DAYS = 120
 FILES = {
     "fingerprints.json": "key",
     "used_clips.json": "job",
+    "quiz_looks.json": "key",       # quiz looks: a second Muse avoids the first one's looks
+    "quiz_ledger.json": "job",      # quiz questions: never asked again by any Muse of the channel
 }
 
 
@@ -104,7 +106,7 @@ def cmd_merge(a):
                         added[name] += 1
             if name == "used_clips.json":
                 cur = {k: v for k, v in cur.items() if now - float(v.get("t", 0)) <= 400 * 86400}
-            write_json(work / name, cur)
+            write_json(work / name, cur)      # quiz_looks.json is never trimmed (every look stays comparable)
     return {"installs": sorted(set(installs)), "videos_added": added, "skipped": skipped}
 
 

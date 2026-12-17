@@ -38,7 +38,7 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import StepError, log, main_wrap, probe, read_json, write_json  # noqa: E402
+from common import StepError, job_seed, log, main_wrap, probe, read_json, write_json  # noqa: E402
 import quiz_fx as FX  # noqa: E402
 
 W, H, FPS, SR = 1920, 1080, 30, 48000
@@ -87,7 +87,7 @@ def make_recipe(job, notes, language, title=""):
     forced = FX.parse_notes(notes)
     language = forced.get("lang") or language or "en"
     L = FX.lang(language)
-    seed = int(hashlib.md5(jid(job).encode()).hexdigest()[:8], 16)
+    seed = job_seed(job, 8)            # salted per Muse install (common.channel_salt)
     looks = read_json(work_dir(job) / "quiz_looks.json", {}) or {}
     recent = [v["recipe"] for k, v in sorted(looks.items(), key=lambda kv: -kv[1].get("t", 0)) if k != jid(job)][:LOOKS_KEEP]
     tries = 0
