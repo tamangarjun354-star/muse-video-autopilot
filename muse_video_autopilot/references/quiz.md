@@ -36,6 +36,26 @@ every video.
 | `zoom` | slow picture zoom: `slow_in` · `in_left` · `in_right` · `off` (random) |
 | `sparkle` | on the right answer: `sparkle` · `confetti` · `ring` · `none` (random) |
 | `vignette` | `soft` (corners 18 % darker) · `off` (random) |
+| `bg_shift` | `per_question` (each question gets a new background colour, same layout; only colours where the header text still reads) · `off` (random) |
+
+### What the most-watched quiz videos do, and the option that gives it
+
+Studied 17 Dec 2026: Quiz Plug "Guess the Logo in 3 Seconds" (23.2M views), Quiz Blitz "Guess All 195 Flags" (13.9M)
+and "50 Questions Everyone Should Know" (2.1M), Quiz Dino "Guess the Country by Emoji" (10.7M), Quiz Madness
+"100 Questions Everyone Should Know" (9.0M), Fun Quiz Questions "100 Questions" (5.5M). These are looks seen across
+them, not copies of any one channel: every video still draws its own mix.
+
+| what the top videos do | option value |
+|---|---|
+| answer cards like cut-out stickers: a white edge and a drop shadow | `card=round_sticker` / `pill_sticker` / `soft_sticker` / `sharp_sticker` |
+| the picture as a white-bordered sticker photo | `frame=sticker` |
+| a timer bar that goes green, yellow, red with a knob on its edge | `timer=traffic` |
+| wrong answers crossed out with a red X, the right one pops | `reveal=cross` |
+| a big question-number badge top left | `header=badge` |
+| a wallpaper of faint ? ! * marks | `bg=icons` |
+| round, friendly, heavy type | `fonts=fredoka` · `lilita` · `baloo` (baloo also does Hindi) |
+| a bold paint curtain between questions | `transition=drip` |
+| a new background colour every question | `bg_shift=per_question` |
 
 Leave everything on random unless the user asked for a look: that is what keeps videos apart.
 
