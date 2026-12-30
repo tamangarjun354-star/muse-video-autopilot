@@ -56,6 +56,30 @@ CHANNELS = {
         positions=("center", "bottom"), pace=dict(target=5.5, min=3.0, max_plain=10.0),
         overlays=["petals", "snow", "flow", "bokeh", "sparkle", "pollen"], overlay_strength=[0.85, 1.0],
         texture_vignette=0.5, grades=None),
+    "hays_universe": dict(tints=None,
+        label="Hay's Universe - English", was="new in Muse (30 Dec 2026)", lang="en", logo=None,
+        fonts=[("PaytoneOne-Regular.ttf", None), ("Righteous-Regular.ttf", None), ("Lexend.ttf", "Black")],
+        colours=["#FFE500", "#4FC3FF", "#FF9F1C", "#C08BFF", "#2BFF88", "#FF5A4D"],
+        positions=("center", "bottom"), pace=dict(target=6.0, min=3.5, max_plain=11.0),
+        overlays=None, overlay_strength=None, texture_vignette=0.4, grades=None),
+    "hays_sleep_healing": dict(tints=None,
+        label="Hay's Sleep Healing - English, sleep", was="new in Muse (30 Dec 2026)", lang="en", logo=None,
+        fonts=[("ConcertOne-Regular.ttf", None), ("Sniglet-ExtraBold.ttf", None), ("WorkSans.ttf", "Black")],
+        colours=["#C08BFF", "#4FC3FF", "#FFC300", "#A6FF00", "#FF9F1C"],
+        positions=("bottom",), pace=dict(target=8.0, min=5.0, max_plain=13.0),
+        overlays=None, overlay_strength=None, texture_vignette=0.3, grades=None),
+    "ethereal": dict(tints=None,
+        label="Ethereal channel - English", was="new in Muse (30 Dec 2026)", lang="en", logo=None,
+        fonts=[("AlfaSlabOne-Regular.ttf", None), ("FugazOne-Regular.ttf", None), ("PassionOne-Bold.ttf", None)],
+        colours=["#00E5FF", "#FF3EA5", "#FFE500", "#2BFF88", "#C08BFF", "#FF9F1C"],
+        positions=("center",), pace=dict(target=5.5, min=3.0, max_plain=10.0),
+        overlays=None, overlay_strength=None, texture_vignette=0.45, grades=None),
+    "healing_space": dict(tints=None,
+        label="Healing Space - English", was="new in Muse (30 Dec 2026)", lang="en", logo=None,
+        fonts=[("ChangaOne-Regular.ttf", None), ("RussoOne-Regular.ttf", None), ("BowlbyOne-Regular.ttf", None)],
+        colours=["#2BFF88", "#FFC300", "#4FC3FF", "#FF5A4D", "#A6FF00", "#FF3EA5"],
+        positions=("bottom", "center"), pace=dict(target=6.5, min=3.5, max_plain=12.0),
+        overlays=None, overlay_strength=None, texture_vignette=0.35, grades=None),
     "lh_hindi_1": dict(tints=[(255, 210, 170), (255, 196, 150), (255, 224, 190)],   # saffron peach
         label="LH Hindi 1 - Louise Hay Hindi", was="Ambient 'lh hindi 1' + Studio d4e09161", lang="hi", logo=None,
         fonts=[HI[0], HI[1], HI[2], HI[3]], colours=["#FFE500", "#2BFF88", "#FF9F1C", "#00E5FF", "#FF3EA5"],
@@ -73,10 +97,14 @@ CHANNELS = {
 
 # v6.8: each channel owns one of amb_bridge.SLOTS (100): its Ambient effects and colour looks belong to it alone.
 # New channels take the next free slot; never reuse a slot.
-SLOT = {"ipa_300": 0, "hays_healing": 1, "hays_mind": 2, "safe_nights": 3, "sacred_wisdom": 4, "lh_hindi_1": 5, "lh_hindi_2": 6}
+SLOT = {"ipa_300": 0, "hays_healing": 1, "hays_mind": 2, "safe_nights": 3, "sacred_wisdom": 4, "lh_hindi_1": 5, "lh_hindi_2": 6,
+        "hays_universe": 7, "hays_sleep_healing": 8, "ethereal": 9, "healing_space": 10}
 # from his Ambient presets (render.fx_strength = effect peak opacity, effect_mix = effects per video, vignette)
 AMB = {"ipa_300": (0.55, 2, 0.5), "hays_healing": (0.55, 2, 0.5), "hays_mind": (0.55, 2, 0.5), "safe_nights": (0.10, 1, 0.25),
-       "sacred_wisdom": (0.55, 2, 0.5), "lh_hindi_1": (0.26, 2, 0.25), "lh_hindi_2": (0.26, 2, 0.35)}
+       "sacred_wisdom": (0.55, 2, 0.5), "lh_hindi_1": (0.26, 2, 0.25), "lh_hindi_2": (0.26, 2, 0.35),
+       # no Ambient preset of their own yet: values in the range of his presets, change when he says
+       "hays_universe": (0.45, 2, 0.4), "hays_sleep_healing": (0.15, 1, 0.3), "ethereal": (0.5, 2, 0.45),
+       "healing_space": (0.4, 2, 0.35)}
 BRIGHT_FAMS = [f for f in A.looklib.TONES if f not in ("Sepia", "Noir Soft", "Vintage Film")]   # bright + some dull / dark
 NIGHT_FAMS = A.looklib.DARK_FAMILIES + ["Lavender", "Blue Shadows", "Film"]
 # the Ambient colour layer (tint_colors): every channel its own six colours
@@ -86,7 +114,11 @@ TINTS = {"ipa_300": ["#FFC24D", "#FF7A3B", "#2FC7C7", "#B56BFF", "#FF3B3B", "#36
          "safe_nights": ["#5E60CE", "#4EA8DE", "#7400B8", "#48BFE3", "#6930C3", "#56CFE1"],
          "sacred_wisdom": ["#E9C46A", "#E76F51", "#2A9D8F", "#F4A261", "#C77DFF", "#90BE6D"],
          "lh_hindi_1": ["#FF9F1C", "#FFBF69", "#CBF3F0", "#2EC4B6", "#FF6B6B", "#FFD93D"],
-         "lh_hindi_2": ["#80ED99", "#57CC99", "#C7F9CC", "#FFD6A5", "#A0C4FF", "#BDB2FF"]}
+         "lh_hindi_2": ["#80ED99", "#57CC99", "#C7F9CC", "#FFD6A5", "#A0C4FF", "#BDB2FF"],
+         "hays_universe": ["#F9C74F", "#90BE6D", "#43AA8B", "#577590", "#F94144", "#F3722C"],
+         "hays_sleep_healing": ["#3A0CA3", "#4361EE", "#4CC9F0", "#7209B7", "#560BAD", "#B5179E"],
+         "ethereal": ["#FF99C8", "#FCF6BD", "#D0F4DE", "#A9DEF9", "#E4C1F9", "#FFC8DD"],
+         "healing_space": ["#2D6A4F", "#52B788", "#B7E4C7", "#E9C46A", "#F4A261", "#264653"]}
 # text cards (list / count / hook): fonts, accent and mark per channel
 CARD_EN = {
     "ipa_300": dict(title=[["Oswald.ttf", "Bold"], ["Teko.ttf", "SemiBold"]], serif=[["InstrumentSerif-Regular.ttf", None]],
@@ -99,12 +131,20 @@ CARD_EN = {
                         body=[["FiraSans-SemiBold.ttf", None]], accent=["#B8B5FF", "#9DB4FF"], mark=["dot", "diamond"]),
     "sacred_wisdom": dict(title=[["ArchivoBlack-Regular.ttf", None]], serif=[["Merriweather-BlackItalic.ttf", None], ["InstrumentSerif-Italic.ttf", None]],
                           body=[["Inter.ttf", "SemiBold"]], accent=["#D4A373", "#E9C46A"], mark=["square", "dash"]),
+    "hays_universe": dict(title=[["Antonio.ttf", "Bold"]], serif=[["Lora.ttf", "Bold"]],
+                          body=[["Lexend.ttf", "Medium"]], accent=["#F2D16B", "#9AD1D4"], mark=["diamond", "dot"]),
+    "hays_sleep_healing": dict(title=[["Cinzel.ttf", "Bold"]], serif=[["EBGaramond.ttf", "SemiBold"]],
+                               body=[["WorkSans.ttf", "Medium"]], accent=["#B9A7FF", "#8EC5FF"], mark=["ring", "dot"]),
+    "ethereal": dict(title=[["FjallaOne-Regular.ttf", None]], serif=[["Marcellus-Regular.ttf", None]],
+                     body=[["Lexend.ttf", "Regular"]], accent=["#FFB3D1", "#C9B6FF"], mark=["diamond", "dash"]),
+    "healing_space": dict(title=[["Antonio.ttf", "SemiBold"]], serif=[["EBGaramond.ttf", "Bold"]],
+                          body=[["WorkSans.ttf", "SemiBold"]], accent=["#8FD694", "#F2C57C"], mark=["square", "ring"]),
     "lh_hindi_1": dict(title=[["Khand-Bold.ttf", None]], serif=[["YatraOne-Regular.ttf", None]],
                        body=[["Mukta-ExtraBold.ttf", None]], accent=["#FFB347", "#FFD166"], mark=["square", "dot"]),
     "lh_hindi_2": dict(title=[["Teko.ttf", "Bold"]], serif=[["RozhaOne-Regular.ttf", None]],
                        body=[["Hind-Bold.ttf", None]], accent=["#9EF0B0", "#FFD6A5"], mark=["diamond", "ring"]),
 }
-TYPEWRITER = {"hays_mind", "sacred_wisdom", "safe_nights"}   # also the typewriter caption on a torn black bar
+TYPEWRITER = {"hays_mind", "sacred_wisdom", "safe_nights", "ethereal"}   # also the typewriter caption on a torn black bar
 
 
 def card_sets(cid, seed):
@@ -138,10 +178,11 @@ def build(cid, c, base, seed):
     v = s["variety"]
     fx_a, fx_mix, vig = AMB[cid]
     slot = SLOT[cid]
-    fams = NIGHT_FAMS if cid == "safe_nights" else BRIGHT_FAMS
+    sleepy = cid in ("safe_nights", "hays_sleep_healing") or c.get("kind") == "sleep"
+    fams = NIGHT_FAMS if sleepy else BRIGHT_FAMS
     v["grades"] = [{"name": "lk:" + lid, "lut_id": lid, "strong": True, "contrast": 1.0, "brightness": 0.0, "saturation": 1.0,
                     "gamma": 1.0, "sepia": 0, "extra": ""} for lid in A.look_ids(slot, fams)]
-    styles_ = A.fxlib.FIT_DARK if cid == "safe_nights" else None
+    styles_ = A.fxlib.FIT_DARK if sleepy else None
     v["overlays"] = [{"name": "amb:" + e} for e in A.effect_ids(slot, styles_)]
     s["overlay_alpha"], s["overlay_pair"] = fx_a, fx_mix > 1
     s["tint_layer"] = {"colors": TINTS[cid], "min": 8, "max": 18, "gradient": 0.5}
@@ -149,7 +190,7 @@ def build(cid, c, base, seed):
     s["channel"]["slot"] = slot
     v["card_sets"] = card_sets(cid, seed)
     s["rotate_pools"] = ["caption_sets", "grades", "overlays", "card_sets"]
-    s["card_gap_s"] = 60 if cid not in ("ipa_300", "safe_nights") else 150   # sleep channels: fewer cards
+    s["card_gap_s"] = 150 if (sleepy or cid == "ipa_300") else 60   # sleep channels: fewer cards
     s["layout_hint"] = ("Mostly full. Text cards only where the words call for them: `bullets` when a line lists 2-4 things "
                         "(title + the points, `card.at` the spoken words of each point), `stat` for a count that opens a "
                         "section ('5 ideas' + a short subtitle: value = the count words, label = the subtitle), `quote` for the "
@@ -165,10 +206,105 @@ def build(cid, c, base, seed):
     return s
 
 
+# ---------- any number of new channels (Arjun 31 Dec 2026: "4 ota matrai haina, dherai") ----------
+REGISTRY = STYLES / "channel_registry.json"
+CAPTION_POOL = ["LilitaOne-Regular.ttf", "TitanOne-Regular.ttf", "LuckiestGuy-Regular.ttf", "Fredoka.ttf", "Rubik.ttf",
+                "Nunito.ttf", "Montserrat.ttf", "ArchivoBlack-Regular.ttf", "Anton-Regular.ttf", "Grandstander-ExtraBold.ttf",
+                "BalsamiqSans-Bold.ttf", "RobotoCondensed-ExtraBold.ttf", "BebasNeue-Regular.ttf", "Oswald.ttf",
+                "DMSerifDisplay-Regular.ttf", "PaytoneOne-Regular.ttf", "Righteous-Regular.ttf", "Lexend.ttf",
+                "ConcertOne-Regular.ttf", "Sniglet-ExtraBold.ttf", "WorkSans.ttf", "AlfaSlabOne-Regular.ttf",
+                "FugazOne-Regular.ttf", "PassionOne-Bold.ttf", "ChangaOne-Regular.ttf", "RussoOne-Regular.ttf",
+                "BowlbyOne-Regular.ttf", "Poppins-Black.ttf", "Baloo2.ttf", "Mukta-ExtraBold.ttf", "Bangers-Regular.ttf",
+                "Teko.ttf", "Khand-Bold.ttf", "Hind-Bold.ttf", "YatraOne-Regular.ttf", "RozhaOne-Regular.ttf", "Kalam-Bold.ttf"]
+HEAVY = {"Fredoka.ttf": "Bold", "Rubik.ttf": "Black", "Nunito.ttf": "Black", "Montserrat.ttf": "Black", "Oswald.ttf": "Bold",
+         "Lexend.ttf": "Black", "WorkSans.ttf": "Black", "Baloo2.ttf": "ExtraBold", "Teko.ttf": "Bold"}
+CARD_TITLES = [["Oswald.ttf", "Bold"], ["BebasNeue-Regular.ttf", None], ["Anton-Regular.ttf", None], ["Antonio.ttf", "Bold"],
+               ["FjallaOne-Regular.ttf", None], ["Cinzel.ttf", "Bold"], ["RobotoCondensed-ExtraBold.ttf", None], ["Teko.ttf", "SemiBold"]]
+CARD_SERIFS = [["InstrumentSerif-Regular.ttf", None], ["PlayfairDisplay.ttf", None], ["DMSerifDisplay-Regular.ttf", None],
+               ["Lora.ttf", "Bold"], ["EBGaramond.ttf", "SemiBold"], ["Marcellus-Regular.ttf", None],
+               ["CormorantGaramond-Italic.ttf", None], ["Merriweather-BlackItalic.ttf", None], ["PlayfairDisplay-Italic.ttf", None]]
+CARD_BODIES = [["Montserrat.ttf", "SemiBold"], ["Inter.ttf", "SemiBold"], ["Nunito.ttf", "Bold"], ["Rubik.ttf", "Medium"],
+               ["Lexend.ttf", "Medium"], ["WorkSans.ttf", "Medium"], ["FiraSans-SemiBold.ttf", None]]
+LANG_TEST = {"en": "The quiet mind", "es": "¿Por qué sueñas así? ñ á é", "ru": "Почему ты так спишь", "hi": "मन की शक्ति"}
+
+
+def registry():
+    return json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
+
+
+def used_fonts():
+    out = {}
+    for cid, c in CHANNELS.items():
+        for f in c["fonts"]:
+            out[f[0]] = out.get(f[0], 0) + 1
+    for cid, c in registry().items():
+        for f in c["fonts"]:
+            out[f[0]] = out.get(f[0], 0) + 1
+    return out
+
+
+def add_channel(cid, label, lang="en", kind="talk", logo=None):
+    """a new channel: the next free slot (own colour looks + effects), the 3 least-used caption fonts that have the
+    language's letters, its own highlight colours, tints, card fonts and accent. Written to channel_registry.json."""
+    import colorsys
+    import random
+    import gfx
+    reg = registry()
+    if cid in CHANNELS or cid in reg:
+        raise SystemExit(f"channel '{cid}' already exists")
+    taken = set(SLOT.values()) | {c["slot"] for c in reg.values()}
+    slot = next(k for k in range(A.SLOTS) if k not in taken)
+    r = random.Random(f"ch:{cid}")
+    use = used_fonts()
+    ok = [f for f in CAPTION_POOL if gfx.covers(f, LANG_TEST.get(lang, "a"))]
+    ok.sort(key=lambda f: (use.get(f, 0), r.random()))   # never-used fonts first, then the least used
+    fonts = [[f, HEAVY.get(f)] for f in ok[:3]]
+    cols = r.sample(L.HL, 6)
+    tints = []
+    for _ in range(6):
+        h, s_, v = r.random(), r.uniform(0.45, 0.8), r.uniform(0.7, 0.95)
+        tints.append("#%02X%02X%02X" % tuple(int(x * 255) for x in colorsys.hsv_to_rgb(h, s_, v)))
+    cardok = lambda lst: [x for x in lst if gfx.covers(x[0], LANG_TEST.get(lang, "a"))]
+    acc = []
+    for _ in range(2):
+        h = r.random()
+        acc.append("#%02X%02X%02X" % tuple(int(x * 255) for x in colorsys.hsv_to_rgb(h, 0.4, 0.95)))
+    sleep = kind == "sleep"
+    reg[cid] = {"slot": slot, "label": label, "lang": lang, "kind": kind, "logo": logo, "fonts": fonts, "colours": cols,
+                "positions": ["bottom"] if sleep else r.choice([["center"], ["bottom"], ["center", "bottom"]]),
+                "pace": dict(target=8.0, min=5.0, max_plain=13.0) if sleep else
+                        dict(target=round(r.uniform(5.0, 7.0), 1), min=round(r.uniform(2.8, 4.0), 1), max_plain=round(r.uniform(9, 12), 1)),
+                "amb": [0.15, 1, 0.3] if sleep else [round(r.uniform(0.35, 0.55), 2), 2, round(r.uniform(0.3, 0.5), 2)],
+                "tints": tints,
+                "card": {"title": r.sample(cardok(CARD_TITLES), 2), "serif": r.sample(cardok(CARD_SERIFS), 2),
+                         "body": r.sample(cardok(CARD_BODIES), 1), "accent": acc, "mark": r.sample(["square", "dot", "dash", "diamond", "ring"], 2)},
+                "typewriter": r.random() < 0.35}
+    REGISTRY.write_text(json.dumps(reg, indent=1, ensure_ascii=False))
+    return reg[cid]
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "add":
+        import argparse
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd"); ap.add_argument("--id", required=True); ap.add_argument("--label", required=True)
+        ap.add_argument("--lang", default="en", choices=["en", "hi", "es", "ru"]); ap.add_argument("--kind", default="talk", choices=["talk", "sleep"])
+        ap.add_argument("--logo")
+        a = ap.parse_args()
+        print(json.dumps(add_channel(a.id, a.label, a.lang, a.kind, a.logo), ensure_ascii=False))
+    for cid, rc in registry().items():   # registry channels join the build like the hand-made ones
+        SLOT[cid] = rc["slot"]
+        AMB[cid] = tuple(rc["amb"])
+        TINTS[cid] = rc["tints"]
+        CARD_EN[cid] = rc["card"]
+        if rc.get("typewriter"):
+            TYPEWRITER.add(cid)
+        CHANNELS[cid] = dict(label=rc["label"], was="added with make_lh_channels.py add", lang=rc["lang"], logo=rc.get("logo"),
+                             fonts=[tuple(f) for f in rc["fonts"]], colours=rc["colours"], positions=tuple(rc["positions"]),
+                             pace=rc["pace"], texture_vignette=rc["amb"][2], kind=rc["kind"])
     base = json.loads((STYLES / "lh_ambient.json").read_text())
     for k, (cid, c) in enumerate(CHANNELS.items(), 1):
-        s = build(cid, c, base, seed=100 + k)
+        s = build(cid, c, base, seed=101 + SLOT[cid])   # by slot: adding channels never reshuffles existing ones
         (STYLES / f"{cid}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False))
         v = s["variety"]
         print(f"{cid:14s} slot={SLOT[cid]} caption_sets={len(v['caption_sets'])} colour_looks={len(v['grades'])} "

@@ -124,6 +124,12 @@ Resolve per row (row value → Settings default): style (`documentary`, `folk_ce
 | `sacred_wisdom` | Sacred Wisdom | en | `assets/logos/sacred_wisdom.png` | 3-10 |
 | `lh_hindi_1` | LH Hindi 1 - Louise Hay Hindi | hi (Devanagari fonts) | none | 2.8-9 |
 | `lh_hindi_2` | LH Hindi 2 - Man Ki Shakti | hi (Devanagari fonts) | none | 3.5-11 |
+| `hays_universe` | Hay's Universe | en | none | 3.5-11 |
+| `hays_sleep_healing` | Hay's Sleep Healing (sleep: darker, lighter effects) | en | none | 5-13 |
+| `ethereal` | Ethereal | en | none | 3-10 |
+| `healing_space` | Healing Space | en | none | 3.5-12 |
+
+More channels (any number, up to 100): `python3 scripts/make_lh_channels.py add --id <id> --label "<name>" --lang en|hi|es|ru --kind talk|sleep [--logo assets/logos/<file>.png]` - takes the next free slot (its own colour looks and effects), the least-used caption fonts that have the language's letters, its own colours, tints and card fonts; then commit `styles/<id>.json` + `styles/channel_registry.json`. Thumbnails and upload packs are not Muse's job: Claude makes them (G-Labs GPT image) on the channel's own rules.
 
 Differences from `lh_ambient` (v6.8, 30 Dec 2026):
    - **plan**: the style's `layout_hint` allows text cards where the words call for them: `bullets` for a line that lists 2-4 things, `stat` for a count that opens a section ("5 ideas" + subtitle), `quote` for the hook line or the one sentence that matters most (who empty). At most one a minute, never two in a row. Each video draws its own card set (12 designs: 4 list, 4 count, 4 hook, in the channel's fonts and accent).
