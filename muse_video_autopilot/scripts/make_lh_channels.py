@@ -27,7 +27,7 @@ CHANNELS = {
         label="Inner Peace Awakening (300 wala) - English, 4h sleep",
         was="Ambient '300 wala' + Studio 1970cf11", lang="en", logo="ipa_300.png",
         fonts=[EN[0], EN[1], EN[5]], colours=["#FFE500", "#00E5FF", "#FF9F1C", "#C08BFF", "#2BFF88", "#FF3EA5"],
-        positions=("center", "bottom"), pace=dict(target=7.0, min=4.0, max_plain=12.0),
+        positions=("center", "bottom"), pace=dict(target=3.0, min=1.0, max_plain=5.0, rhythm=[0.35, 0.5, 0.7, 0.9, 1.1, 1.35, 1.6, 1.75]),   # Arjun 31 Dec: random 1-5 s cuts
         overlays=["petals", "snow", "flow", "bokeh", "sparkle", "pollen"], overlay_strength=[0.85, 1.0],
         texture_vignette=0.5, grades=None),
     "hays_healing": dict(tints=[(255, 206, 222), (255, 222, 232), (246, 196, 214)],   # rose pink
@@ -175,6 +175,7 @@ def build(cid, c, base, seed):
     s["channel"] = {"id": cid, "lang": c["lang"], "logo": f"assets/logos/{c['logo']}" if c["logo"] else None, "was": c["was"]}
     s["pace"] = {"min_shot_s": c["pace"]["min"], "max_shot_s": c["pace"]["max_plain"]}
     s["pace_override"] = dict(c["pace"])
+    s["clip_inpoint"] = "random"   # v7.0 (Arjun 31 Dec, like his randomizer): each shot starts at a random place in its clip
     v = s["variety"]
     fx_a, fx_mix, vig = AMB[cid]
     slot = SLOT[cid]

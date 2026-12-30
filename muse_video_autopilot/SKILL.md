@@ -117,7 +117,7 @@ Resolve per row (row value → Settings default): style (`documentary`, `folk_ce
 
 | style | channel | language | logo (`--watermark`) | cuts (s) |
 |---|---|---|---|---|
-| `ipa_300` | Inner Peace Awakening (300 wala), 4 h sleep | en | `assets/logos/ipa_300.png` | 4-12 |
+| `ipa_300` | Inner Peace Awakening (300 wala), 4 h sleep, monetized | en | `assets/logos/ipa_300.png` | 1-5, random |
 | `hays_healing` | Hay's Healing | en | `assets/logos/hays_healing.png` | 3.5-11 |
 | `hays_mind` | Hay's Mind (LH-06) | en | none | 2.8-9 |
 | `safe_nights` | Hay's Safe Nights (LH-05), 4 h sleep, darker grades, lighter effects | en | none | 5-14 |
@@ -135,6 +135,8 @@ Differences from `lh_ambient` (v6.8, 30 Dec 2026):
    - **plan**: the style's `layout_hint` allows text cards where the words call for them: `bullets` for a line that lists 2-4 things, `stat` for a count that opens a section ("5 ideas" + subtitle), `quote` for the hook line or the one sentence that matters most (who empty). At most one a minute, never two in a row. Each video draws its own card set (12 designs: 4 list, 4 count, 4 hook, in the channel's fonts and accent).
    - **look**: colour = one of Arjun Ambient's 5,967 colour looks (`scripts/amb/looklib.py`, .cube LUT) + the Ambient colour layer (one of the channel's 6 colours or a gradient at 8-18%) + a small random shift; effects = 1-2 of Arjun Ambient's 3,452 code-drawn effects (`scripts/amb/fxlib.py`) at the channel's Ambient strength. Every channel owns one of 100 slots (`make_lh_channels.py` SLOT): no colour look and no effect is shared between two channels. A new channel takes the next free slot.
    - **captions**: `hays_mind`, `sacred_wisdom`, `safe_nights` also rotate a typewriter caption on a torn black bar.
+
+Footage like Arjun's randomizer (v7.0, 31 Dec 2026): every channel style has `clip_inpoint: random` - each shot starts at a random place inside its clip (seeded per video), never always at the clip's start. `ipa_300` cuts are random 1-5 s (`pace_override` target 3, min 1, max 5, wide `rhythm`), so the lengths are spread from 1 to 5 s, not even. Shorter cuts use more clips: a 4-hour `ipa_300` video takes about 4,800 shots.
 
 Cards on/off is Arjun's choice per channel: Settings `cards` (on / off, default on) -> `plan.py timeline --job <dir> --style <style> --cards on|off`. With off, no text card at all in that channel's videos (captions only).
 

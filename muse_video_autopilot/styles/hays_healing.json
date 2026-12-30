@@ -2299,6 +2299,7 @@
   "was": "Ambient 'Hay's Healing' + Studio ab7ae8eb",
   "slot": 1
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.55,
  "overlay_pair": true,
  "tint_layer": {

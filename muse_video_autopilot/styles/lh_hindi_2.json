@@ -2577,6 +2577,7 @@
   "was": "Ambient 'lh hindi 2' + Studio 6079d561",
   "slot": 6
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.26,
  "overlay_pair": true,
  "tint_layer": {

@@ -2515,6 +2515,7 @@
   "was": "Ambient 'lh hindi 1' + Studio d4e09161",
   "slot": 5
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.26,
  "overlay_pair": true,
  "tint_layer": {

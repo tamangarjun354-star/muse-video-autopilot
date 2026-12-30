@@ -2063,6 +2063,7 @@
   "was": "new in Muse (30 Dec 2026)",
   "slot": 8
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.15,
  "overlay_pair": false,
  "tint_layer": {

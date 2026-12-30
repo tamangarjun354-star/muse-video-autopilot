@@ -2248,6 +2248,7 @@
   "was": "Ambient 'Hay's Safe Nights' + Studio 1924390a",
   "slot": 3
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.1,
  "overlay_pair": false,
  "tint_layer": {

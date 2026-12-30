@@ -186,7 +186,7 @@ def tokens_with_breaks(text):
             for t in toks]
 
 
-def split_region(a, b, cands, target, max_len, min_len, rnd):
+def split_region(a, b, cands, target, max_len, min_len, rnd, rhythm=None):
     """cut times inside [a, b): about one shot per `target` seconds, lengths varied, each cut moved to the
     nearest word start (preferring a sentence or phrase end), no piece longer than max_len.
     cands = [(time, strength)] of word starts inside the scene."""
@@ -198,7 +198,7 @@ def split_region(a, b, cands, target, max_len, min_len, rnd):
     n = min(n, int(span // min_len))
     if n <= 1:
         return [a]
-    wts = [rnd.choice(RHYTHM) for _ in range(n)]
+    wts = [rnd.choice(rhythm or RHYTHM) for _ in range(n)]   # v7.0: a style may widen the spread (pace_override.rhythm)
     tot = sum(wts)
     cuts, acc = [a], 0.0
     for k in range(n - 1):
@@ -543,7 +543,7 @@ def timeline(a):
         mn = 0.9 if mont else P["min"]
 
         def split(a, b):
-            return split_region(a, b, cands, tgt, mx, mn, rnd)
+            return split_region(a, b, cands, tgt, mx, mn, rnd, None if mont else P.get("rhythm"))
         if not hold:
             cuts = split(start, end)
         elif d > hold + (0.9 if lay in SHORT_CARDS else P["min"]):   # the rest of the scene continues as normal footage

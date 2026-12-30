@@ -689,13 +689,15 @@ def calm_music(job, rdir, tracks):
 
 # ---------- one shot ----------
 
-def video_input(src, info, D):
+def video_input(src, info, D, inpoint=None):
     """input args + the clip's timing filters, ending at {FPS} fps.
     A clip shorter than the shot is slowed (up to 2x) and then held, never looped (found live: loops read
     as the same footage twice). Frame rate: a 25 / 24 / 50 fps clip (most stock) or a slowed one, made 30
     with `fps`, repeats a frame every few frames: a visible stutter (measured on V0006: every 6th frame
     identical on 25 fps clips). `framerate` blends neighbouring frames instead, so motion stays even."""
     start = 0.5 if info["duration"] > D + 1.5 else 0
+    if inpoint is not None and info["duration"] - D - 0.5 > 0.5:   # v7.0 (Arjun 31 Dec): a random part of the clip, not always its start
+        start = round(min(max(0.5, float(inpoint)), info["duration"] - D - 0.5), 2)
     avail = max(0.1, info["duration"] - start)
     f = min(D / avail, 2.0) if avail < D else 1.0
     src_fps = info.get("fps") or FPS
@@ -1011,7 +1013,7 @@ def shot_graph(s, src, info, style, tin, tout, overlays, srcs=None):
         base = "[0:v]" + still_frames(N) + kenburns(zx, cx, cy)
         base += "".join("," + f for f in treatment_filters(s.get("treatment")))
     else:
-        inp, slow = video_input(src, info, D)
+        inp, slow = video_input(src, info, D, s.get("inpoint"))
         ar = info["width"] / max(1, info["height"])
         if ar < 1.5:   # vertical / square clip: blurred fill behind it
             base = (f"[0:v]{slow},split=2[va][vb];[va]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
@@ -1274,6 +1276,10 @@ def main(a):
                 and mrnd.random() < float(style["flip_clips"])):
             s["flip"] = True
             n_flip += 1
+        if (style.get("clip_inpoint") == "random" and info and not info["is_image"] and info["duration"]
+                and str(media[s["sid"]].get("source", "")) in ("library", "pexels", "pixabay", "own")):
+            # v7.0 (Arjun 31 Dec, like his randomizer): start the shot at a random place in the clip
+            s["inpoint"] = round(mrnd.uniform(0.5, max(0.5, info["duration"] - s["frames"] / FPS - 0.5)), 2)
         if info and (info["is_image"] or not info["duration"]):
             src = prep_image(src, job / "media" / f"{s['sid']}.prep.jpg")
             if s.get("treatment") in ("lighttable", "archive_print"):

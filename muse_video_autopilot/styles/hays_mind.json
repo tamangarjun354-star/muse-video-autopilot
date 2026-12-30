@@ -2626,6 +2626,7 @@
   "was": "Ambient 'only for hay's mind' + Studio 70525552",
   "slot": 2
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.55,
  "overlay_pair": true,
  "tint_layer": {

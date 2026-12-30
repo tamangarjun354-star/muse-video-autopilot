@@ -2585,6 +2585,7 @@
   "was": "Ambient 'After Back' + Studio 4d71515b",
   "slot": 4
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.55,
  "overlay_pair": true,
  "tint_layer": {

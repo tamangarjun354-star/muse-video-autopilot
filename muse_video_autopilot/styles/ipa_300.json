@@ -3,8 +3,8 @@
  "label": "Inner Peace Awakening (300 wala) - English, 4h sleep",
  "description": "Inner Peace Awakening (300 wala) - English, 4h sleep. Moved from Arjun Software (Ambient '300 wala' + Studio 1970cf11). Built on lh_ambient: calm nature from the Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken word in colour; font, colour, grade and effect change every video. Effects max 15% opacity.",
  "pace": {
-  "min_shot_s": 4.0,
-  "max_shot_s": 12.0
+  "min_shot_s": 1.0,
+  "max_shot_s": 5.0
  },
  "video_share": 0.95,
  "sources": [
@@ -2142,9 +2142,19 @@
  "clip_library_set": "all_sources",
  "flip_clips": 0.5,
  "pace_override": {
-  "target": 7.0,
-  "min": 4.0,
-  "max_plain": 12.0
+  "target": 3.0,
+  "min": 1.0,
+  "max_plain": 5.0,
+  "rhythm": [
+   0.35,
+   0.5,
+   0.7,
+   0.9,
+   1.1,
+   1.35,
+   1.6,
+   1.75
+  ]
  },
  "library_ban": [
   "3d",
@@ -2439,6 +2449,7 @@
   "was": "Ambient '300 wala' + Studio 1970cf11",
   "slot": 0
  },
+ "clip_inpoint": "random",
  "overlay_alpha": 0.55,
  "overlay_pair": true,
  "tint_layer": {
