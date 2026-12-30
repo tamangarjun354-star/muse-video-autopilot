@@ -54,6 +54,8 @@ def look_filters(style):
          f"saturation={g.get('saturation', 1)}:gamma={g.get('gamma', 1)}"]
     if g.get("sepia"):
         f.append(sepia_mixer(g["sepia"]))
+    if g.get("lut"):   # v6.8: an Arjun Ambient colour look (looklib .cube)
+        f.append("lut3d=file='" + str(g["lut"]).replace("\\", "/").replace("'", "") + "'")
     if g.get("extra"):
         f.append(g["extra"])
     if g.get("vignette"):
@@ -1224,6 +1226,27 @@ def main(a):
         tint = tuple(random.Random(seed * 13 + 5).choice(tints)) if tints else None
         texture = fx.soft_frames(rdir / "fx" / ov, ov, seed=seed, strength=float(style.get("overlay_strength", 1.0)), tint=tint)
 
+    textures = [texture] if texture else []
+    if str(style.get("overlay", "")).startswith("amb:"):   # v6.8: Arjun Ambient effects (amb/fxlib), 1-2 per video
+        import amb_bridge
+        e1 = style["overlay"][4:]
+        alpha = float(style.get("overlay_alpha", 0.15)) * float(style.get("overlay_strength", 1.0))
+        textures.append(amb_bridge.fx_overlay(rdir / "fx" / "amb1", e1, seed=seed, alpha_max=alpha))
+        if style.get("overlay_pair"):
+            pool = [o["name"][4:] for o in (style.get("variety") or {}).get("overlays", [])
+                    if o["name"].startswith("amb:") and amb_bridge.fxlib.goes_with(e1, o["name"][4:])]
+            if pool:
+                e2 = random.Random(seed * 7 + 1).choice(sorted(pool))
+                textures.append(amb_bridge.fx_overlay(rdir / "fx" / "amb2", e2, seed=seed + 1, alpha_max=alpha * 0.7))
+                style["overlay2"] = e2
+    if style["grade"].get("lut_id"):   # v6.8: Arjun Ambient colour look -> .cube
+        import amb_bridge
+        style["grade"]["lut"] = amb_bridge.lut(style["grade"]["lut_id"], rdir / "luts", strong=bool(style["grade"].get("strong", True)))
+    tl_ = style.get("tint_layer")
+    if tl_:   # v6.8: the Ambient app's colour layer: one colour (or a gradient) over the picture at 8-18%
+        import amb_bridge
+        textures.append(amb_bridge.tint_layer(rdir / "fx" / "tint", tl_, seed))
+
     # segments
     seg_list, t0 = [], time.time()
     done_now = 0
@@ -1258,8 +1281,9 @@ def main(a):
             info = probe(src)
             info["is_image"] = True
         overlays = []
-        if texture and s["layout"] not in GRAPHIC_LAYOUTS:
-            overlays.append((texture, 0, 0, 0.0, True))
+        if s["layout"] not in GRAPHIC_LAYOUTS:
+            for tx_ in textures:
+                overlays.append((tx_, 0, 0, 0.0, True))
         for tname, half in (("in", tin), ("out", tout)):
             if half in leak_lists:
                 L = 0.9 if half == "light_leak" else 1.1

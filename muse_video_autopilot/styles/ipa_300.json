@@ -20,7 +20,7 @@
   "sepia": 0.03,
   "grain": 2,
   "vignette": 0.25,
-  "extra": "colorbalance=rs=0.02:bs=-0.02:rh=0.02:bh=-0.02"
+  "extra": ""
  },
  "letterbox": 0,
  "motion": {
@@ -255,227 +255,638 @@
   "volume_db": -22,
   "no_beats": true
  },
- "layout_hint": "Only full. No other layouts, cards or on-screen texts: the running captions carry the words.",
+ "layout_hint": "Mostly full. Text cards only where the words call for them: `bullets` when a line lists 2-4 things (title + the points, `card.at` the spoken words of each point), `stat` for a count that opens a section ('5 ideas' + a short subtitle: value = the count words, label = the subtitle), `quote` for the hook line or the one sentence that matters most in a part (text = that line word for word, who empty). At most one card a minute, never two in a row, nothing in the first 8 s except a `quote` hook.",
  "planner_hint": "Louise Hay POV talk to one listener. Every shot shows something calm and real that fits its line: nature (sea, lake, river, rain, forest, flowers, mountains, sunrise, clouds, sky), light (window light, candle, sun through leaves), and gentle life moments shown without faces (hands writing a journal, hands holding tea, feet walking on a path, a person seen from behind at a window). Never an identifiable face, never Louise Hay or any real person, no text, signs or logos in the picture, no AI/CGI or cartoon look, no holiday decoration, nothing dark, sad or scary, no city traffic or crowds. Vary the subject kind from shot to shot (sea, sky, forest, flowers, water, hands, path, light, candle, mountain, garden, room). No cars, roads, city, buildings, crowds, screens or animals at work; mostly nature, sky, water, light and flowers. People only as the code adds them (a calm meditation person now and then): never write a person into a query yourself. Queries: 2-5 filmable words, e.g. 'sunlight through forest leaves', 'calm lake at dawn', 'waves on a quiet beach', 'mist over green hills', 'rain drops on a window', 'golden clouds at sunset'.",
  "ai_image_prompt": "Calm, warm natural-light photograph, soft and peaceful, nature, light, water, sky or quiet home details, no people's faces, no text, no logos:",
  "variety": {
   "_note": "lh_ambient: every video draws one from each pool; caption_sets, grades and overlays are each used once before any repeats and never twice in a row (common.py rotate_pools); grades get a small random colour shift per video (grade_jitter).",
   "grades": [
    {
-    "name": "golden_warm",
-    "contrast": 1.05,
-    "brightness": 0.0,
-    "saturation": 1.12,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.1:gg=1.02:bb=0.84"
-   },
-   {
-    "name": "teal_cool",
-    "contrast": 1.05,
-    "brightness": 0.0,
-    "saturation": 1.05,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.86:gg=1.0:bb=1.1,curves=r='0/0 0.5/0.45 1/0.95':b='0/0.05 0.5/0.55 1/1'"
-   },
-   {
-    "name": "rose_pink",
-    "contrast": 1.03,
-    "brightness": 0.01,
-    "saturation": 1.08,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.1:gg=0.92:bb=1.02"
-   },
-   {
-    "name": "mint_green",
-    "contrast": 1.03,
-    "brightness": 0.01,
-    "saturation": 1.08,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.92:gg=1.08:bb=0.95"
-   },
-   {
-    "name": "amber_sunset",
-    "contrast": 1.07,
-    "brightness": 0.0,
-    "saturation": 1.18,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.14:gg=0.98:bb=0.76,curves=r='0/0.04 1/1'"
-   },
-   {
-    "name": "lavender",
-    "contrast": 1.03,
-    "brightness": 0.01,
-    "saturation": 1.05,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.03:gg=0.9:bb=1.12"
-   },
-   {
-    "name": "sea_aqua",
-    "contrast": 1.04,
-    "brightness": 0.0,
-    "saturation": 1.1,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.84:gg=1.04:bb=1.06"
-   },
-   {
-    "name": "peach_light",
+    "name": "lk:Clean|Cool|green||rich||bright",
+    "lut_id": "Clean|Cool|green||rich||bright",
+    "strong": true,
     "contrast": 1.0,
-    "brightness": 0.03,
-    "saturation": 1.06,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.08:gg=1.0:bb=0.9,curves=all='0/0.04 1/1'"
-   },
-   {
-    "name": "vivid_nature",
-    "contrast": 1.1,
     "brightness": 0.0,
-    "saturation": 1.35,
+    "saturation": 1.0,
     "gamma": 1.0,
     "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.0:gg=1.04:bb=0.96"
-   },
-   {
-    "name": "sky_blue",
-    "contrast": 1.03,
-    "brightness": 0.02,
-    "saturation": 1.06,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.92:gg=0.98:bb=1.14"
-   },
-   {
-    "name": "honey_film",
-    "contrast": 1.04,
-    "brightness": 0.0,
-    "saturation": 1.05,
-    "gamma": 1.0,
-    "sepia": 0.22,
-    "extra": "colorchannelmixer=rr=1.04:gg=1.0:bb=0.92"
-   },
-   {
-    "name": "forest_deep",
-    "contrast": 1.08,
-    "brightness": -0.03,
-    "saturation": 1.1,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.88:gg=1.08:bb=0.86"
-   },
-   {
-    "name": "magenta_dream",
-    "contrast": 1.04,
-    "brightness": 0.0,
-    "saturation": 1.1,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.15:gg=0.85:bb=1.05"
-   },
-   {
-    "name": "citrus",
-    "contrast": 1.05,
-    "brightness": 0.01,
-    "saturation": 1.15,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.04:gg=1.08:bb=0.78"
-   },
-   {
-    "name": "ice_cool",
-    "contrast": 1.02,
-    "brightness": 0.03,
-    "saturation": 0.68,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.86:gg=1.03:bb=1.1,curves=all='0/0.03 1/1'"
-   },
-   {
-    "name": "dark_moody",
-    "contrast": 1.12,
-    "brightness": -0.07,
-    "saturation": 0.78,
-    "gamma": 0.92,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.96:gg=0.98:bb=1.04"
-   },
-   {
-    "name": "faded_matte",
-    "contrast": 0.86,
-    "brightness": 0.02,
-    "saturation": 0.72,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.0:gg=1.0:bb=0.96,curves=all='0/0.10 1/0.92'"
-   },
-   {
-    "name": "night_blue",
-    "contrast": 1.06,
-    "brightness": -0.06,
-    "saturation": 0.7,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.82:gg=0.94:bb=1.18"
-   },
-   {
-    "name": "dusk_brown",
-    "contrast": 1.06,
-    "brightness": -0.05,
-    "saturation": 0.8,
-    "gamma": 1.0,
-    "sepia": 0.3,
     "extra": ""
    },
    {
-    "name": "grey_calm",
-    "contrast": 0.95,
-    "brightness": -0.02,
-    "saturation": 0.5,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "curves=all='0/0.05 1/0.95'"
-   },
-   {
-    "name": "deep_teal_dark",
-    "contrast": 1.15,
-    "brightness": -0.08,
-    "saturation": 0.85,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=0.82:gg=1.02:bb=1.06"
-   },
-   {
-    "name": "smoky_rose",
+    "name": "lk:Teal & Amber|Cool|pink|crisp|||bright",
+    "lut_id": "Teal & Amber|Cool|pink|crisp|||bright",
+    "strong": true,
     "contrast": 1.0,
-    "brightness": -0.04,
-    "saturation": 0.7,
-    "gamma": 1.0,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.08:gg=0.94:bb=0.98,curves=all='0/0.06 1/0.94'"
-   },
-   {
-    "name": "low_key_warm",
-    "contrast": 1.18,
-    "brightness": -0.09,
-    "saturation": 0.9,
-    "gamma": 0.9,
-    "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.1:gg=0.98:bb=0.84"
-   },
-   {
-    "name": "olive_film",
-    "contrast": 0.95,
     "brightness": 0.0,
-    "saturation": 0.75,
+    "saturation": 1.0,
     "gamma": 1.0,
     "sepia": 0,
-    "extra": "colorchannelmixer=rr=1.0:gg=1.06:bb=0.82,curves=all='0/0.07 1/0.96'"
+    "extra": ""
+   },
+   {
+    "name": "lk:Teal & Amber|Golden|green|crisp|muted||",
+    "lut_id": "Teal & Amber|Golden|green|crisp|muted||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Teal & Amber|Golden|green|soft||faded|bright",
+    "lut_id": "Teal & Amber|Golden|green|soft||faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Teal & Amber|Soft warm||crisp||faded|deep",
+    "lut_id": "Teal & Amber|Soft warm||crisp||faded|deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Blue||soft|rich|faded|deep",
+    "lut_id": "Golden Light|Blue||soft|rich|faded|deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Golden|green|crisp|||",
+    "lut_id": "Golden Light|Golden|green|crisp|||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Golden|rose|soft|||deep",
+    "lut_id": "Golden Light|Golden|rose|soft|||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Neutral|pink|soft|muted||",
+    "lut_id": "Golden Light|Neutral|pink|soft|muted||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Soft cool|rose|||faded|bright",
+    "lut_id": "Golden Light|Soft cool|rose|||faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Soft warm|green|soft|muted||",
+    "lut_id": "Golden Light|Soft warm|green|soft|muted||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Golden Light|Warm|green|crisp|rich||",
+    "lut_id": "Golden Light|Warm|green|crisp|rich||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Blue Shadows|Golden|pink|||faded|",
+    "lut_id": "Blue Shadows|Golden|pink|||faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Blue Shadows|Neutral|rose|soft|muted||bright",
+    "lut_id": "Blue Shadows|Neutral|rose|soft|muted||bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Blue Shadows|Soft cool|green||rich||deep",
+    "lut_id": "Blue Shadows|Soft cool|green||rich||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Blue Shadows|Warm|pink|soft||faded|bright",
+    "lut_id": "Blue Shadows|Warm|pink|soft||faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Green Shadows|Cool|green|soft|rich||deep",
+    "lut_id": "Green Shadows|Cool|green|soft|rich||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Green Shadows|Cool|leafy|||faded|",
+    "lut_id": "Green Shadows|Cool|leafy|||faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Green Shadows|Cool|||rich|faded|",
+    "lut_id": "Green Shadows|Cool|||rich|faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Green Shadows|Soft cool|leafy|soft|||deep",
+    "lut_id": "Green Shadows|Soft cool|leafy|soft|||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Green Shadows|Soft warm|green||rich||deep",
+    "lut_id": "Green Shadows|Soft warm|green||rich||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Lavender|Soft cool|green|soft|||",
+    "lut_id": "Lavender|Soft cool|green|soft|||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Film|Golden|green|crisp||faded|deep",
+    "lut_id": "Film|Golden|green|crisp||faded|deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Film|Neutral||crisp|||",
+    "lut_id": "Film|Neutral||crisp|||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Moody|Cool|pink|crisp|rich|faded|",
+    "lut_id": "Moody|Cool|pink|crisp|rich|faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Moody|Cool|||rich|faded|bright",
+    "lut_id": "Moody|Cool|||rich|faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Moody|Golden|rose|soft|||bright",
+    "lut_id": "Moody|Golden|rose|soft|||bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Moody|Soft cool|leafy|soft|rich||bright",
+    "lut_id": "Moody|Soft cool|leafy|soft|rich||bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Moody|Soft warm|leafy|||faded|bright",
+    "lut_id": "Moody|Soft warm|leafy|||faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Blue|rose|soft|rich||bright",
+    "lut_id": "Dark Cinematic|Blue|rose|soft|rich||bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Cool|leafy|crisp|||bright",
+    "lut_id": "Dark Cinematic|Cool|leafy|crisp|||bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Golden|||muted|faded|deep",
+    "lut_id": "Dark Cinematic|Golden|||muted|faded|deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Soft cool|pink|crisp|rich||",
+    "lut_id": "Dark Cinematic|Soft cool|pink|crisp|rich||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Soft warm|rose||muted|faded|bright",
+    "lut_id": "Dark Cinematic|Soft warm|rose||muted|faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Warm|leafy|crisp|rich||deep",
+    "lut_id": "Dark Cinematic|Warm|leafy|crisp|rich||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Cinematic|Warm|pink|crisp|rich||bright",
+    "lut_id": "Dark Cinematic|Warm|pink|crisp|rich||bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Night Blue|Cool|leafy|crisp||faded|",
+    "lut_id": "Night Blue|Cool|leafy|crisp||faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Night Blue|Neutral|leafy|crisp|||deep",
+    "lut_id": "Night Blue|Neutral|leafy|crisp|||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Night Blue|Soft warm|green|crisp|||deep",
+    "lut_id": "Night Blue|Soft warm|green|crisp|||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Night Blue|Soft warm|rose||rich||",
+    "lut_id": "Night Blue|Soft warm|rose||rich||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Deep Forest|Golden|green|crisp|||",
+    "lut_id": "Deep Forest|Golden|green|crisp|||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Deep Forest|Golden|pink|soft|muted||",
+    "lut_id": "Deep Forest|Golden|pink|soft|muted||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Deep Forest|Neutral|leafy|crisp|rich|faded|",
+    "lut_id": "Deep Forest|Neutral|leafy|crisp|rich|faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Deep Forest|Soft cool|green|crisp|rich|faded|bright",
+    "lut_id": "Deep Forest|Soft cool|green|crisp|rich|faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Blue||crisp|rich|faded|bright",
+    "lut_id": "Warm Dark|Blue||crisp|rich|faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Blue|green|||faded|deep",
+    "lut_id": "Warm Dark|Blue|green|||faded|deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Blue|green|soft|muted||deep",
+    "lut_id": "Warm Dark|Blue|green|soft|muted||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Blue|pink||muted||deep",
+    "lut_id": "Warm Dark|Blue|pink||muted||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Neutral|leafy|crisp|||deep",
+    "lut_id": "Warm Dark|Neutral|leafy|crisp|||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Soft cool|leafy|crisp|||deep",
+    "lut_id": "Warm Dark|Soft cool|leafy|crisp|||deep",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Soft warm|green|soft|rich|faded|",
+    "lut_id": "Warm Dark|Soft warm|green|soft|rich|faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Soft warm|leafy|crisp||faded|bright",
+    "lut_id": "Warm Dark|Soft warm|leafy|crisp||faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Warm Dark|Warm|green|crisp||faded|bright",
+    "lut_id": "Warm Dark|Warm|green|crisp||faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Matte|Soft cool|pink|soft|rich||",
+    "lut_id": "Dark Matte|Soft cool|pink|soft|rich||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Dark Matte|Warm|green|crisp|rich|faded|bright",
+    "lut_id": "Dark Matte|Warm|green|crisp|rich|faded|bright",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Faded 70s|Golden||soft||faded|",
+    "lut_id": "Faded 70s|Golden||soft||faded|",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
+   },
+   {
+    "name": "lk:Faded 70s|Soft warm|rose|crisp|||",
+    "lut_id": "Faded 70s|Soft warm|rose|crisp|||",
+    "strong": true,
+    "contrast": 1.0,
+    "brightness": 0.0,
+    "saturation": 1.0,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": ""
    }
   ],
   "texture": [
@@ -1162,22 +1573,70 @@
   ],
   "overlays": [
    {
-    "name": "petals"
+    "name": "amb:Sakura|Rose|falls straight|from the top|flat"
    },
    {
-    "name": "snow"
+    "name": "amb:Blossoms|White|falls straight|in the corners|deep"
    },
    {
-    "name": "flow"
+    "name": "amb:Blossoms|Lavender|blows right|whole picture|flat"
    },
    {
-    "name": "bokeh"
+    "name": "amb:Rose Petals|Rose|blows left|from the top|flat"
    },
    {
-    "name": "sparkle"
+    "name": "amb:Lotus Petals|Lavender|swirls|in the corners|deep"
    },
    {
-    "name": "pollen"
+    "name": "amb:Maple Leaves|Rose|blows left|from the top|flat"
+   },
+   {
+    "name": "amb:Snow|Sky|blows left|whole picture|deep"
+   },
+   {
+    "name": "amb:Snow|Sky|blows left|from the top|deep"
+   },
+   {
+    "name": "amb:Butterflies|Lavender|drifts right|in the middle|flat"
+   },
+   {
+    "name": "amb:Butterflies|Warm Gold|floats|on the sides|deep"
+   },
+   {
+    "name": "amb:Hearts|Soft Pink|rises|whole picture|flat"
+   },
+   {
+    "name": "amb:Hearts|Soft Pink|drifts right|from the top|deep"
+   },
+   {
+    "name": "amb:Hearts|Warm Gold|floats|from the top|deep"
+   },
+   {
+    "name": "amb:Dust|Warm Gold|swirls|in the corners|deep"
+   },
+   {
+    "name": "amb:Dust|Warm Gold|drifts right|in the corners|flat"
+   },
+   {
+    "name": "amb:Sparkles|Sky|drifts left|in the middle|flat"
+   },
+   {
+    "name": "amb:Fireflies|Emerald|swirls|in the corners|flat"
+   },
+   {
+    "name": "amb:Light Leak|Peach|from the left|breathes"
+   },
+   {
+    "name": "amb:Sun Flare|Amber|top right|drifts"
+   },
+   {
+    "name": "amb:Sun Flare|Rose|left|drifts"
+   },
+   {
+    "name": "amb:Sunset Glow|Warm Gold|right|breathes"
+   },
+   {
+    "name": "amb:Spirit Orbs|Mint|many|rise slowly"
    }
   ],
   "grade_jitter": {
@@ -1188,6 +1647,488 @@
   "overlay_strength": [
    0.85,
    1.0
+  ],
+  "card_sets": [
+   {
+    "name": "K01",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_center",
+    "quote": "lh_hook",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "diamond",
+     "dim": 0.45,
+     "dim_color": "#0A0A0A",
+     "x": 0.07,
+     "soft": "#ECE6DA",
+     "bar": "#FFFFFF",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K02",
+    "bullets": "lh_list_num",
+    "stat": "lh_number_center",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "diamond",
+     "dim": 0.56,
+     "dim_color": "#07090C",
+     "x": 0.077,
+     "soft": "#ECE6DA",
+     "bar": "#FFFFFF",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K03",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_big",
+    "quote": "lh_hook",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": false,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#C9A55C",
+     "mark": "diamond",
+     "dim": 0.55,
+     "dim_color": "#0B0906",
+     "x": 0.07,
+     "soft": "#ECE6DA",
+     "bar": "#E6DCCB",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K04",
+    "bullets": "lh_list_center",
+    "stat": "lh_number_corner",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "square",
+     "dim": 0.51,
+     "dim_color": "#0A0A0A",
+     "x": 0.095,
+     "soft": "#ECE6DA",
+     "bar": "#E6DCCB",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K05",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_big",
+    "quote": "lh_hook_words",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": false,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "square",
+     "dim": 0.54,
+     "dim_color": "#120C08",
+     "x": 0.092,
+     "soft": "#ECE6DA",
+     "bar": "#E6DCCB",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K06",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_center",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": false,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "diamond",
+     "dim": 0.49,
+     "dim_color": "#0B0906",
+     "x": 0.082,
+     "soft": "#ECE6DA",
+     "bar": "#C9A55C",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K07",
+    "bullets": "lh_list_num",
+    "stat": "lh_number_corner",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": true,
+     "title_track": 2,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#C9A55C",
+     "mark": "diamond",
+     "dim": 0.5,
+     "dim_color": "#120C08",
+     "x": 0.064,
+     "soft": "#ECE6DA",
+     "bar": "#FFFFFF",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K08",
+    "bullets": "lh_list_center",
+    "stat": "lh_number_center",
+    "quote": "lh_hook",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": true,
+     "title_track": 4,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#C9A55C",
+     "mark": "diamond",
+     "dim": 0.46,
+     "dim_color": "#0A0A0A",
+     "x": 0.079,
+     "soft": "#ECE6DA",
+     "bar": "#E6DCCB",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K09",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_big",
+    "quote": "lh_hook_words",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "diamond",
+     "dim": 0.49,
+     "dim_color": "#0B0906",
+     "x": 0.09,
+     "soft": "#ECE6DA",
+     "bar": "#C9A55C",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K10",
+    "bullets": "lh_list_center",
+    "stat": "lh_number_center",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": true,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "square",
+     "dim": 0.54,
+     "dim_color": "#0A0A0A",
+     "x": 0.081,
+     "soft": "#ECE6DA",
+     "bar": "#C9A55C",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K11",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_center",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 2,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "square",
+     "dim": 0.58,
+     "dim_color": "#07090C",
+     "x": 0.078,
+     "soft": "#ECE6DA",
+     "bar": "#FFFFFF",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K12",
+    "bullets": "lh_list_center",
+    "stat": "lh_number_center",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 2,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "square",
+     "dim": 0.59,
+     "dim_color": "#120C08",
+     "x": 0.099,
+     "soft": "#ECE6DA",
+     "bar": "#C9A55C",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K13",
+    "bullets": "lh_list_center",
+    "stat": "lh_number_center",
+    "quote": "lh_hook",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 4,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#C9A55C",
+     "mark": "square",
+     "dim": 0.54,
+     "dim_color": "#0A0A0A",
+     "x": 0.084,
+     "soft": "#ECE6DA",
+     "bar": "#E6DCCB",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K14",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_center",
+    "quote": "lh_hook_words",
+    "lh": {
+     "title_font": [
+      "Teko.ttf",
+      "SemiBold"
+     ],
+     "title_upper": true,
+     "title_track": 4,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "diamond",
+     "dim": 0.44,
+     "dim_color": "#0B0906",
+     "x": 0.07,
+     "soft": "#ECE6DA",
+     "bar": "#E6DCCB",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K15",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_big",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": true,
+     "title_track": 4,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#C9A55C",
+     "mark": "diamond",
+     "dim": 0.44,
+     "dim_color": "#07090C",
+     "x": 0.096,
+     "soft": "#ECE6DA",
+     "bar": "#C9A55C",
+     "text": "#FFFFFF"
+    }
+   },
+   {
+    "name": "K16",
+    "bullets": "lh_list_panel",
+    "stat": "lh_number_big",
+    "quote": "lh_hook_band",
+    "lh": {
+     "title_font": [
+      "Oswald.ttf",
+      "Bold"
+     ],
+     "title_upper": true,
+     "title_track": 0,
+     "body_font": [
+      "Montserrat.ttf",
+      "SemiBold"
+     ],
+     "serif_font": [
+      "InstrumentSerif-Regular.ttf",
+      null
+     ],
+     "accent": "#E2C17A",
+     "mark": "square",
+     "dim": 0.44,
+     "dim_color": "#0B0906",
+     "x": 0.078,
+     "soft": "#ECE6DA",
+     "bar": "#C9A55C",
+     "text": "#FFFFFF"
+    }
+   }
   ]
  },
  "text_rules": false,
@@ -1436,7 +2377,8 @@
  "rotate_pools": [
   "caption_sets",
   "grades",
-  "overlays"
+  "overlays",
+  "card_sets"
  ],
  "library_categories": [
   "Aurora",
@@ -1494,23 +2436,22 @@
   "id": "ipa_300",
   "lang": "en",
   "logo": "assets/logos/ipa_300.png",
-  "was": "Ambient '300 wala' + Studio 1970cf11"
+  "was": "Ambient '300 wala' + Studio 1970cf11",
+  "slot": 0
  },
- "overlay_tints": [
-  [
-   255,
-   236,
-   190
+ "overlay_alpha": 0.55,
+ "overlay_pair": true,
+ "tint_layer": {
+  "colors": [
+   "#FFC24D",
+   "#FF7A3B",
+   "#2FC7C7",
+   "#B56BFF",
+   "#FF3B3B",
+   "#36D97A"
   ],
-  [
-   255,
-   246,
-   222
-  ],
-  [
-   255,
-   226,
-   170
-  ]
- ]
+  "min": 8,
+  "max": 18,
+  "gradient": 0.5
+ }
 }

@@ -477,3 +477,8 @@ KINDS = {"chapter:number": chapter_number, "chapter:band": chapter_band, "title:
          "lower_third:tag": lower_tag, "quote:editorial": quote_editorial}
 FULL = {"chapter:number", "chapter:band", "title:words", "title:side", "stat:ring", "stat:bar", "stat:stamp",
         "list_item:circle", "list_item:tab", "quote:editorial"}
+
+# v6.8: the Louise Hay channels' list / count / hook cards (lhcards.py)
+import lhcards  # noqa: E402
+KINDS.update(lhcards.KINDS)
+FULL |= lhcards.FULL

@@ -163,7 +163,8 @@ def text_effects():
         import frames
         items = {"chapter": {"text": "A chapter", "number": 2}, "title": {"text": "A title", "sub": "sub"},
                  "stat": {"text": "30", "sub": "years"}, "list_item": {"text": "An item", "number": 1},
-                 "lower_third": {"text": "A name", "sub": "a role"}, "quote": {"text": "A short quote.", "sub": "someone"}}
+                 "lower_third": {"text": "A name", "sub": "a role"}, "quote": {"text": "A short quote.", "sub": "someone"},
+                 "bullets": {"text": "A list", "points": ["One", "Two", "Three"]}}
         for i, ck in enumerate(cards.KINDS):   # v6 card designs
             kind, var = ck.split(":")
             g2 = dict(st["gfx"], card_set={kind: var})

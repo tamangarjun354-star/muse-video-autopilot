@@ -91,3 +91,18 @@ def caption_sets(fonts, colours=None, positions=("center", "bottom"), seed=1, ta
             "max_words": r.choice([3, 4, 4]), "box_w": 0.8, "pos": positions[k % len(positions)],
         })
     return out
+
+
+def typewriter_sets(seed, tag="T", n=6):
+    """the typewriter caption on a torn black bar (Arjun's 4th example): white Courier, no highlight"""
+    r = random.Random(seed * 3 + 1)
+    out = []
+    for k in range(1, n + 1):
+        out.append({"name": f"{tag}{k:02d}", "label": f"{tag}{k:02d} typewriter bar", "font": "CourierPrime-Bold.ttf", "weight": None,
+                    "size": r.choice([44, 46, 48]), "uppercase": False, "color": "#FFFFFF", "hl_color": "#FFFFFF",
+                    "hl_colors": None, "hl_per_word": False, "hl_trail": False, "hl_box": None, "dim_future": False,
+                    "box": {"shape": "banner", "color": "#000000", "alpha": round(r.uniform(0.78, 0.9), 2), "tooth": r.choice([18, 22, 26]),
+                            "teeth": r.choice([2, 3, 4]), "padx": 34, "pady": 10, "extend": r.choice([40, 80, 120])},
+                    "stroke": 0, "stroke_color": "#000000", "soft_shadow": None, "max_words": r.choice([7, 8, 9]), "box_w": 0.82,
+                    "pos": "bottom"})
+    return out
