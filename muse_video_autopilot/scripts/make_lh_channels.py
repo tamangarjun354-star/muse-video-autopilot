@@ -149,6 +149,7 @@ def build(cid, c, base, seed):
     s["channel"]["slot"] = slot
     v["card_sets"] = card_sets(cid, seed)
     s["rotate_pools"] = ["caption_sets", "grades", "overlays", "card_sets"]
+    s["card_gap_s"] = 60 if cid not in ("ipa_300", "safe_nights") else 150   # sleep channels: fewer cards
     s["layout_hint"] = ("Mostly full. Text cards only where the words call for them: `bullets` when a line lists 2-4 things "
                         "(title + the points, `card.at` the spoken words of each point), `stat` for a count that opens a "
                         "section ('5 ideas' + a short subtitle: value = the count words, label = the subtitle), `quote` for the "

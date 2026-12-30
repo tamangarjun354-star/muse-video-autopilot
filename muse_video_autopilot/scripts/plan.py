@@ -604,6 +604,23 @@ def timeline(a):
                 sh["insert"], last_q = pool.get("name", "insert"), q
                 n_ins += 1
                 nxt = k_ + r2.randint(lo, hi)
+    # v6.8 (Arjun 30 Dec 2026: "jaba chaixa taba matrai"): in styles with card_gap_s, a text card only where the plan
+    # asked for one AND it is at least card_gap_s after the last card, never two scenes in a row, and in the first 8 s
+    # only a hook (quote). Extra cards become plain footage scenes (the words stay in the captions).
+    gap_ = style.get("card_gap_s")
+    dropped = []
+    if gap_:
+        last_t, last_i = -1e9, -9
+        for i_, o in enumerate(out):
+            if o["layout"] == "full":
+                continue
+            if (o["start"] < 8 and o["layout"] != "quote") or o["start"] - last_t < float(gap_) or i_ - last_i < 2:
+                dropped.append(f"{o['id']}:{o['layout']}")
+                o["layout"], o["card"] = "full", {}
+                for sh in o["shots"]:
+                    sh["layout"] = "full"
+                continue
+            last_t, last_i = o["start"], i_
     short = [o["id"] for o in out if o["dur"] < 1.2]
     if short:
         raise StepError("plan_check", f"scenes shorter than 1.2 s: {short[:10]} - merge them with a neighbour", retry=False)
@@ -661,6 +678,7 @@ def timeline(a):
                                        "structure": structure, "main_subject": str(plan.get("main_subject") or "").strip().lower(),
                                        "scenes": out})
     return {"scenes": len(out), "shots": n_shots, "avg_shot_s": round(avg, 2), "duration": round(dur, 2),
+            "cards": sum(1 for o in out if o["layout"] != "full"), "cards_made_plain": dropped,
             "pacing": pacing, "longest_shot_s": round(max(lens), 1),
             "share_over_6s": round(sum(x for x in lens if x > 6) / dur, 3),
             "fewest_cuts_in_a_minute": min(per_min) if per_min else None,

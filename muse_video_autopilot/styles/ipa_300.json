@@ -2453,5 +2453,6 @@
   "min": 8,
   "max": 18,
   "gradient": 0.5
- }
+ },
+ "card_gap_s": 150
 }
