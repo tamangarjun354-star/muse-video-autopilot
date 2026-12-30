@@ -53,6 +53,39 @@ def font(name, size, weight=None):
     return f
 
 
+_CMAPS = {}
+# v6.8: a font that lacks the text's letters (Russian in a Latin-only face, Hindi in a Latin face) would draw boxes:
+# swap to the first of these that has every letter (same look family: heavy sans, then serif)
+FALLBACK = [("Montserrat.ttf", "Black"), ("Rubik.ttf", "Black"), ("Nunito.ttf", "Black"), ("RobotoCondensed-ExtraBold.ttf", None),
+            ("Oswald.ttf", "Bold"), ("PlayfairDisplay.ttf", None), ("Mukta-ExtraBold.ttf", None), ("Baloo2.ttf", "ExtraBold"),
+            ("Hind-Bold.ttf", None), ("Inter.ttf", "SemiBold")]
+
+
+def covers(name, text):
+    if name not in _CMAPS:
+        try:
+            from fontTools.ttLib import TTFont
+            _CMAPS[name] = set(TTFont(str(ASSETS_DIR / "fonts" / name)).getBestCmap())
+        except Exception:
+            _CMAPS[name] = None
+    cm = _CMAPS[name]
+    return cm is None or all(ord(ch) in cm for ch in str(text) if not ch.isspace() and ord(ch) > 0x7F)
+
+
+SERIF_FALLBACK = [("PlayfairDisplay.ttf", None), ("Merriweather-BlackItalic.ttf", None), ("CormorantGaramond-Italic.ttf", None)]
+
+
+def font_for(name, size, weight, text):
+    """font(), but a face that has every letter of text (a serif face falls back to a serif first)"""
+    if covers(name, text):
+        return font(name, size, weight)
+    serif = any(k in name for k in ("Serif", "Playfair", "Cormorant", "Merriweather", "Rozha", "Yatra"))
+    for fn, wt in (SERIF_FALLBACK + FALLBACK if serif else FALLBACK):
+        if covers(fn, text):
+            return font(fn, size, wt)
+    return font(name, size, weight)
+
+
 def ease_out_cubic(x):
     x = max(0.0, min(1.0, x))
     return 1 - (1 - x) ** 3
@@ -516,8 +549,8 @@ def k_card(item, g, fr, chapter=False):
 def k_caption(item, g, fr):
     """item['words'] = [(word, t0, t1)] relative to the item start"""
     cp = g.get("caption", {})
-    f = font(cp.get("font", "Inter.ttf"), cp.get("size", 54), cp.get("weight", "Bold"))
     words = item["words"]
+    f = font_for(cp.get("font", "Inter.ttf"), cp.get("size", 54), cp.get("weight", "Bold"), " ".join(w for w, _, _ in words))
     up = cp.get("uppercase", False)
     toks = [w.upper() if up else w for w, _, _ in words]
     space = f.getlength(" ")

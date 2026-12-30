@@ -35,8 +35,8 @@ def _tr(txt, tracking):
     return 0 if any(ord(ch) > 0x8FF for ch in str(txt)) else tracking
 
 
-def _f(spec, size):
-    return G.font(spec[0], size, spec[1] if len(spec) > 1 else None)
+def _f(spec, size, text=""):
+    return G.font_for(spec[0], size, spec[1] if len(spec) > 1 else None, text)
 
 
 def _r(x):
@@ -68,8 +68,8 @@ def _mark(d, kind, x, y, s, col):
 
 def lh_list(item, g, fr):
     p = _p(g)
-    ft = _f(p["title_font"], 92)
-    fb = _f(p["body_font"], 64)
+    ft = _f(p["title_font"], 92, item.get("text", ""))
+    fb = _f(p["body_font"], 64, " ".join(map(str, item.get("points", []))))
     head = item.get("text", "")
     head = head.upper() if p["title_upper"] else head
     pts = [str(x) for x in item.get("points", [])][:4]
@@ -111,8 +111,8 @@ def lh_list(item, g, fr):
 
 def lh_number(item, g, fr):
     p = _p(g)
-    fv = _f(p["serif_font"], 200)
-    fs = _f(p["body_font"], 50)
+    fv = _f(p["serif_font"], 200, item.get("text", ""))
+    fs = _f(p["body_font"], 50, item.get("sub", ""))
     val, sub = str(item.get("text", "")), str(item.get("sub", ""))
     x0 = int(W * max(0.08, p["x"]))
     vh = G.text_size(fv, "Hg")[1]
@@ -139,7 +139,7 @@ def lh_number(item, g, fr):
 
 def lh_hook(item, g, fr):
     p = _p(g)
-    fq = _f(p["serif_font"], 132)
+    fq = _f(p["serif_font"], 132, item.get("text", ""))
     txt = str(item.get("text", "")).strip('"“”')
     lines = G.wrap(txt, fq, W * 0.66)
     x0 = int(W * max(0.1, p["x"]))
@@ -170,8 +170,8 @@ def lh_hook(item, g, fr):
 def lh_list_center(item, g, fr):
     """centered: the title, a thin rule, the points one under another, each with a short line between"""
     p = _p(g)
-    ft = _f(p["title_font"], 84)
-    fb = _f(p["body_font"], 60)
+    ft = _f(p["title_font"], 84, item.get("text", ""))
+    fb = _f(p["body_font"], 60, " ".join(map(str, item.get("points", []))))
     head = item.get("text", "")
     head = head.upper() if p["title_upper"] else head
     pts = [str(x) for x in item.get("points", [])][:4]
@@ -205,9 +205,9 @@ def lh_list_center(item, g, fr):
 def lh_list_num(item, g, fr):
     """numbered: 01 / 02 / 03 in the accent, the points beside them, on the right side over a fade"""
     p = _p(g)
-    ft = _f(p["title_font"], 80)
-    fn = _f(p["serif_font"], 74)
-    fb = _f(p["body_font"], 58)
+    ft = _f(p["title_font"], 80, item.get("text", ""))
+    fn = _f(p["serif_font"], 74, "0123")
+    fb = _f(p["body_font"], 58, " ".join(map(str, item.get("points", []))))
     head = item.get("text", "")
     head = head.upper() if p["title_upper"] else head
     pts = [str(x) for x in item.get("points", [])][:4]
@@ -242,8 +242,8 @@ def lh_list_num(item, g, fr):
 def lh_list_panel(item, g, fr):
     """a soft dark panel (rounded) in one third of the frame holds the title and the points"""
     p = _p(g)
-    ft = _f(p["title_font"], 70)
-    fb = _f(p["body_font"], 52)
+    ft = _f(p["title_font"], 70, item.get("text", ""))
+    fb = _f(p["body_font"], 52, " ".join(map(str, item.get("points", []))))
     head = item.get("text", "")
     head = head.upper() if p["title_upper"] else head
     pts = [str(x) for x in item.get("points", [])][:4]
@@ -283,8 +283,8 @@ def lh_list_panel(item, g, fr):
 def lh_number_center(item, g, fr):
     """centered: a thin rule above and below, the count word in the serif, the subtitle spaced under it"""
     p = _p(g)
-    fv = _f(p["serif_font"], 190)
-    fs = _f(p["body_font"], 46)
+    fv = _f(p["serif_font"], 190, item.get("text", ""))
+    fs = _f(p["body_font"], 46, item.get("sub", ""))
     val, sub = str(item.get("text", "")), str(item.get("sub", ""))
     vw, vh = G.text_size(fv, val)
     sw = G.text_size(fs, sub, _tr(sub, 4))[0] if sub else 0
@@ -315,9 +315,9 @@ def lh_number_big(item, g, fr):
     val, sub = str(item.get("text", "")), str(item.get("sub", ""))
     m_ = re.match(r"\s*(\d+)\s*(.*)", val)
     num, word = (m_.group(1), m_.group(2)) if m_ else (val[:2], val[2:])
-    fn = _f(p["serif_font"], 420)
-    fw = _f(p["serif_font"], 120)
-    fs = _f(p["body_font"], 46)
+    fn = _f(p["serif_font"], 420, item.get("text", ""))
+    fw = _f(p["serif_font"], 120, item.get("text", ""))
+    fs = _f(p["body_font"], 46, item.get("sub", ""))
     nw, nh = G.text_size(fn, num)
     x0 = int(W * 0.08)
     xw = x0 + nw + 60
@@ -344,8 +344,8 @@ def lh_number_big(item, g, fr):
 def lh_number_corner(item, g, fr):
     """a quiet chapter-style mark low on the left: a small accent label above, the count words, no full dim"""
     p = _p(g)
-    fv = _f(p["serif_font"], 150)
-    fs = _f(p["body_font"], 42)
+    fv = _f(p["serif_font"], 150, item.get("text", ""))
+    fs = _f(p["body_font"], 42, item.get("sub", ""))
     val, sub = str(item.get("text", "")), str(item.get("sub", ""))
     x0 = int(W * 0.07)
     vh = G.text_size(fv, "Hg")[1]
@@ -376,8 +376,8 @@ def lh_number_corner(item, g, fr):
 def lh_hook_center(item, g, fr):
     """centered serif lines, a small accent quote mark above, the frame dimmed"""
     p = _p(g)
-    fq = _f(p["serif_font"], 112)
-    fm = _f(p["serif_font"], 200)
+    fq = _f(p["serif_font"], 112, item.get("text", ""))
+    fm = _f(p["serif_font"], 200, item.get("text", ""))
     txt = str(item.get("text", "")).strip('"“”')
     lines = G.wrap(txt, fq, W * 0.7)
     lh = int(G.text_size(fq, "Hg")[1] * 1.1)
@@ -405,7 +405,7 @@ def lh_hook_center(item, g, fr):
 def lh_hook_words(item, g, fr):
     """the line builds word by word on the left (each word fades up as it lands), accent on the last word"""
     p = _p(g)
-    fq = _f(p["serif_font"], 120)
+    fq = _f(p["serif_font"], 120, item.get("text", ""))
     txt = str(item.get("text", "")).strip('"“”')
     lines = G.wrap(txt, fq, W * 0.64)
     words = [(li, w) for li, ln in enumerate(lines) for w in ln.split()]
@@ -435,7 +435,7 @@ def lh_hook_words(item, g, fr):
 def lh_hook_band(item, g, fr):
     """a soft translucent band across the middle; the line sits on it, a thin accent rule at both ends"""
     p = _p(g)
-    fq = _f(p["serif_font"], 96)
+    fq = _f(p["serif_font"], 96, item.get("text", ""))
     txt = str(item.get("text", "")).strip('"“”')
     lines = G.wrap(txt, fq, W * 0.78)
     lh = int(G.text_size(fq, "Hg")[1] * 1.1)
