@@ -622,6 +622,10 @@ def k_caption(item, g, fr):
                     if k == act and cp.get("hl_box"):
                         d.rounded_rectangle([x - 8, y - 2, x + tw + 8, y + lh + 2], radius=8, fill=rgba(cp["hl_box"], 0.95))
                     col = hl_col if k == act else cp.get("color", "#FFFFFF")
+                    if hl_list and cp.get("hl_per_word"):   # v6.6 lh_ambient: every word its own colour from the palette
+                        wcol = hl_list[(item.get("page", 0) * 5 + k) % len(hl_list)]
+                        if k == act or (cp.get("hl_trail") and k < act):   # said words keep their colour
+                            col = wcol
                     if k == act and cp.get("hl_box"):
                         col = cp.get("hl_text", "#111111")
                     if k > act and cp.get("dim_future", True):

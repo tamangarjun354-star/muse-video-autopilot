@@ -152,6 +152,18 @@ def apply_recipe(style, r):
         s["grade"].update({k: v for k, v in pick["grades"].items() if k != "name"})
     if pick["texture"]:
         s["grade"]["grain"], s["grade"]["vignette"] = pick["texture"]["grain"], pick["texture"]["vignette"]
+    gj = var.get("grade_jitter")
+    if gj and pick["grades"]:   # v6.6: a small colour shift of its own on every video, so even one grade never looks the same twice
+        rj = random.Random(int(r.get("seed", 0)) * 17 + 3)
+        c_ = float(gj.get("rgb", 0.02))
+        # v6.7: channel gains, not colorbalance (measured 30 Dec 2026: colorbalance moved the mean colour < 1/255)
+        sh_ = ":".join(f"{ch}{ch}={1 + rj.uniform(-c_, c_) * 2:.3f}" for ch in "rgb")
+        s["grade"]["extra"] = ",".join(x for x in (s["grade"].get("extra") or "", f"colorchannelmixer={sh_}") if x)
+        s["grade"]["saturation"] = round(float(s["grade"].get("saturation", 1.0)) + rj.uniform(-1, 1) * float(gj.get("saturation", 0)), 3)
+        s["grade"]["brightness"] = round(float(s["grade"].get("brightness", 0.0)) + rj.uniform(-1, 1) * float(gj.get("brightness", 0)), 4)
+    if var.get("overlay_strength"):
+        lo_, hi_ = var["overlay_strength"][:2]
+        s["overlay_strength"] = round(random.Random(int(r.get("seed", 0)) * 23 + 9).uniform(lo_, hi_), 2)
     if pick["transitions"]:
         s["transitions"] = {k: v for k, v in pick["transitions"].items() if k != "name"}
     if pick["placement"]:
@@ -228,11 +240,14 @@ def load_style(name, job=None):
         while recent and max(recipe_overlap(r, x) for x in recent) > len(POOLS) // 2 and tries < 25:
             tries += 1
             r = make_recipe(style, seed + 7919 * tries, lean)
-        cs = [x["name"] for x in (style.get("variety") or {}).get("caption_sets") or []]
-        if len(cs) > 1:   # lh_talk: every caption look is used once before any repeats, never twice in a row
-            used = [x.get("caption_sets") for x in recent if x.get("caption_sets") in cs]
-            free = [n for n in cs if n not in used[:len(cs) - 1]] or [n for n in cs if n != (used[0] if used else None)]
-            r["caption_sets"] = random.Random(seed).choice(free)
+        # lh_talk: every caption look is used once before any repeats, never twice in a row.
+        # v6.6 lh_ambient: the same for every pool named in the style's rotate_pools (grades, overlays ...)
+        for k_, pool in enumerate(style.get("rotate_pools") or ["caption_sets"]):
+            cs = [x["name"] for x in (style.get("variety") or {}).get(pool) or []]
+            if len(cs) > 1:
+                used = [x.get(pool) for x in recent if x.get(pool) in cs]
+                free = [n for n in cs if n not in used[:len(cs) - 1]] or [n for n in cs if n != (used[0] if used else None)]
+                r[pool] = random.Random(seed + 31 * k_).choice(free)
         write_json(rp, r)
     else:   # a recipe from an older version: draw only the pools it lacks, keep everything it has
         new = make_recipe(style, int(r.get("seed", 0)) + 101, lean)

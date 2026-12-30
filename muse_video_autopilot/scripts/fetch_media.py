@@ -266,12 +266,26 @@ LIB_SKIP = set()   # the channel ledger: library clips this channel already used
 LIB_BAN = set()    # v6.2.0: the style's library_ban words: clips whose title or category has one are never offered
 
 
+INSERT_QS = set()     # v6.6: the style's insert queries (lh_ambient: a calm meditation person, a flower now and then)
+INSERT_ALLOW = set()  # words of library_ban an insert query may still show (person, woman, yoga ...)
+LIB_CATS = set()      # v6.6: style library_categories - normal shots search only these tabs of the clip library
+INSERT_CATS = {}      # insert query -> the tabs its pool may use (meditation people, flowers)
+LIB_SRC_BAN = {}      # style library_source_ban: {source: [tabs]} that source's clips in those tabs are never offered
+
+
 def s_library(q, want_video):
     """v6.1.0: Arjun's own clip list (assets/clip_library, the style's set), no API request"""
-    res = library.search(q, want_video, 80 if LIB_BAN else 40, LIB_SKIP)
-    if LIB_BAN:
-        res = [c for c in res if not (library.tokens(f"{c.get('title', '')} {c.get('library', '')}") & LIB_BAN)][:40]
-    return res
+    key = q.lower().strip()
+    ban = LIB_BAN - INSERT_ALLOW if key in INSERT_QS else LIB_BAN
+    cats = INSERT_CATS.get(key) or LIB_CATS   # v6.6: only these library tabs (an insert: its pool's tabs)
+    res = library.search(q, want_video, 200 if cats else 80 if ban else 40, LIB_SKIP)
+    if cats:
+        res = [c for c in res if c.get("library") in cats]
+    if ban:
+        res = [c for c in res if not (library.tokens(f"{c.get('title', '')} {c.get('library', '')}") & ban)]
+    if LIB_SRC_BAN:   # v6.6: tabs where one source is mostly AI / CGI art (Pixabay night skies, light rays ...)
+        res = [c for c in res if c.get("library") not in LIB_SRC_BAN.get(str(c.get("id", "")).split("-", 1)[0], ())]
+    return res[:40]
 
 
 SOURCES = {"library": s_library, "pexels": s_pexels, "pixabay": s_pixabay, "wikimedia": s_wikimedia, "openverse": s_openverse,
@@ -520,6 +534,15 @@ def setup(a):
     LIB_SKIP.update(ledger_ids(job))
     LIB_BAN.clear()
     LIB_BAN.update(library.tokens(" ".join(style.get("library_ban") or [])))
+    ins = style.get("inserts") or {}
+    LIB_CATS.update(style.get("library_categories") or [])
+    LIB_SRC_BAN.update({k: set(v) for k, v in (style.get("library_source_ban") or {}).items()})
+    for pool in ins.get("pools") or []:
+        INSERT_QS.update(q.lower().strip() for q in pool.get("queries") or [])
+        for q in pool.get("queries") or []:
+            if pool.get("categories"):
+                INSERT_CATS[q.lower().strip()] = set(pool["categories"])
+    INSERT_ALLOW.update(library.tokens(" ".join(ins.get("allow") or [])))
     if a.visuals == "stock":
         order = [s for s in order if s in ("library", "pexels", "pixabay")]
     elif a.visuals == "archive":

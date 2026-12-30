@@ -1,0 +1,5453 @@
+{
+ "name": "lh_ambient",
+ "label": "Louise Hay ambient (Arjun Software look)",
+ "description": "Arjun Software's Ambient look done by Muse, for the long Louise Hay / Hill channels (300 wala, Hay's Healing, Hay's Mind, Safe Nights, Sacred Wisdom ...): the voice over calm real footage from Arjun's own clip library first (Pexels + Pixabay + his footage, API only when the library has nothing), random uneven cut lengths, now and then a calm meditation person or a flower between the nature shots, one very faint nature overlay (flower petals, snow, light flow, bokeh, sparkle or pollen, never over 15% opacity), its own colour on every video (16 grades + a small random shift, never a recent one again), half the clips mirrored, random eased moves, the channel logo, and one of the running caption looks. No cards, no texts, no sound effects.",
+ "pace": {
+  "min_shot_s": 2.6,
+  "max_shot_s": 9.0
+ },
+ "video_share": 0.95,
+ "sources": [
+  "library",
+  "pexels",
+  "pixabay"
+ ],
+ "grade": {
+  "contrast": 1.03,
+  "brightness": 0.0,
+  "saturation": 1.0,
+  "gamma": 1.0,
+  "sepia": 0.03,
+  "grain": 2,
+  "vignette": 0.25,
+  "extra": "colorbalance=rs=0.02:bs=-0.02:rh=0.02:bh=-0.02"
+ },
+ "letterbox": 0,
+ "motion": {
+  "zoom": 0.05,
+  "pan": true,
+  "moves": "random",
+  "ease": true
+ },
+ "transitions": {
+  "scene": [
+   [
+    "fade",
+    4
+   ],
+   [
+    "light_leak",
+    1
+   ],
+   [
+    "cut",
+    1
+   ]
+  ],
+  "shot": [
+   [
+    "cut",
+    4
+   ],
+   [
+    "fade",
+    3
+   ]
+  ],
+  "dur": 0.5
+ },
+ "leak_palette": [
+  [
+   255,
+   226,
+   180
+  ],
+  [
+   255,
+   240,
+   215
+  ],
+  [
+   255,
+   205,
+   160
+  ]
+ ],
+ "captions_default": "kinetic",
+ "intro": {
+  "dur": 0.0,
+  "sub": ""
+ },
+ "chapter_dur": 3.0,
+ "kind_map": {
+  "year": "date_stamp",
+  "date": "date_stamp",
+  "place": "date_stamp",
+  "name": "lower_third",
+  "number": "counter",
+  "keyword": "slide_up",
+  "fact": "highlight",
+  "quote": "quote"
+ },
+ "gfx": {
+  "font": "Oswald.ttf",
+  "weight": "Bold",
+  "size": 96,
+  "color": "#FFFFFF",
+  "accent": "#4CC9F0",
+  "uppercase": true,
+  "shadow": {
+   "blur": 16,
+   "offset": [
+    0,
+    6
+   ],
+   "alpha": 0.8
+  },
+  "position": "lower_left",
+  "show_s": 2.8,
+  "in_s": 0.35,
+  "out_s": 0.25,
+  "positions": {
+   "slide_up": "lower_left",
+   "highlight": "lower_left",
+   "pop": "lower_left",
+   "date_stamp": "top_left",
+   "typewriter": "top_left",
+   "counter": "center"
+  },
+  "stamp_font": "Inter.ttf",
+  "stamp_box": {
+   "color": "#0A1A2F",
+   "alpha": 0.88,
+   "radius": 4,
+   "pad": [
+    22,
+    10
+   ]
+  },
+  "lower_third": {
+   "font": "Inter.ttf",
+   "weight": "ExtraBold",
+   "size": 56,
+   "bar": "#0A1A2F",
+   "bar_alpha": 0.9,
+   "color": "#FFFFFF",
+   "sub_font": "Inter.ttf",
+   "sub_weight": "Medium",
+   "sub_size": 34,
+   "sub_color": "#9BE3FF"
+  },
+  "caption": {
+   "font": "Montserrat.ttf",
+   "weight": "ExtraBold",
+   "size": 74,
+   "color": "#FFFFFF",
+   "hl_color": "#FFD27A",
+   "box": null,
+   "max_words": 5,
+   "stroke": 1,
+   "name": "C01",
+   "label": "C01 Montserrat bottom",
+   "uppercase": false,
+   "hl_colors": [
+    "#FFD27A",
+    "#8FD6FF",
+    "#FF9EB5",
+    "#B8F27A"
+   ],
+   "hl_box": null,
+   "dim_future": false,
+   "stroke_color": "#1A1A1A",
+   "soft_shadow": {
+    "blur": 6,
+    "alpha": 0.9,
+    "offset": [
+     0,
+     4
+    ],
+    "spread": 3
+   },
+   "box_w": 0.72,
+   "pos": "bottom"
+  },
+  "title_card": {
+   "font": "Oswald.ttf",
+   "weight": "Bold",
+   "size": 112,
+   "uppercase": true,
+   "dim_alpha": 0.55,
+   "sub_font": "Inter.ttf",
+   "sub_size": 36
+  },
+  "quote": {
+   "font": "Inter.ttf",
+   "weight": "SemiBold",
+   "size": 54,
+   "card": "#0A1A2F",
+   "card_alpha": 0.82
+  },
+  "layout": {
+   "display_font": "Oswald.ttf",
+   "body_font": "Inter.ttf"
+  }
+ },
+ "sfx_map": {
+  "light_leak": [
+   "whoosh_soft",
+   -14
+  ],
+  "film_burn": [
+   "whoosh_soft",
+   -14
+  ],
+  "whip": [
+   "whoosh",
+   -12
+  ],
+  "zoom_punch": [
+   "hit",
+   -15
+  ],
+  "text_date_stamp": [
+   "type",
+   -18
+  ],
+  "text_lower_third": [
+   "swipe",
+   -16
+  ],
+  "text_counter": [
+   "tick",
+   -16
+  ],
+  "text_slide_up": [
+   "swipe",
+   -18
+  ],
+  "text_highlight": [
+   "swipe",
+   -17
+  ],
+  "text_quote": [
+   "paper",
+   -15
+  ],
+  "text_title": [
+   "riser",
+   -11
+  ],
+  "text_chapter": [
+   "hit_soft",
+   -10
+  ],
+  "text_list_item": [
+   "hit_soft",
+   -14
+  ],
+  "text_stat": [
+   "tick",
+   -15
+  ]
+ },
+ "music": {
+  "mood_prompt": "soft calm ambient piano and warm pads, slow, gentle, peaceful, not cinematic, not sad, no harmonium, no vocals",
+  "volume_db": -22,
+  "no_beats": true
+ },
+ "layout_hint": "Only full. No other layouts, cards or on-screen texts: the running captions carry the words.",
+ "planner_hint": "Louise Hay POV talk to one listener. Every shot shows something calm and real that fits its line: nature (sea, lake, river, rain, forest, flowers, mountains, sunrise, clouds, sky), light (window light, candle, sun through leaves), and gentle life moments shown without faces (hands writing a journal, hands holding tea, feet walking on a path, a person seen from behind at a window). Never an identifiable face, never Louise Hay or any real person, no text, signs or logos in the picture, no AI/CGI or cartoon look, no holiday decoration, nothing dark, sad or scary, no city traffic or crowds. Vary the subject kind from shot to shot (sea, sky, forest, flowers, water, hands, path, light, candle, mountain, garden, room). No cars, roads, city, buildings, crowds, screens or animals at work; mostly nature, sky, water, light and flowers. People only as the code adds them (a calm meditation person now and then): never write a person into a query yourself. Queries: 2-5 filmable words, e.g. 'sunlight through forest leaves', 'calm lake at dawn', 'waves on a quiet beach', 'mist over green hills', 'rain drops on a window', 'golden clouds at sunset'.",
+ "ai_image_prompt": "Calm, warm natural-light photograph, soft and peaceful, nature, light, water, sky or quiet home details, no people's faces, no text, no logos:",
+ "variety": {
+  "_note": "lh_ambient: every video draws one from each pool; caption_sets, grades and overlays are each used once before any repeats and never twice in a row (common.py rotate_pools); grades get a small random colour shift per video (grade_jitter).",
+  "grades": [
+   {
+    "name": "golden_warm",
+    "contrast": 1.05,
+    "brightness": 0.0,
+    "saturation": 1.12,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.1:gg=1.02:bb=0.84"
+   },
+   {
+    "name": "teal_cool",
+    "contrast": 1.05,
+    "brightness": 0.0,
+    "saturation": 1.05,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.86:gg=1.0:bb=1.1,curves=r='0/0 0.5/0.45 1/0.95':b='0/0.05 0.5/0.55 1/1'"
+   },
+   {
+    "name": "rose_pink",
+    "contrast": 1.03,
+    "brightness": 0.01,
+    "saturation": 1.08,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.1:gg=0.92:bb=1.02"
+   },
+   {
+    "name": "mint_green",
+    "contrast": 1.03,
+    "brightness": 0.01,
+    "saturation": 1.08,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.92:gg=1.08:bb=0.95"
+   },
+   {
+    "name": "amber_sunset",
+    "contrast": 1.07,
+    "brightness": 0.0,
+    "saturation": 1.18,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.14:gg=0.98:bb=0.76,curves=r='0/0.04 1/1'"
+   },
+   {
+    "name": "lavender",
+    "contrast": 1.03,
+    "brightness": 0.01,
+    "saturation": 1.05,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.03:gg=0.9:bb=1.12"
+   },
+   {
+    "name": "sea_aqua",
+    "contrast": 1.04,
+    "brightness": 0.0,
+    "saturation": 1.1,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.84:gg=1.04:bb=1.06"
+   },
+   {
+    "name": "peach_light",
+    "contrast": 1.0,
+    "brightness": 0.03,
+    "saturation": 1.06,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.08:gg=1.0:bb=0.9,curves=all='0/0.04 1/1'"
+   },
+   {
+    "name": "vivid_nature",
+    "contrast": 1.1,
+    "brightness": 0.0,
+    "saturation": 1.35,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.0:gg=1.04:bb=0.96"
+   },
+   {
+    "name": "sky_blue",
+    "contrast": 1.03,
+    "brightness": 0.02,
+    "saturation": 1.06,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.92:gg=0.98:bb=1.14"
+   },
+   {
+    "name": "honey_film",
+    "contrast": 1.04,
+    "brightness": 0.0,
+    "saturation": 1.05,
+    "gamma": 1.0,
+    "sepia": 0.22,
+    "extra": "colorchannelmixer=rr=1.04:gg=1.0:bb=0.92"
+   },
+   {
+    "name": "forest_deep",
+    "contrast": 1.08,
+    "brightness": -0.03,
+    "saturation": 1.1,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.88:gg=1.08:bb=0.86"
+   },
+   {
+    "name": "magenta_dream",
+    "contrast": 1.04,
+    "brightness": 0.0,
+    "saturation": 1.1,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.15:gg=0.85:bb=1.05"
+   },
+   {
+    "name": "citrus",
+    "contrast": 1.05,
+    "brightness": 0.01,
+    "saturation": 1.15,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.04:gg=1.08:bb=0.78"
+   },
+   {
+    "name": "ice_cool",
+    "contrast": 1.02,
+    "brightness": 0.03,
+    "saturation": 0.68,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.86:gg=1.03:bb=1.1,curves=all='0/0.03 1/1'"
+   },
+   {
+    "name": "dark_moody",
+    "contrast": 1.12,
+    "brightness": -0.07,
+    "saturation": 0.78,
+    "gamma": 0.92,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.96:gg=0.98:bb=1.04"
+   },
+   {
+    "name": "faded_matte",
+    "contrast": 0.86,
+    "brightness": 0.02,
+    "saturation": 0.72,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.0:gg=1.0:bb=0.96,curves=all='0/0.10 1/0.92'"
+   },
+   {
+    "name": "night_blue",
+    "contrast": 1.06,
+    "brightness": -0.06,
+    "saturation": 0.7,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.82:gg=0.94:bb=1.18"
+   },
+   {
+    "name": "dusk_brown",
+    "contrast": 1.06,
+    "brightness": -0.05,
+    "saturation": 0.8,
+    "gamma": 1.0,
+    "sepia": 0.3,
+    "extra": ""
+   },
+   {
+    "name": "grey_calm",
+    "contrast": 0.95,
+    "brightness": -0.02,
+    "saturation": 0.5,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "curves=all='0/0.05 1/0.95'"
+   },
+   {
+    "name": "deep_teal_dark",
+    "contrast": 1.15,
+    "brightness": -0.08,
+    "saturation": 0.85,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=0.82:gg=1.02:bb=1.06"
+   },
+   {
+    "name": "smoky_rose",
+    "contrast": 1.0,
+    "brightness": -0.04,
+    "saturation": 0.7,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.08:gg=0.94:bb=0.98,curves=all='0/0.06 1/0.94'"
+   },
+   {
+    "name": "low_key_warm",
+    "contrast": 1.18,
+    "brightness": -0.09,
+    "saturation": 0.9,
+    "gamma": 0.9,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.1:gg=0.98:bb=0.84"
+   },
+   {
+    "name": "olive_film",
+    "contrast": 0.95,
+    "brightness": 0.0,
+    "saturation": 0.75,
+    "gamma": 1.0,
+    "sepia": 0,
+    "extra": "colorchannelmixer=rr=1.0:gg=1.06:bb=0.82,curves=all='0/0.07 1/0.96'"
+   }
+  ],
+  "texture": [
+   {
+    "name": "clean",
+    "grain": 0,
+    "vignette": 0.2
+   },
+   {
+    "name": "light",
+    "grain": 2,
+    "vignette": 0.28
+   },
+   {
+    "name": "soft_edge",
+    "grain": 1,
+    "vignette": 0.35
+   }
+  ],
+  "transitions": [
+   {
+    "name": "calm_fade",
+    "scene": [
+     [
+      "fade",
+      4
+     ],
+     [
+      "light_leak",
+      1
+     ],
+     [
+      "cut",
+      1
+     ]
+    ],
+    "shot": [
+     [
+      "cut",
+      4
+     ],
+     [
+      "fade",
+      3
+     ]
+    ],
+    "dur": 0.5
+   },
+   {
+    "name": "soft_cut",
+    "scene": [
+     [
+      "fade",
+      3
+     ],
+     [
+      "cut",
+      2
+     ]
+    ],
+    "shot": [
+     [
+      "cut",
+      6
+     ],
+     [
+      "fade",
+      2
+     ]
+    ],
+    "dur": 0.45
+   },
+   {
+    "name": "glow",
+    "scene": [
+     [
+      "fade",
+      3
+     ],
+     [
+      "light_leak",
+      2
+     ]
+    ],
+    "shot": [
+     [
+      "cut",
+      5
+     ],
+     [
+      "fade",
+      2
+     ]
+    ],
+    "dur": 0.55
+   }
+  ],
+  "treatments": {
+   "still": [
+    [
+     "kenburns",
+     1
+    ]
+   ],
+   "video": [
+    [
+     "plain",
+     3
+    ],
+    [
+     "drift",
+     2
+    ]
+   ],
+   "aerial_video": [
+    [
+     "drift",
+     2
+    ],
+    [
+     "plain",
+     1
+    ]
+   ],
+   "archive_film": [
+    [
+     "plain",
+     1
+    ]
+   ]
+  },
+  "pacing": [
+   {
+    "name": "calm"
+   }
+  ],
+  "music_moods": [
+   "soft calm ambient piano and warm pads, slow, peaceful, hopeful, not cinematic, not sad, no harmonium, no vocals",
+   "gentle meditation music, soft synth pads and light chimes, airy and warm, not sad, no harmonium, no vocals",
+   "calm acoustic guitar and soft piano, slow, comforting morning feel, not cinematic, no harmonium, no vocals",
+   "peaceful ambient textures with soft bells and warm drones, slow, uplifting, not sad, no harmonium, no vocals"
+  ],
+  "caption_sets": [
+   {
+    "name": "LA001",
+    "label": "LA001 BalsamiqSans-Bold #FF9F1C",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA002",
+    "label": "LA002 Anton-Regular #C08BFF",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA003",
+    "label": "LA003 LilitaOne-Regular #FFE500",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA004",
+    "label": "LA004 DMSerifDisplay-Regular #00E5FF",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA005",
+    "label": "LA005 TitanOne-Regular #FFC300",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA006",
+    "label": "LA006 DMSerifDisplay-Regular #4FC3FF",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA007",
+    "label": "LA007 TitanOne-Regular #A6FF00",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA008",
+    "label": "LA008 Grandstander-ExtraBold #FF3EA5",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA009",
+    "label": "LA009 Fredoka #00E5FF",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA010",
+    "label": "LA010 BalsamiqSans-Bold #FFC300",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA011",
+    "label": "LA011 Rubik #C08BFF",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA012",
+    "label": "LA012 Montserrat #FFC300",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA013",
+    "label": "LA013 Anton-Regular #2BFF88",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA014",
+    "label": "LA014 Grandstander-ExtraBold #4FC3FF",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA015",
+    "label": "LA015 LuckiestGuy-Regular #2BFF88",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA016",
+    "label": "LA016 DMSerifDisplay-Regular #A6FF00",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA017",
+    "label": "LA017 Montserrat #FFE500",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA018",
+    "label": "LA018 LuckiestGuy-Regular #4FC3FF",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA019",
+    "label": "LA019 Montserrat #FF3EA5",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA020",
+    "label": "LA020 ArchivoBlack-Regular #2BFF88",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA021",
+    "label": "LA021 BalsamiqSans-Bold #FFE500",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA022",
+    "label": "LA022 Grandstander-ExtraBold #2BFF88",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA023",
+    "label": "LA023 Rubik #A6FF00",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA024",
+    "label": "LA024 RobotoCondensed-ExtraBold #FFE500",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA025",
+    "label": "LA025 ArchivoBlack-Regular #FF5A4D",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA026",
+    "label": "LA026 BebasNeue-Regular #FF9F1C",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA027",
+    "label": "LA027 Grandstander-ExtraBold #C08BFF",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA028",
+    "label": "LA028 Fredoka #FF9F1C",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA029",
+    "label": "LA029 Anton-Regular #FF5A4D",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA030",
+    "label": "LA030 Oswald #FFC300",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA031",
+    "label": "LA031 Nunito #A6FF00",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA032",
+    "label": "LA032 Fredoka #FF3EA5",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA033",
+    "label": "LA033 LilitaOne-Regular #A6FF00",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA034",
+    "label": "LA034 Anton-Regular #FF3EA5",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA035",
+    "label": "LA035 Nunito #2BFF88",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA036",
+    "label": "LA036 BalsamiqSans-Bold #00E5FF",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA037",
+    "label": "LA037 RobotoCondensed-ExtraBold #2BFF88",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA038",
+    "label": "LA038 BebasNeue-Regular #00E5FF",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA039",
+    "label": "LA039 Nunito #FFC300",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA040",
+    "label": "LA040 RobotoCondensed-ExtraBold #FF3EA5",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA041",
+    "label": "LA041 LilitaOne-Regular #FF9F1C",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA042",
+    "label": "LA042 Rubik #2BFF88",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA043",
+    "label": "LA043 Fredoka #FFE500",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA044",
+    "label": "LA044 RobotoCondensed-ExtraBold #FF5A4D",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA045",
+    "label": "LA045 BebasNeue-Regular #A6FF00",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA046",
+    "label": "LA046 Grandstander-ExtraBold #FF5A4D",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA047",
+    "label": "LA047 LuckiestGuy-Regular #C08BFF",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA048",
+    "label": "LA048 RobotoCondensed-ExtraBold #4FC3FF",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA049",
+    "label": "LA049 Anton-Regular #FFE500",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA050",
+    "label": "LA050 ArchivoBlack-Regular #4FC3FF",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA051",
+    "label": "LA051 DMSerifDisplay-Regular #FF3EA5",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA052",
+    "label": "LA052 ArchivoBlack-Regular #FFC300",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA053",
+    "label": "LA053 Rubik #FF3EA5",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA054",
+    "label": "LA054 LuckiestGuy-Regular #FFE500",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA055",
+    "label": "LA055 Nunito #00E5FF",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA056",
+    "label": "LA056 BebasNeue-Regular #FF3EA5",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA057",
+    "label": "LA057 Grandstander-ExtraBold #FFC300",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA058",
+    "label": "LA058 Fredoka #2BFF88",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA059",
+    "label": "LA059 Rubik #FF5A4D",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA060",
+    "label": "LA060 LilitaOne-Regular #FF3EA5",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA061",
+    "label": "LA061 Rubik #00E5FF",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA062",
+    "label": "LA062 Oswald #FF9F1C",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA063",
+    "label": "LA063 LilitaOne-Regular #00E5FF",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA064",
+    "label": "LA064 Grandstander-ExtraBold #FFE500",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA065",
+    "label": "LA065 Montserrat #00E5FF",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA066",
+    "label": "LA066 TitanOne-Regular #C08BFF",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA067",
+    "label": "LA067 Anton-Regular #FFC300",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA068",
+    "label": "LA068 LuckiestGuy-Regular #A6FF00",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA069",
+    "label": "LA069 RobotoCondensed-ExtraBold #FFC300",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA070",
+    "label": "LA070 Montserrat #2BFF88",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA071",
+    "label": "LA071 RobotoCondensed-ExtraBold #FF9F1C",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA072",
+    "label": "LA072 Oswald #FF5A4D",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA073",
+    "label": "LA073 Fredoka #FFC300",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA074",
+    "label": "LA074 BebasNeue-Regular #FF5A4D",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA075",
+    "label": "LA075 Rubik #FF9F1C",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA076",
+    "label": "LA076 Grandstander-ExtraBold #00E5FF",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA077",
+    "label": "LA077 Montserrat #4FC3FF",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA078",
+    "label": "LA078 Anton-Regular #FF9F1C",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA079",
+    "label": "LA079 RobotoCondensed-ExtraBold #C08BFF",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA080",
+    "label": "LA080 TitanOne-Regular #FFE500",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA081",
+    "label": "LA081 DMSerifDisplay-Regular #C08BFF",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA082",
+    "label": "LA082 Oswald #2BFF88",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA083",
+    "label": "LA083 DMSerifDisplay-Regular #FFE500",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA084",
+    "label": "LA084 Rubik #FFC300",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA085",
+    "label": "LA085 DMSerifDisplay-Regular #FF5A4D",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA086",
+    "label": "LA086 BalsamiqSans-Bold #2BFF88",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA087",
+    "label": "LA087 Nunito #FF5A4D",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA088",
+    "label": "LA088 Rubik #FFE500",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA089",
+    "label": "LA089 Nunito #C08BFF",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA090",
+    "label": "LA090 Montserrat #FF5A4D",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA091",
+    "label": "LA091 Oswald #C08BFF",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA092",
+    "label": "LA092 Montserrat #FF9F1C",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA093",
+    "label": "LA093 Oswald #A6FF00",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA094",
+    "label": "LA094 LuckiestGuy-Regular #FFC300",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA095",
+    "label": "LA095 ArchivoBlack-Regular #C08BFF",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA096",
+    "label": "LA096 LilitaOne-Regular #4FC3FF",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA097",
+    "label": "LA097 ArchivoBlack-Regular #00E5FF",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA098",
+    "label": "LA098 LilitaOne-Regular #FF5A4D",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA099",
+    "label": "LA099 Grandstander-ExtraBold #A6FF00",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA100",
+    "label": "LA100 ArchivoBlack-Regular #FFE500",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA101",
+    "label": "LA101 DMSerifDisplay-Regular #FFC300",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA102",
+    "label": "LA102 Rubik #4FC3FF",
+    "font": "Rubik.ttf",
+    "weight": "Black",
+    "size": 119,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA103",
+    "label": "LA103 DMSerifDisplay-Regular #FF9F1C",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA104",
+    "label": "LA104 Anton-Regular #A6FF00",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA105",
+    "label": "LA105 RobotoCondensed-ExtraBold #00E5FF",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA106",
+    "label": "LA106 BebasNeue-Regular #2BFF88",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA107",
+    "label": "LA107 TitanOne-Regular #FF9F1C",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA108",
+    "label": "LA108 Oswald #00E5FF",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA109",
+    "label": "LA109 Anton-Regular #4FC3FF",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA110",
+    "label": "LA110 BalsamiqSans-Bold #FF3EA5",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA111",
+    "label": "LA111 BebasNeue-Regular #FFE500",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA112",
+    "label": "LA112 Fredoka #C08BFF",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA113",
+    "label": "LA113 BebasNeue-Regular #FFC300",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA114",
+    "label": "LA114 Montserrat #C08BFF",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA115",
+    "label": "LA115 BebasNeue-Regular #4FC3FF",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA116",
+    "label": "LA116 DMSerifDisplay-Regular #2BFF88",
+    "font": "DMSerifDisplay-Regular.ttf",
+    "weight": null,
+    "size": 129,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA117",
+    "label": "LA117 Nunito #FF9F1C",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA118",
+    "label": "LA118 Fredoka #4FC3FF",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA119",
+    "label": "LA119 Oswald #FF3EA5",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA120",
+    "label": "LA120 BalsamiqSans-Bold #C08BFF",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA121",
+    "label": "LA121 ArchivoBlack-Regular #A6FF00",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA122",
+    "label": "LA122 LilitaOne-Regular #2BFF88",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA123",
+    "label": "LA123 LuckiestGuy-Regular #FF5A4D",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA124",
+    "label": "LA124 LilitaOne-Regular #FFC300",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFC300",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA125",
+    "label": "LA125 Nunito #FFE500",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA126",
+    "label": "LA126 ArchivoBlack-Regular #FF3EA5",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA127",
+    "label": "LA127 Oswald #FFE500",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FFE500",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA128",
+    "label": "LA128 ArchivoBlack-Regular #FF9F1C",
+    "font": "ArchivoBlack-Regular.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA129",
+    "label": "LA129 Nunito #4FC3FF",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA130",
+    "label": "LA130 Fredoka #A6FF00",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA131",
+    "label": "LA131 TitanOne-Regular #2BFF88",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#2BFF88",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA132",
+    "label": "LA132 BalsamiqSans-Bold #FF5A4D",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA133",
+    "label": "LA133 LuckiestGuy-Regular #FF9F1C",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA134",
+    "label": "LA134 Montserrat #A6FF00",
+    "font": "Montserrat.ttf",
+    "weight": "Black",
+    "size": 112,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA135",
+    "label": "LA135 TitanOne-Regular #4FC3FF",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA136",
+    "label": "LA136 RobotoCondensed-ExtraBold #A6FF00",
+    "font": "RobotoCondensed-ExtraBold.ttf",
+    "weight": null,
+    "size": 116,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA137",
+    "label": "LA137 BalsamiqSans-Bold #4FC3FF",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA138",
+    "label": "LA138 LuckiestGuy-Regular #00E5FF",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA139",
+    "label": "LA139 LilitaOne-Regular #C08BFF",
+    "font": "LilitaOne-Regular.ttf",
+    "weight": null,
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA140",
+    "label": "LA140 Nunito #FF3EA5",
+    "font": "Nunito.ttf",
+    "weight": "Black",
+    "size": 121,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA141",
+    "label": "LA141 BebasNeue-Regular #C08BFF",
+    "font": "BebasNeue-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#C08BFF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA142",
+    "label": "LA142 TitanOne-Regular #FF3EA5",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA143",
+    "label": "LA143 Grandstander-ExtraBold #FF9F1C",
+    "font": "Grandstander-ExtraBold.ttf",
+    "weight": null,
+    "size": 101,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF9F1C",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA144",
+    "label": "LA144 LuckiestGuy-Regular #FF3EA5",
+    "font": "LuckiestGuy-Regular.ttf",
+    "weight": null,
+    "size": 88,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF3EA5",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA145",
+    "label": "LA145 Oswald #4FC3FF",
+    "font": "Oswald.ttf",
+    "weight": "Bold",
+    "size": 106,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#4FC3FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 2,
+     "alpha": 1.0,
+     "offset": [
+      4,
+      6
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA146",
+    "label": "LA146 TitanOne-Regular #FF5A4D",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA147",
+    "label": "LA147 BalsamiqSans-Bold #A6FF00",
+    "font": "BalsamiqSans-Bold.ttf",
+    "weight": null,
+    "size": 114,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#A6FF00",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 1.5,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA148",
+    "label": "LA148 TitanOne-Regular #00E5FF",
+    "font": "TitanOne-Regular.ttf",
+    "weight": null,
+    "size": 106,
+    "uppercase": false,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 8,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      0,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   },
+   {
+    "name": "LA149",
+    "label": "LA149 Fredoka #FF5A4D",
+    "font": "Fredoka.ttf",
+    "weight": "Bold",
+    "size": 114,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#FF5A4D",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 7,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      6,
+      8
+     ],
+     "spread": 7
+    },
+    "max_words": 3,
+    "box_w": 0.8,
+    "pos": "bottom"
+   },
+   {
+    "name": "LA150",
+    "label": "LA150 Anton-Regular #00E5FF",
+    "font": "Anton-Regular.ttf",
+    "weight": null,
+    "size": 84,
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "hl_color": "#00E5FF",
+    "hl_colors": null,
+    "hl_per_word": false,
+    "hl_trail": false,
+    "hl_box": null,
+    "dim_future": false,
+    "box": null,
+    "stroke": 9,
+    "stroke_color": "#000000",
+    "soft_shadow": {
+     "blur": 3,
+     "alpha": 1.0,
+     "offset": [
+      5,
+      7
+     ],
+     "spread": 7
+    },
+    "max_words": 4,
+    "box_w": 0.8,
+    "pos": "center"
+   }
+  ],
+  "overlays": [
+   {
+    "name": "petals"
+   },
+   {
+    "name": "snow"
+   },
+   {
+    "name": "flow"
+   },
+   {
+    "name": "bokeh"
+   },
+   {
+    "name": "sparkle"
+   },
+   {
+    "name": "pollen"
+   }
+  ],
+  "grade_jitter": {
+   "rgb": 0.035,
+   "saturation": 0.08,
+   "brightness": 0.02
+  },
+  "overlay_strength": [
+   0.85,
+   1.0
+  ]
+ },
+ "text_rules": false,
+ "max_plain_s": null,
+ "watermark": {
+  "pos": "top_right",
+  "width": 300,
+  "alpha": 0.92,
+  "margin": 36
+ },
+ "clip_library_set": "all_sources",
+ "flip_clips": 0.5,
+ "pace_override": {
+  "target": 5.2,
+  "max_plain": 9.0,
+  "min": 2.6
+ },
+ "library_ban": [
+  "3d",
+  "ai",
+  "airplane",
+  "airport",
+  "alien",
+  "animation",
+  "army",
+  "arrow",
+  "atlanta",
+  "baby",
+  "bangle",
+  "bangles",
+  "basketball",
+  "beer",
+  "bicycle",
+  "bike",
+  "bitcoin",
+  "boat",
+  "boxing",
+  "boy",
+  "bridge",
+  "building",
+  "bus",
+  "busy",
+  "car",
+  "cartoon",
+  "cash",
+  "cat",
+  "cgi",
+  "chicago",
+  "child",
+  "christmas",
+  "cigarette",
+  "city",
+  "coffee",
+  "coin",
+  "computer",
+  "concert",
+  "couple",
+  "cow",
+  "crowd",
+  "crypto",
+  "dance",
+  "doctor",
+  "dog",
+  "dollar",
+  "drive",
+  "drone",
+  "face",
+  "family",
+  "fantasy",
+  "festival",
+  "fight",
+  "figure",
+  "figures",
+  "fire truck",
+  "firework",
+  "fisherman",
+  "fishing",
+  "football",
+  "game",
+  "generated",
+  "gift",
+  "girl",
+  "goat",
+  "grandchildren",
+  "grandfather",
+  "grandmother",
+  "grandparent",
+  "grinder",
+  "guitar",
+  "guitarist",
+  "gun",
+  "gym",
+  "halloween",
+  "highway",
+  "horse",
+  "hospital",
+  "hummingbird",
+  "illustration",
+  "indian",
+  "instruction",
+  "istanbul",
+  "jewelry",
+  "keyboard",
+  "kid",
+  "kitchen",
+  "laptop",
+  "led",
+  "leg",
+  "logo",
+  "man",
+  "mask",
+  "massage",
+  "men",
+  "mixing",
+  "modern",
+  "money",
+  "motorcycle",
+  "neon",
+  "nurse",
+  "office",
+  "ornament",
+  "paint",
+  "party",
+  "people",
+  "person",
+  "phone",
+  "plane",
+  "planet",
+  "plastic",
+  "police",
+  "portrait",
+  "pose",
+  "pumpjack",
+  "pumpkin",
+  "render",
+  "road",
+  "rocket",
+  "sailing",
+  "santa",
+  "screen",
+  "selfie",
+  "sheep",
+  "ship",
+  "shop",
+  "sign",
+  "silhouetted",
+  "skyline",
+  "smartphone",
+  "smoke",
+  "snowman",
+  "soap",
+  "soccer",
+  "spaceship",
+  "sparkler",
+  "sport",
+  "stamping",
+  "store",
+  "street",
+  "text",
+  "tourist",
+  "tower",
+  "traffic",
+  "train",
+  "tree decoration",
+  "truck",
+  "urban",
+  "wedding",
+  "welder",
+  "welding",
+  "wine",
+  "woman",
+  "women",
+  "word",
+  "words",
+  "written",
+  "xmas",
+  "yoga"
+ ],
+ "inserts": {
+  "_note": "v6.6: a calm person meditating or a flower now and then (every 6-11 plain shots, random), seeded per video",
+  "every": [
+   6,
+   11
+  ],
+  "allow": [
+   "woman",
+   "women",
+   "man",
+   "men",
+   "person",
+   "people",
+   "girl",
+   "yoga",
+   "figure",
+   "silhouetted",
+   "pose"
+  ],
+  "pools": [
+   {
+    "name": "meditation",
+    "weight": 1.0,
+    "queries": [
+     "woman meditating by the lake",
+     "person meditating at sunrise",
+     "monk meditating peaceful",
+     "meditation on the beach at sunset",
+     "woman meditating in nature",
+     "yoga meditation calm morning",
+     "meditating on a mountain top",
+     "person sitting calmly by the sea",
+     "woman breathing calmly eyes closed",
+     "meditation in the forest"
+    ],
+    "categories": [
+     "Meditation People",
+     "Monk & Meditation"
+    ]
+   },
+   {
+    "name": "flowers",
+    "weight": 1.3,
+    "queries": [
+     "pink flowers in soft light",
+     "rose petals close up",
+     "lotus flower on water",
+     "cherry blossom branch",
+     "daisy field in the breeze",
+     "sunflower close up",
+     "lavender field",
+     "white flowers sunlight",
+     "tulips swaying",
+     "flower blooming time lapse",
+     "wild flowers meadow",
+     "dew on flower petals"
+    ],
+    "categories": [
+     "Flowers: Blossom Trees",
+     "Flowers: Orchids & Exotic",
+     "Flowers: Roses & Tulips",
+     "Flowers: Sunflowers & Daisies",
+     "Flowers: Time-lapse & Macro"
+    ]
+   }
+  ]
+ },
+ "rotate_pools": [
+  "caption_sets",
+  "grades",
+  "overlays"
+ ],
+ "library_categories": [
+  "Aurora",
+  "Bamboo Forest",
+  "Birds: Graceful",
+  "Dove & White Birds",
+  "Flowers: Blossom Trees",
+  "Flowers: Orchids & Exotic",
+  "Flowers: Roses & Tulips",
+  "Flowers: Sunflowers & Daisies",
+  "Flowers: Time-lapse & Macro",
+  "Flowing Water & Waterfalls",
+  "Forest in Fog",
+  "Lakes & Reflections",
+  "Light & Sun",
+  "Light Rays & Heaven",
+  "Moon & Night Clouds",
+  "Mountains: Alps & Peaks",
+  "Mountains: Hills & Ridges",
+  "Mountains: Himalaya & Asia",
+  "Mountains: Volcanic & Rocky",
+  "Night & Cosmos",
+  "Ocean at Night",
+  "Plants & Greenery",
+  "Rain on Water",
+  "Rain on Window",
+  "Sand & Stone",
+  "Sea: Calm & Horizon",
+  "Sky: Golden & Pastel",
+  "Stars & Milky Way",
+  "Sunrise Glory",
+  "Trees: Iconic",
+  "Water Motion",
+  "Weather: Wind & Breeze",
+  "Seasons: Winter Magic",
+  "Tea & Rice Terraces",
+  "Tropical Paradise",
+  "Waves Crashing on Rocks",
+  "Feathers & Paper"
+ ],
+ "library_source_ban": {
+  "_note": "found 30 Dec: Pixabay clips in these tabs are often AI / CGI illustrations (moonlit fantasy trees, cartoon windows)",
+  "pixabay": [
+   "Stars & Milky Way",
+   "Night & Cosmos",
+   "Moon & Night Clouds",
+   "Light Rays & Heaven",
+   "Aurora",
+   "Light & Sun",
+   "Rain on Window",
+   "Ocean at Night"
+  ]
+ }
+}

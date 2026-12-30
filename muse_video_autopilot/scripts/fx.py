@@ -344,3 +344,110 @@ def paper_overlay(out_dir, seed=5, cover_s=40.0):
     img.save(out_dir / "p.png", compress_level=1)
     lst.write_text(f"ffconcat version 1.0\nfile 'p.png'\nduration {cover_s:.3f}\nfile 'p.png'\n", encoding="utf-8")
     return lst
+
+
+# ---------- v6.6 (30 Dec 2026): light nature overlays for the calm channels (lh_ambient) ----------
+# Arjun: effects like the Arjun Software Ambient ones (flower petals, light flow, snow) but at most ~10% strong,
+# and a different look on every video. Each kind is drawn here (no files, copyright-safe), loops without a seam
+# (every particle travels a whole number of screens per period) and is seeded per video, so no two videos share
+# the same particles, colours or paths.
+SOFT_KINDS = ("petals", "snow", "flow", "bokeh", "sparkle", "pollen")
+SOFT_ALPHA_MAX = 38   # 38/255 = 15% at the strongest pixel (Arjun 30 Dec: "effect lai aajai bada" - was 10%)
+
+
+def soft_frames(out_dir, kind, seed=7, cover_s=40.0, period=12.0, fps=20, strength=1.0, tint=None):
+    """one of SOFT_KINDS, very faint (<= 10% opacity), looping every `period` s. strength 0.5-1.0 scales it down
+    further; tint (r, g, b) colours every kind - the channel's own palette (else a soft colour picked by the seed)."""
+    if kind not in SOFT_KINDS:
+        raise StepError("render", f"unknown soft overlay '{kind}' (have {', '.join(SOFT_KINDS)})", retry=False)
+    out_dir = Path(out_dir)
+    lst = out_dir / "list.ffconcat"
+    if lst.exists():
+        return lst
+    out_dir.mkdir(parents=True, exist_ok=True)
+    from PIL import ImageDraw
+    rnd = random.Random(f"{kind}:{seed}")
+    sw, sh = 960, 540
+    amax = max(6, int(SOFT_ALPHA_MAX * max(0.3, min(1.0, strength))))
+    tints = {"petals": [(255, 214, 226), (255, 236, 240), (250, 200, 210), (255, 226, 205), (240, 225, 255)],
+             "bokeh": [(255, 236, 200), (210, 230, 255), (255, 220, 235), (220, 255, 235), (255, 245, 220)],
+             "pollen": [(255, 240, 190), (255, 250, 225), (240, 255, 215)]}
+    col = tint or rnd.choice(tints.get(kind, [(250, 248, 240)]))
+    n = int(period * fps)
+    blur = {"petals": 1.0, "snow": 1.4, "flow": 12.0, "bokeh": 8.0, "sparkle": 0.6, "pollen": 1.5}[kind]
+
+    if kind == "petals":
+        parts = [dict(x=rnd.uniform(0, sw), y=rnd.uniform(0, sh), w=rnd.uniform(11, 22), h=rnd.uniform(6, 12),
+                      a=rnd.randint(amax // 2, amax), laps=rnd.choice((1, 1, 2)), dx=rnd.choice((-1, 1)) * rnd.randint(0, 1),
+                      sway=rnd.uniform(10, 30), p0=rnd.uniform(0, 6.283), spin=rnd.choice((1, 2)))
+                 for _ in range(rnd.randint(16, 26))]
+    elif kind == "snow":
+        parts = [dict(x=rnd.uniform(0, sw), y=rnd.uniform(0, sh), r=rnd.uniform(2.0, 5.0), a=rnd.randint(amax // 2, amax),
+                      laps=rnd.choice((1, 1, 2)), sway=rnd.uniform(6, 22), p0=rnd.uniform(0, 6.283)) for _ in range(rnd.randint(60, 95))]
+    elif kind == "flow":   # 2-3 wide soft bands of light that drift slowly across
+        parts = [dict(y=rnd.uniform(0.1, 0.9) * sh, th=rnd.uniform(90, 200), ang=rnd.uniform(-0.35, 0.35),
+                      a=rnd.randint(amax // 2, amax), laps=1, p0=rnd.uniform(0, 1)) for _ in range(rnd.randint(2, 3))]
+    elif kind == "bokeh":
+        parts = [dict(x=rnd.uniform(0, sw), y=rnd.uniform(0, sh), r=rnd.uniform(24, 60), a=rnd.randint(amax // 2, amax),
+                      laps=1, vx=rnd.choice((-1, 1)), sway=rnd.uniform(8, 26), p0=rnd.uniform(0, 6.283)) for _ in range(rnd.randint(10, 16))]
+    elif kind == "sparkle":
+        parts = [dict(x=rnd.uniform(0, sw), y=rnd.uniform(0, sh), r=rnd.uniform(1.6, 3.2), a=rnd.randint(amax // 2, amax),
+                      tw=rnd.choice((1, 2, 3)), p0=rnd.uniform(0, 6.283)) for _ in range(rnd.randint(45, 70))]
+    else:   # pollen: tiny warm specks drifting up
+        parts = [dict(x=rnd.uniform(0, sw), y=rnd.uniform(0, sh), r=rnd.uniform(1.8, 4.0), a=rnd.randint(amax // 2, amax),
+                      laps=1, sway=rnd.uniform(10, 28), p0=rnd.uniform(0, 6.283)) for _ in range(rnd.randint(40, 65))]
+
+    names = []
+    for i in range(n):
+        ph = i / n
+        img = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        for p in parts:
+            if kind == "petals":
+                y = (p["y"] + ph * sh * p["laps"]) % (sh + 20) - 10
+                x = (p["x"] + p["dx"] * ph * sw + p["sway"] * math.sin(p["p0"] + ph * 6.283 * p["laps"])) % sw
+                ang = p["p0"] + ph * 6.283 * p["spin"]
+                w_, h_ = p["w"], p["h"] * (0.35 + 0.65 * abs(math.cos(ang)))
+                pet = Image.new("RGBA", (int(w_ * 2 + 4), int(w_ * 2 + 4)), (0, 0, 0, 0))
+                ImageDraw.Draw(pet).ellipse([w_ + 2 - w_, w_ + 2 - h_, w_ + 2 + w_, w_ + 2 + h_], fill=col + (p["a"],))
+                pet = pet.rotate(math.degrees(ang), resample=Image.BICUBIC)
+                img.alpha_composite(pet, (int(x - pet.width / 2) % sw, max(0, int(y - pet.height / 2))))
+            elif kind == "snow":
+                y = (p["y"] + ph * sh * p["laps"]) % sh
+                x = p["x"] + p["sway"] * math.sin(p["p0"] + ph * 6.283 * p["laps"])
+                d.ellipse([x - p["r"], y - p["r"], x + p["r"], y + p["r"]], fill=tuple(tint or (250, 250, 255)) + (p["a"],))
+            elif kind == "flow":
+                off = ((p["p0"] + ph) % 1.0) * (sw + 800) - 400
+                cy = p["y"] + math.tan(p["ang"]) * (off - sw / 2) * 0.2
+                for k in range(6):   # a band made of a few soft strokes
+                    yy = cy + (k - 2.5) * p["th"] / 6
+                    d.line([(off - 420, yy - 420 * math.tan(p["ang"])), (off + 420, yy + 420 * math.tan(p["ang"]))],
+                           fill=tuple(tint or (255, 250, 235)) + (int(p["a"] * (1 - abs(k - 2.5) / 3.2)),), width=int(p["th"] / 5))
+            elif kind == "bokeh":
+                x = (p["x"] + p["vx"] * ph * sw) % sw
+                y = p["y"] + p["sway"] * math.sin(p["p0"] + ph * 6.283)
+                d.ellipse([x - p["r"], y - p["r"], x + p["r"], y + p["r"]], fill=col + (p["a"],))
+            elif kind == "sparkle":
+                tw = 0.5 + 0.5 * math.sin(p["p0"] + ph * 6.283 * p["tw"])
+                a_ = int(p["a"] * tw)
+                if a_ > 2:
+                    x, y, r = p["x"], p["y"], p["r"]
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=tuple(tint or (255, 252, 240)) + (a_,))
+                    d.line([(x - 4 * r, y), (x + 4 * r, y)], fill=tuple(tint or (255, 252, 240)) + (a_ // 2,))
+                    d.line([(x, y - 4 * r), (x, y + 4 * r)], fill=tuple(tint or (255, 252, 240)) + (a_ // 2,))
+            else:
+                y = (p["y"] - ph * sh * p["laps"]) % sh
+                x = p["x"] + p["sway"] * math.sin(p["p0"] + ph * 6.283)
+                d.ellipse([x - p["r"], y - p["r"], x + p["r"], y + p["r"]], fill=col + (p["a"],))
+        img = img.filter(ImageFilter.GaussianBlur(blur))
+        img.putalpha(img.getchannel("A").point(lambda v: min(v, SOFT_ALPHA_MAX)))   # never over 10%
+        fn = f"s{i:03d}.png"
+        img.save(out_dir / fn, compress_level=1)
+        names.append(fn)
+    lines = ["ffconcat version 1.0"]
+    for _ in range(int(cover_s / period) + 1):
+        for fn in names:
+            lines += [f"file '{fn}'", f"duration {1 / fps:.6f}"]
+    lines.append(f"file '{names[-1]}'")
+    lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return lst

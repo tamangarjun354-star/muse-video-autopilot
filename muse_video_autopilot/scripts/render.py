@@ -1218,6 +1218,11 @@ def main(a):
         texture = fx.flecks_frames(rdir / "fx" / "flecks", seed=seed % 71)
     elif style.get("overlay") == "paper":
         texture = fx.paper_overlay(rdir / "fx" / "paper", seed=seed % 79)
+    elif style.get("overlay") in fx.SOFT_KINDS:   # v6.6 lh_ambient: petals / snow / light flow ... at most 10%
+        ov = style["overlay"]
+        tints = style.get("overlay_tints")   # v6.7: each channel colours its effects in its own palette
+        tint = tuple(random.Random(seed * 13 + 5).choice(tints)) if tints else None
+        texture = fx.soft_frames(rdir / "fx" / ov, ov, seed=seed, strength=float(style.get("overlay_strength", 1.0)), tint=tint)
 
     # segments
     seg_list, t0 = [], time.time()

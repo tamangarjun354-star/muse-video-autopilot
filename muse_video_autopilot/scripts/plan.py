@@ -372,7 +372,8 @@ def timeline(a):
     pacing = (plan.get("pacing") if isinstance(plan, dict) else None) or style.get("recipe", {}).get("pacing") or "medium"
     if pacing not in PACING:
         raise StepError("plan_check", f"plan.json pacing must be one of {', '.join(PACING)}", retry=False)
-    P = PACING[pacing]
+    P = dict(PACING[pacing])
+    P.update(style.get("pace_override") or {})   # v6.6 lh_ambient: wider, uneven cut lengths (Arjun: random lengths)
     rnd = __import__("random").Random(int(style.get("recipe", {}).get("seed", 7)) * 7 + 3)
     scenes = plan.get("scenes") if isinstance(plan, dict) else None
     if not scenes:
@@ -578,6 +579,31 @@ def timeline(a):
             if None in card["times"]:
                 raise StepError("plan_check", f"scene {out[-1]['id']}: a card.at phrase is not in the scene's text", retry=False)
 
+    # v6.6 lh_ambient (Arjun 30 Dec): now and then a calm meditation person or a flower between the nature
+    # footage, at random gaps, so the rhythm never repeats from video to video. The insert query goes first on
+    # that shot; the scene's own queries stay behind it as the fallback.
+    ins = style.get("inserts") or {}
+    pools = [p_ for p_ in ins.get("pools") or [] if p_.get("queries")]
+    n_ins = 0
+    if pools:
+        r2 = __import__("random").Random(int(style.get("recipe", {}).get("seed", 7)) * 13 + 5)
+        lo, hi = (ins.get("every") or [6, 11])[:2]
+        nxt, last_q = r2.randint(lo, hi), None
+        weights = [float(p_.get("weight", 1)) for p_ in pools]
+        k_ = 0
+        for o in out:
+            for sh in o["shots"]:
+                if sh["layout"] != "full":
+                    continue
+                k_ += 1
+                if k_ < nxt:
+                    continue
+                pool = r2.choices(pools, weights)[0]
+                q = r2.choice([x for x in pool["queries"] if x != last_q] or pool["queries"])
+                sh["queries"] = [q] + [x for x in sh["queries"] if x != q]
+                sh["insert"], last_q = pool.get("name", "insert"), q
+                n_ins += 1
+                nxt = k_ + r2.randint(lo, hi)
     short = [o["id"] for o in out if o["dur"] < 1.2]
     if short:
         raise StepError("plan_check", f"scenes shorter than 1.2 s: {short[:10]} - merge them with a neighbour", retry=False)
@@ -640,7 +666,7 @@ def timeline(a):
             "fewest_cuts_in_a_minute": min(per_min) if per_min else None,
             "montage_scenes": sum(1 for o in out if o["montage"]), "plain_shots_over_cap": plain_long,
             "text_items": sum(bool(o["pop_text"]) + len(o["texts"]) for o in out),
-            "timing_source": source, "coverage": round(cover, 3)}
+            "timing_source": source, "coverage": round(cover, 3), "inserts": n_ins}
 
 
 def cli():
