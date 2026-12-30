@@ -609,7 +609,14 @@ def timeline(a):
     # only a hook (quote). Extra cards become plain footage scenes (the words stay in the captions).
     gap_ = style.get("card_gap_s")
     dropped = []
-    if gap_:
+    if getattr(a, "cards", None) == "off":   # Arjun: cards on/off per channel, his choice in the sheet
+        for o in out:
+            if o["layout"] != "full":
+                dropped.append(f"{o['id']}:{o['layout']}")
+                o["layout"], o["card"] = "full", {}
+                for sh in o["shots"]:
+                    sh["layout"] = "full"
+    elif gap_:
         last_t, last_i = -1e9, -9
         for i_, o in enumerate(out):
             if o["layout"] == "full":
@@ -694,6 +701,7 @@ def cli():
     x = sp.add_parser("check-script"); x.add_argument("--job", required=True); x.add_argument("--minutes", type=float)
     x.add_argument("--voice"); x.add_argument("--speed", type=float, default=1.0)
     x = sp.add_parser("timeline"); x.add_argument("--job", required=True); x.add_argument("--style", required=True)
+    x.add_argument("--cards", choices=["on", "off"], help="v6.8: off = no text cards in this video (the channel sheet's Cards column)")
     a = ap.parse_args()
     if a.cmd == "cues":
         return cues(a)
