@@ -150,7 +150,8 @@ Cards on/off is Arjun's choice per channel: Settings `cards` (on / off, default 
 
 It runs `ambient/engine.py` (the same engine as Arjun Ambient Video Maker on his PC, Linux mode) with the channel's preset: his colour looks (library + 1,000s of Facebook-reel looks), his effects (light rays, sparkles, snow, petals, rain... made once, then reused), music under the voice, and these Muse rules on top:
    - footage = the clips fetch_media put in `<job>/media` (never a PC folder); every clip is cut into random **1-5 s pieces from a random place inside the clip**, 4 clips taking turns, so no clip plays straight through;
-   - captions = the channel's own caption set from `recipe.json`: white words, black outline, ONLY the spoken word in colour; font + colour change every video;
+   - captions = white words, black outline, ONLY the spoken word in colour. v8.1: ONE shared caption pool for all LH / Hill channels of a language (English 172 sets, Hindi 87: every channel style's sets together), each video picks one the channel has not used in its last 40 videos;
+   - colour looks (5,967 library + 786 Facebook-reel looks) and effects (3,452) are the engine's whole library, shared by all channels too; each channel keeps its own used-history so it doesn't repeat;
    - logo = only this channel's own logo (`channel.logo`); a logo from another channel in a preset is never shown;
    - 1920x1080, 30 fps, loudness -14 LUFS, `out/video.mp4` + `render/report.json`, then `qc.py` as usual.
 If `ambient_render.py` stops with an error, run it once more (it re-uses the effect clips it already made); if it fails again, render with `render.py` as below and write "ambient engine failed: <reason>" in the row's Notes and `Needs you`.

@@ -2519,6 +2519,7 @@
  },
  "amb_preset": "lh hindi 1",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "lh_hindi_1",
   "lang": "hi",

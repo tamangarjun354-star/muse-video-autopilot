@@ -193,6 +193,7 @@ def build(cid, c, base, seed):
     s = copy.deepcopy(base)
     s["amb_preset"] = c.get("amb_preset") or AMB_PRESET.get(cid) or "all good louise hay chanenl only"
     s["engine"] = "ambient"
+    s["caption_pool"] = "shared"   # v8.1 (Arjun 31 Dec): all LH/Hill channels rotate through ONE caption pool per language
     s["name"], s["label"] = cid, c["label"]
     s["description"] = (f"{c['label']}. Moved from Arjun Software ({c['was']}). Built on lh_ambient: calm nature from the "
                         f"Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken "

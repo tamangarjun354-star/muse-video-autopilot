@@ -2582,6 +2582,7 @@
  },
  "amb_preset": "lh hindi 2",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "lh_hindi_2",
   "lang": "hi",

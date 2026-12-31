@@ -2717,6 +2717,7 @@
  },
  "amb_preset": "Hay Infinito ES",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "ethereal",
   "lang": "en",

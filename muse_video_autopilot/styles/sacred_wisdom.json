@@ -2590,6 +2590,7 @@
  },
  "amb_preset": "After Back",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "sacred_wisdom",
   "lang": "en",

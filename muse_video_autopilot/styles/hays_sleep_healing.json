@@ -2068,6 +2068,7 @@
  },
  "amb_preset": "Night Healing",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "hays_sleep_healing",
   "lang": "en",

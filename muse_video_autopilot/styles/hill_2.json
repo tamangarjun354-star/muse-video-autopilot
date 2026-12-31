@@ -2319,6 +2319,7 @@
  },
  "amb_preset": "Hill 2 - Real Psychology",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "hill_2",
   "lang": "hi",

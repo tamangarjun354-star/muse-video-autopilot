@@ -188,7 +188,55 @@ def write_ass(words, cs, path, fonts_dir, W=1920, H=1080):
     return fam, len(lines)
 
 
+def caption_pool(lang):
+    """v8.1 (Arjun 31 Dec 2026): ONE caption pool for all LH / Hill channels of a language (every caption set of
+    every ambient style, duplicates out) - like his PC software, every channel rotates through all of them"""
+    seen, out = set(), []
+    for f in sorted((SKILL / "styles").glob("*.json")):
+        try:
+            st = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(st, dict) or st.get("engine") != "ambient" or (st.get("channel") or {}).get("lang") != lang:
+            continue
+        for c in (st.get("variety") or {}).get("caption_sets") or []:
+            key = (c.get("font"), c.get("weight"), c.get("hl_color"), c.get("pos"), bool(c.get("uppercase")))
+            if key not in seen:
+                seen.add(key)
+                out.append(c)
+    return out
+
+
+def pick_shared_caption(style, job):
+    """a set from the shared pool, never one of this channel's last 40 (history in ambient/data/caption_used.json)"""
+    lang = (style.get("channel") or {}).get("lang", "en")
+    pool = caption_pool(lang)
+    if not pool:
+        return None
+    hist_f = AMB / "data" / "caption_used.json"
+    try:
+        hist = json.loads(hist_f.read_text(encoding="utf-8"))
+    except Exception:
+        hist = {}
+    ch = style.get("name") or "default"
+    used = hist.get(ch, [])
+    key = lambda c: f"{c.get('font')}|{c.get('weight')}|{c.get('hl_color')}|{c.get('pos')}|{bool(c.get('uppercase'))}"
+    fresh = [c for c in pool if key(c) not in used[-40:]] or pool
+    seed = 0
+    if (job / "recipe.json").exists():
+        seed = int(json.loads((job / "recipe.json").read_text(encoding="utf-8")).get("seed", 0))
+    c = random.Random(f"{ch}:{seed}:{job.name}").choice(fresh)
+    hist[ch] = (used + [key(c)])[-200:]
+    hist_f.parent.mkdir(parents=True, exist_ok=True)
+    hist_f.write_text(json.dumps(hist, indent=1), encoding="utf-8")
+    return dict(c, name=c.get("name") or key(c))
+
+
 def caption_set(style, job):
+    if style.get("caption_pool") == "shared":
+        c = pick_shared_caption(style, job)
+        if c:
+            return c
     sets = (style.get("variety") or {}).get("caption_sets") or []
     if not sets:
         return None

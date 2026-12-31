@@ -2253,6 +2253,7 @@
  },
  "amb_preset": "Hay's Safe Nights",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "safe_nights",
   "lang": "en",

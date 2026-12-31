@@ -2468,6 +2468,7 @@
  },
  "amb_preset": "all good louise hay chanenl only",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "hays_universe",
   "lang": "en",

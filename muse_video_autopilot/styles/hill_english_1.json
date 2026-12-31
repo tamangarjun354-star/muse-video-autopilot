@@ -2470,6 +2470,7 @@
  },
  "amb_preset": "Hill English 1 - Hills Evening Study",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "hill_english_1",
   "lang": "en",

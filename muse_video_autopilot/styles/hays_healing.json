@@ -2303,6 +2303,7 @@
  },
  "amb_preset": "Hay's Healing",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "hays_healing",
   "lang": "en",

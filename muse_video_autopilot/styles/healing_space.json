@@ -2376,6 +2376,7 @@
  },
  "amb_preset": "louise hay hindi wala",
  "engine": "ambient",
+ "caption_pool": "shared",
  "channel": {
   "id": "healing_space",
   "lang": "en",
