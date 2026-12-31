@@ -132,6 +132,7 @@ Resolve per row (row value → Settings default): style (`documentary`, `folk_ce
 | `hill_2` | Hill 2 - Real Psychology (Napoleon Hill) | hi | none | 1-5, random |
 | `hill_3` | Hill 3 - Mindshift Psychology (Napoleon Hill) | hi | none | 1-5, random |
 | `hill_english_1` | Hill English 1 - Hills Evening Study (Napoleon Hill) | en | none | 1-5, random |
+| `lh_extra_1` … `lh_extra_5` | 5 spare styles for any new LH / Hill channel (own colour slot each); logo from `Settings.watermark_link`, language from `Settings.caption_language` | en (hi with the setting) | Settings | 1-5, random |
 
 More channels (any number, up to 100): `python3 scripts/make_lh_channels.py add --id <id> --label "<name>" --lang en|hi|es|ru --kind talk|sleep [--logo assets/logos/<file>.png]` - takes the next free slot (its own colour looks and effects), the least-used caption fonts that have the language's letters, its own colours, tints and card fonts; then commit `styles/<id>.json` + `scripts/channel_registry.json`. Thumbnails and upload packs are not Muse's job: Claude makes them (G-Labs GPT image) on the channel's own rules.
 
@@ -146,7 +147,9 @@ Cards on/off is Arjun's choice per channel: Settings `cards` (on / off, default 
 
 **v8.0 (31 Dec 2026) - Arjun's REAL Ambient engine renders every channel style above (and the Hill styles).** Every channel style has `"engine": "ambient"` and `amb_preset` (his own Ambient Video Maker preset, copied from his PC into `ambient/presets/`). For these styles step 7 is NOT `render.py`:
 
-`python3 $SKILL_DIR/scripts/ambient_render.py --job <dir> --style <style>`
+`python3 $SKILL_DIR/scripts/ambient_render.py --job <dir> --style <style> [--logo $WORK/assets/watermark.png] [--lang <Settings.caption_language>]`
+
+Add `--logo` when `Settings.watermark_link` is set (download it once to `$WORK/assets/watermark.png`, as for render.py): that channel's own logo, top right, wins over the style's. Add `--lang hi` when `Settings.caption_language` = `hi` (Hindi captions); blank = the style's language.
 
 It runs `ambient/engine.py` (the same engine as Arjun Ambient Video Maker on his PC, Linux mode) with the channel's preset: his colour looks (library + 1,000s of Facebook-reel looks), his effects (light rays, sparkles, snow, petals, rain... made once, then reused), music under the voice, and these Muse rules on top:
    - footage = the clips fetch_media put in `<job>/media` (never a PC folder); every clip is cut into random **1-5 s pieces from a random place inside the clip**, 4 clips taking turns, so no clip plays straight through;

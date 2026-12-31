@@ -340,5 +340,445 @@
   },
   "typewriter": true,
   "amb_preset": "Hill 3 - Mindshift Psychology"
+ },
+ "lh_extra_1": {
+  "slot": 15,
+  "label": "Extra LH channel 1 (any new Louise Hay channel)",
+  "lang": "en",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "Sniglet-ExtraBold.ttf",
+    null
+   ],
+   [
+    "Rubik.ttf",
+    "Black"
+   ],
+   [
+    "WorkSans.ttf",
+    "Black"
+   ]
+  ],
+  "colours": [
+   "#FF9F1C",
+   "#A6FF00",
+   "#FFC300",
+   "#C08BFF",
+   "#FF5A4D",
+   "#FFE500"
+  ],
+  "positions": [
+   "center"
+  ],
+  "pace": {
+   "target": 6.6,
+   "min": 3.6,
+   "max_plain": 9.6
+  },
+  "amb": [
+   0.38,
+   2,
+   0.34
+  ],
+  "tints": [
+   "#5340DB",
+   "#BCA75D",
+   "#5195ED",
+   "#BAE760",
+   "#DF9552",
+   "#E4CF36"
+  ],
+  "card": {
+   "title": [
+    [
+     "FjallaOne-Regular.ttf",
+     null
+    ],
+    [
+     "Teko.ttf",
+     "SemiBold"
+    ]
+   ],
+   "serif": [
+    [
+     "Marcellus-Regular.ttf",
+     null
+    ],
+    [
+     "PlayfairDisplay.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "Rubik.ttf",
+     "Medium"
+    ]
+   ],
+   "accent": [
+    "#91F2D1",
+    "#A8F291"
+   ],
+   "mark": [
+    "ring",
+    "diamond"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "all good louise hay chanenl only"
+ },
+ "lh_extra_2": {
+  "slot": 16,
+  "label": "Extra LH channel 2 (any new Louise Hay channel)",
+  "lang": "en",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "RussoOne-Regular.ttf",
+    null
+   ],
+   [
+    "RobotoCondensed-ExtraBold.ttf",
+    null
+   ],
+   [
+    "LuckiestGuy-Regular.ttf",
+    null
+   ]
+  ],
+  "colours": [
+   "#A6FF00",
+   "#FF3EA5",
+   "#FFC300",
+   "#00E5FF",
+   "#4FC3FF",
+   "#2BFF88"
+  ],
+  "positions": [
+   "center"
+  ],
+  "pace": {
+   "target": 5.4,
+   "min": 3.9,
+   "max_plain": 11.5
+  },
+  "amb": [
+   0.47,
+   2,
+   0.48
+  ],
+  "tints": [
+   "#9750E1",
+   "#42C69F",
+   "#58BD4D",
+   "#D8D735",
+   "#3DC667",
+   "#C4D54D"
+  ],
+  "card": {
+   "title": [
+    [
+     "Teko.ttf",
+     "SemiBold"
+    ],
+    [
+     "Cinzel.ttf",
+     "Bold"
+    ]
+   ],
+   "serif": [
+    [
+     "DMSerifDisplay-Regular.ttf",
+     null
+    ],
+    [
+     "Lora.ttf",
+     "Bold"
+    ]
+   ],
+   "body": [
+    [
+     "Lexend.ttf",
+     "Medium"
+    ]
+   ],
+   "accent": [
+    "#91BFF2",
+    "#E3F291"
+   ],
+   "mark": [
+    "dash",
+    "square"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "all good louise hay chanenl only"
+ },
+ "lh_extra_3": {
+  "slot": 17,
+  "label": "Extra LH channel 3 (any new Louise Hay channel)",
+  "lang": "en",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "FugazOne-Regular.ttf",
+    null
+   ],
+   [
+    "Grandstander-ExtraBold.ttf",
+    null
+   ],
+   [
+    "DMSerifDisplay-Regular.ttf",
+    null
+   ]
+  ],
+  "colours": [
+   "#A6FF00",
+   "#2BFF88",
+   "#C08BFF",
+   "#FF9F1C",
+   "#4FC3FF",
+   "#00E5FF"
+  ],
+  "positions": [
+   "center"
+  ],
+  "pace": {
+   "target": 6.8,
+   "min": 3.2,
+   "max_plain": 11.3
+  },
+  "amb": [
+   0.44,
+   2,
+   0.41
+  ],
+  "tints": [
+   "#ADBC64",
+   "#8ACB6C",
+   "#BAA025",
+   "#CD3093",
+   "#70E538",
+   "#2DD8D2"
+  ],
+  "card": {
+   "title": [
+    [
+     "Cinzel.ttf",
+     "Bold"
+    ],
+    [
+     "FjallaOne-Regular.ttf",
+     null
+    ]
+   ],
+   "serif": [
+    [
+     "InstrumentSerif-Regular.ttf",
+     null
+    ],
+    [
+     "CormorantGaramond-Italic.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "FiraSans-SemiBold.ttf",
+     null
+    ]
+   ],
+   "accent": [
+    "#F2B491",
+    "#F291E7"
+   ],
+   "mark": [
+    "ring",
+    "dot"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "all good louise hay chanenl only"
+ },
+ "lh_extra_4": {
+  "slot": 18,
+  "label": "Extra LH channel 4 (any new Louise Hay channel)",
+  "lang": "en",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "ConcertOne-Regular.ttf",
+    null
+   ],
+   [
+    "Righteous-Regular.ttf",
+    null
+   ],
+   [
+    "Nunito.ttf",
+    "Black"
+   ]
+  ],
+  "colours": [
+   "#A6FF00",
+   "#FF9F1C",
+   "#00E5FF",
+   "#C08BFF",
+   "#4FC3FF",
+   "#2BFF88"
+  ],
+  "positions": [
+   "center"
+  ],
+  "pace": {
+   "target": 6.4,
+   "min": 3.3,
+   "max_plain": 9.6
+  },
+  "amb": [
+   0.4,
+   2,
+   0.32
+  ],
+  "tints": [
+   "#6855C3",
+   "#C29B31",
+   "#BFE475",
+   "#68DD81",
+   "#3690D2",
+   "#505DCC"
+  ],
+  "card": {
+   "title": [
+    [
+     "Oswald.ttf",
+     "Bold"
+    ],
+    [
+     "RobotoCondensed-ExtraBold.ttf",
+     null
+    ]
+   ],
+   "serif": [
+    [
+     "EBGaramond.ttf",
+     "SemiBold"
+    ],
+    [
+     "PlayfairDisplay-Italic.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "Rubik.ttf",
+     "Medium"
+    ]
+   ],
+   "accent": [
+    "#F2DD91",
+    "#91F2AF"
+   ],
+   "mark": [
+    "ring",
+    "dash"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "all good louise hay chanenl only"
+ },
+ "lh_extra_5": {
+  "slot": 19,
+  "label": "Extra LH channel 5 (any new Louise Hay channel)",
+  "lang": "en",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "BebasNeue-Regular.ttf",
+    null
+   ],
+   [
+    "PassionOne-Bold.ttf",
+    null
+   ],
+   [
+    "PaytoneOne-Regular.ttf",
+    null
+   ]
+  ],
+  "colours": [
+   "#4FC3FF",
+   "#00E5FF",
+   "#FFE500",
+   "#C08BFF",
+   "#FF3EA5",
+   "#FF5A4D"
+  ],
+  "positions": [
+   "center"
+  ],
+  "pace": {
+   "target": 5.9,
+   "min": 3.7,
+   "max_plain": 10.2
+  },
+  "amb": [
+   0.36,
+   2,
+   0.42
+  ],
+  "tints": [
+   "#CD4AE7",
+   "#52DDD1",
+   "#DF4B79",
+   "#7E49D7",
+   "#C54482",
+   "#5772EB"
+  ],
+  "card": {
+   "title": [
+    [
+     "Anton-Regular.ttf",
+     null
+    ],
+    [
+     "BebasNeue-Regular.ttf",
+     null
+    ]
+   ],
+   "serif": [
+    [
+     "EBGaramond.ttf",
+     "SemiBold"
+    ],
+    [
+     "InstrumentSerif-Regular.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "Montserrat.ttf",
+     "SemiBold"
+    ]
+   ],
+   "accent": [
+    "#91F2DE",
+    "#91F2DC"
+   ],
+   "mark": [
+    "square",
+    "dash"
+   ]
+  },
+  "typewriter": true,
+  "amb_preset": "all good louise hay chanenl only"
  }
 }

@@ -29,6 +29,9 @@ Tyaspachi Muse aafai: files setup garchha, sheet banauchha, test video banauchha
 | Hill 2 - Real Psychology | `hill_2` | Hill 2 - Real Psychology |
 | Hill 3 - Mindshift Psychology | `hill_3` | Hill 3 - Mindshift Psychology |
 | Hill English 1 | `hill_english_1` | Hill English 1 - Hills Evening Study |
+| Naya channel 1-5 (jun sukai LH / Hill) | `lh_extra_1` … `lh_extra_5` | all good louise hay chanenl only (logo + Hindi: sheet Settings) |
+
+**20 channel ko copy-paste message: [SETUP_20_CHANNELS.md](SETUP_20_CHANNELS.md)**
 
 Naya channel: `python3 scripts/make_lh_channels.py add --id <id> --label "<naam>" --lang en|hi|es|ru --preset "<preset naam>"`
 
@@ -36,7 +39,7 @@ Naya channel: `python3 scripts/make_lh_channels.py add --id <id> --label "<naam>
 
 - **Engine:** Arjun Ambient Video Maker ko real engine (`ambient/engine.py`) + channel ko aafnai preset. PC ma jastai colour look (1000s Facebook reel looks + colour library), effects (light rays, sparkles, snow, petals, rain...), music voice muni.
 - **Footage rule:** calm nature clips, har clip lai **random 1-5 second** ko tukra, clip ko **random thau** bata, 4 clip palo palo. Euta clip sidhai chaldaina. Eutai clip channel ma 2 choti aaudaina.
-- **Caption:** seto akshar, kalo outline, **bolirakheko shabda matra rang ma**. Font + rang har video fercha.
+- **Caption:** timro Caption Maker ka 262 style (seto matra, pura pahelo / hariyo, bolirakheko shabda rang ma, underline, box), sabai channel ko eutai pool bata random. Channel ma pachhillo 40 video ma dohorindaina.
 - **Logo:** tyo channel ko aafnai logo matra.
 - **Output:** 1920x1080, 30 fps, -14 LUFS, Google Drive ma, sheet ma link.
 

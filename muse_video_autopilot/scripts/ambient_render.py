@@ -382,6 +382,8 @@ def main():
     ap.add_argument("--footage", default="", help="folder of clips (default: <job>/media)")
     ap.add_argument("--music", default="", help="music file or folder (default: <job>/music.mp3 if there)")
     ap.add_argument("--out", default="")
+    ap.add_argument("--logo", default="", help="the channel's logo PNG (Settings.watermark_link, downloaded); wins over the style's")
+    ap.add_argument("--lang", default="", help="caption language en|hi (default: the style's)")
     ap.add_argument("--no-captions", action="store_true")
     ap.add_argument("--no-cuts", action="store_true", help="play footage straight through (the PC app's default)")
     ap.add_argument("--list", action="store_true", help="list the Ambient presets")
@@ -434,6 +436,10 @@ def main():
     # logo: only THIS channel's own logo (a preset may carry another channel's logo from the PC)
     own = (style.get("channel") or {}).get("logo")
     own = (SKILL / own) if own else None
+    if a.logo and Path(a.logo).exists():          # the channel's own logo from its sheet (spare / new channels)
+        own = Path(a.logo).resolve()
+    if a.lang:
+        style.setdefault("channel", {})["lang"] = a.lang
     for ov in list(getattr(project, "overlays", []) or []):
         pth = getattr(ov, "path", "") or ""
         if getattr(ov, "kind", "") == "image" and "logos/" in pth.replace("\\", "/"):
@@ -445,6 +451,12 @@ def main():
             ov.path = str(AMB / pth)
             if not Path(ov.path).exists():
                 ov.enabled = False
+    has_logo = any(getattr(o, "kind", "") == "image" and getattr(o, "enabled", False) and getattr(o, "path", "") == str(own)
+                   for o in (getattr(project, "overlays", []) or []))
+    if own and own.exists() and not has_logo:      # the preset has no logo slot: add one (top right, 13 %)
+        project.overlays = list(getattr(project, "overlays", []) or []) + [
+            engine.Overlay(kind="image", enabled=True, path=str(own), width_pct=13.0, position="top-right", opacity=0.95,
+                           shadow=False, margin_x=48, margin_y=40)]
 
     # Arjun's Muse rules
     cuts = style.get("pace_override") or {}

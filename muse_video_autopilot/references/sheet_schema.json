@@ -246,6 +246,11 @@
           "The channel logo: a Drive link (or direct download link) to a PNG with a transparent background. Blank = no logo. Styles with a 'watermark' setting (lh_talk) put it in their corner on every shot."
         ],
         [
+          "caption_language",
+          "",
+          "en | hi: language of the captions for the ambient channel styles (lh_extra_1..5 are en unless this says hi). Blank = the style's own"
+        ],
+        [
           "footage_ranking",
           "on",
           "on: Muse looks at candidate footage and picks the best | off: automatic"
