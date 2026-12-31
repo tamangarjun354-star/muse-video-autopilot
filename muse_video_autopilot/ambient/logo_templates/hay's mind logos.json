@@ -1,0 +1,31 @@
+{
+  "overlays": [
+    {
+      "kind": "image",
+      "enabled": true,
+      "text": "",
+      "font_path": "",
+      "font_size": 48,
+      "color": "#FFFFFF",
+      "opacity": 0.95,
+      "shadow": false,
+      "shadow_color": "#000000",
+      "path": "data/logos/Hays Mind Watermark_089766.png",
+      "width_pct": 18.0,
+      "position": "top-left",
+      "margin_x": 54,
+      "margin_y": 43,
+      "x_pct": 50.0,
+      "y_pct": 50.0,
+      "motion": "none",
+      "drift_seconds": 90,
+      "drift_gap_min": 6,
+      "drift_gap_max": 12,
+      "drift_first_min": 2,
+      "hop_min": 0
+    }
+  ],
+  "saved": 1797358869,
+  "from": "Video Maker",
+  "about": "made in Video Maker"
+}

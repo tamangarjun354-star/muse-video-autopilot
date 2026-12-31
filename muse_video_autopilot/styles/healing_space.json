@@ -2374,6 +2374,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "louise hay hindi wala",
+ "engine": "ambient",
  "channel": {
   "id": "healing_space",
   "lang": "en",

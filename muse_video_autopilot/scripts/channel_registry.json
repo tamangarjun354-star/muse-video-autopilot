@@ -1,0 +1,344 @@
+{
+ "hill_english_1": {
+  "slot": 11,
+  "label": "Hill English 1 - Hills Evening Study (Napoleon Hill English)",
+  "lang": "en",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "Bangers-Regular.ttf",
+    null
+   ],
+   [
+    "Fredoka.ttf",
+    "Bold"
+   ],
+   [
+    "Oswald.ttf",
+    "Bold"
+   ]
+  ],
+  "colours": [
+   "#FF3EA5",
+   "#FF9F1C",
+   "#2BFF88",
+   "#FF5A4D",
+   "#C08BFF",
+   "#FFE500"
+  ],
+  "positions": [
+   "center",
+   "bottom"
+  ],
+  "pace": {
+   "target": 6.3,
+   "min": 3.6,
+   "max_plain": 10.7
+  },
+  "amb": [
+   0.36,
+   2,
+   0.38
+  ],
+  "tints": [
+   "#6BE6AC",
+   "#C9462D",
+   "#7CE650",
+   "#48BF72",
+   "#EBB07C",
+   "#D5843D"
+  ],
+  "card": {
+   "title": [
+    [
+     "Antonio.ttf",
+     "Bold"
+    ],
+    [
+     "Cinzel.ttf",
+     "Bold"
+    ]
+   ],
+   "serif": [
+    [
+     "InstrumentSerif-Regular.ttf",
+     null
+    ],
+    [
+     "PlayfairDisplay.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "Inter.ttf",
+     "SemiBold"
+    ]
+   ],
+   "accent": [
+    "#919EF2",
+    "#F2A491"
+   ],
+   "mark": [
+    "dot",
+    "ring"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "Hill English 1 - Hills Evening Study"
+ },
+ "hill_1": {
+  "slot": 12,
+  "label": "Hill 1 - Pragmatic Protocol (Napoleon Hill Hindi)",
+  "lang": "hi",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "Kalam-Bold.ttf",
+    null
+   ],
+   [
+    "Teko.ttf",
+    "Bold"
+   ],
+   [
+    "Mukta-ExtraBold.ttf",
+    null
+   ]
+  ],
+  "colours": [
+   "#C08BFF",
+   "#2BFF88",
+   "#FF5A4D",
+   "#A6FF00",
+   "#FFE500",
+   "#4FC3FF"
+  ],
+  "positions": [
+   "bottom"
+  ],
+  "pace": {
+   "target": 6.6,
+   "min": 2.8,
+   "max_plain": 10.1
+  },
+  "amb": [
+   0.39,
+   2,
+   0.43
+  ],
+  "tints": [
+   "#5FBF64",
+   "#5B48C8",
+   "#3F34D7",
+   "#A7C231",
+   "#53CF75",
+   "#6472E4"
+  ],
+  "card": {
+   "title": [
+    [
+     "Teko.ttf",
+     "SemiBold"
+    ]
+   ],
+   "serif": [
+    [
+     "Khand-Bold.ttf",
+     null
+    ],
+    [
+     "YatraOne-Regular.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "YatraOne-Regular.ttf",
+     null
+    ]
+   ],
+   "accent": [
+    "#F291EE",
+    "#AE91F2"
+   ],
+   "mark": [
+    "square",
+    "ring"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "Hill 1 - Pragmatic Protocol"
+ },
+ "hill_2": {
+  "slot": 13,
+  "label": "Hill 2 - Real Psychology (Napoleon Hill Hindi)",
+  "lang": "hi",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "RozhaOne-Regular.ttf",
+    null
+   ],
+   [
+    "Poppins-Black.ttf",
+    null
+   ],
+   [
+    "Khand-Bold.ttf",
+    null
+   ]
+  ],
+  "colours": [
+   "#FFE500",
+   "#FF5A4D",
+   "#FFC300",
+   "#00E5FF",
+   "#FF9F1C",
+   "#FF3EA5"
+  ],
+  "positions": [
+   "center",
+   "bottom"
+  ],
+  "pace": {
+   "target": 5.4,
+   "min": 3.6,
+   "max_plain": 10.2
+  },
+  "amb": [
+   0.41,
+   2,
+   0.46
+  ],
+  "tints": [
+   "#E1D070",
+   "#ACCE3A",
+   "#8FB82D",
+   "#BC617F",
+   "#6EDCB4",
+   "#ED6A4F"
+  ],
+  "card": {
+   "title": [
+    [
+     "Teko.ttf",
+     "SemiBold"
+    ]
+   ],
+   "serif": [
+    [
+     "RozhaOne-Regular.ttf",
+     null
+    ],
+    [
+     "Khand-Bold.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "Mukta-ExtraBold.ttf",
+     null
+    ]
+   ],
+   "accent": [
+    "#91C2F2",
+    "#F2B191"
+   ],
+   "mark": [
+    "ring",
+    "dash"
+   ]
+  },
+  "typewriter": false,
+  "amb_preset": "Hill 2 - Real Psychology"
+ },
+ "hill_3": {
+  "slot": 14,
+  "label": "Hill 3 - Mindshift Psychology (Napoleon Hill Hindi)",
+  "lang": "hi",
+  "kind": "talk",
+  "logo": null,
+  "fonts": [
+   [
+    "Baloo2.ttf",
+    "ExtraBold"
+   ],
+   [
+    "YatraOne-Regular.ttf",
+    null
+   ],
+   [
+    "Hind-Bold.ttf",
+    null
+   ]
+  ],
+  "colours": [
+   "#00E5FF",
+   "#FF9F1C",
+   "#A6FF00",
+   "#4FC3FF",
+   "#FFC300",
+   "#FFE500"
+  ],
+  "positions": [
+   "bottom"
+  ],
+  "pace": {
+   "target": 6.2,
+   "min": 3.7,
+   "max_plain": 9.7
+  },
+  "amb": [
+   0.38,
+   2,
+   0.37
+  ],
+  "tints": [
+   "#41B2C4",
+   "#739FDF",
+   "#D97D5D",
+   "#EAD432",
+   "#3FF164",
+   "#6ABF44"
+  ],
+  "card": {
+   "title": [
+    [
+     "Teko.ttf",
+     "SemiBold"
+    ]
+   ],
+   "serif": [
+    [
+     "Poppins-Black.ttf",
+     null
+    ],
+    [
+     "YatraOne-Regular.ttf",
+     null
+    ]
+   ],
+   "body": [
+    [
+     "YatraOne-Regular.ttf",
+     null
+    ]
+   ],
+   "accent": [
+    "#F291BA",
+    "#91F2E1"
+   ],
+   "mark": [
+    "square",
+    "dash"
+   ]
+  },
+  "typewriter": true,
+  "amb_preset": "Hill 3 - Mindshift Psychology"
+ }
+}

@@ -180,8 +180,19 @@ def cut_rule(slot):
                 rhythm=CUT_RHYTHMS[slot % len(CUT_RHYTHMS)])
 
 
+# v8.0 (Arjun 31 Dec 2026): every channel renders with his REAL Ambient engine + its own PC preset (ambient/presets)
+AMB_PRESET = {"ipa_300": "300 wala", "hays_healing": "Hay's Healing", "hays_mind": "only for hay's mind",
+              "safe_nights": "Hay's Safe Nights", "sacred_wisdom": "After Back", "lh_hindi_1": "lh hindi 1",
+              "lh_hindi_2": "lh hindi 2", "hays_universe": "all good louise hay chanenl only",
+              "hays_sleep_healing": "Night Healing", "ethereal": "Hay Infinito ES", "healing_space": "louise hay hindi wala",
+              "hill_1": "Hill 1 - Pragmatic Protocol", "hill_2": "Hill 2 - Real Psychology",
+              "hill_3": "Hill 3 - Mindshift Psychology", "hill_english_1": "Hill English 1 - Hills Evening Study"}
+
+
 def build(cid, c, base, seed):
     s = copy.deepcopy(base)
+    s["amb_preset"] = c.get("amb_preset") or AMB_PRESET.get(cid) or "all good louise hay chanenl only"
+    s["engine"] = "ambient"
     s["name"], s["label"] = cid, c["label"]
     s["description"] = (f"{c['label']}. Moved from Arjun Software ({c['was']}). Built on lh_ambient: calm nature from the "
                         f"Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken "
@@ -223,7 +234,7 @@ def build(cid, c, base, seed):
 
 
 # ---------- any number of new channels (Arjun 31 Dec 2026: "4 ota matrai haina, dherai") ----------
-REGISTRY = STYLES / "channel_registry.json"
+REGISTRY = HERE / "channel_registry.json"   # not in styles/: every file there is a style
 CAPTION_POOL = ["LilitaOne-Regular.ttf", "TitanOne-Regular.ttf", "LuckiestGuy-Regular.ttf", "Fredoka.ttf", "Rubik.ttf",
                 "Nunito.ttf", "Montserrat.ttf", "ArchivoBlack-Regular.ttf", "Anton-Regular.ttf", "Grandstander-ExtraBold.ttf",
                 "BalsamiqSans-Bold.ttf", "RobotoCondensed-ExtraBold.ttf", "BebasNeue-Regular.ttf", "Oswald.ttf",
@@ -281,6 +292,11 @@ def add_channel(cid, label, lang="en", kind="talk", logo=None):
         h, s_, v = r.random(), r.uniform(0.45, 0.8), r.uniform(0.7, 0.95)
         tints.append("#%02X%02X%02X" % tuple(int(x * 255) for x in colorsys.hsv_to_rgb(h, s_, v)))
     cardok = lambda lst: [x for x in lst if gfx.covers(x[0], LANG_TEST.get(lang, "a"))]
+    hi_cards = [[f[0], f[1]] for f in L.FONTS_HI] if lang == "hi" else []
+
+    def pick(lst, n):          # Hindi etc.: card fonts that have the letters, else the language's own fonts
+        ok_ = cardok(lst) or cardok(hi_cards) or [[f, HEAVY.get(f)] for f in ok[:3]]
+        return r.sample(ok_, min(n, len(ok_)))
     acc = []
     for _ in range(2):
         h = r.random()
@@ -292,8 +308,8 @@ def add_channel(cid, label, lang="en", kind="talk", logo=None):
                         dict(target=round(r.uniform(5.0, 7.0), 1), min=round(r.uniform(2.8, 4.0), 1), max_plain=round(r.uniform(9, 12), 1)),
                 "amb": [0.15, 1, 0.3] if sleep else [round(r.uniform(0.35, 0.55), 2), 2, round(r.uniform(0.3, 0.5), 2)],
                 "tints": tints,
-                "card": {"title": r.sample(cardok(CARD_TITLES), 2), "serif": r.sample(cardok(CARD_SERIFS), 2),
-                         "body": r.sample(cardok(CARD_BODIES), 1), "accent": acc, "mark": r.sample(["square", "dot", "dash", "diamond", "ring"], 2)},
+                "card": {"title": pick(CARD_TITLES, 2), "serif": pick(CARD_SERIFS, 2),
+                         "body": pick(CARD_BODIES, 1), "accent": acc, "mark": r.sample(["square", "dot", "dash", "diamond", "ring"], 2)},
                 "typewriter": r.random() < 0.35}
     REGISTRY.write_text(json.dumps(reg, indent=1, ensure_ascii=False))
     return reg[cid]
@@ -305,9 +321,13 @@ def main():
         ap = argparse.ArgumentParser()
         ap.add_argument("cmd"); ap.add_argument("--id", required=True); ap.add_argument("--label", required=True)
         ap.add_argument("--lang", default="en", choices=["en", "hi", "es", "ru"]); ap.add_argument("--kind", default="talk", choices=["talk", "sleep"])
-        ap.add_argument("--logo")
+        ap.add_argument("--logo"); ap.add_argument("--preset", help="Ambient preset name (ambient/presets/<name>.json)")
         a = ap.parse_args()
-        print(json.dumps(add_channel(a.id, a.label, a.lang, a.kind, a.logo), ensure_ascii=False))
+        rc = add_channel(a.id, a.label, a.lang, a.kind, a.logo)
+        if a.preset:
+            reg = registry(); reg[a.id]["amb_preset"] = a.preset; rc = reg[a.id]
+            REGISTRY.write_text(json.dumps(reg, indent=1, ensure_ascii=False))
+        print(json.dumps(rc, ensure_ascii=False))
     for cid, rc in registry().items():   # registry channels join the build like the hand-made ones
         SLOT[cid] = rc["slot"]
         AMB[cid] = tuple(rc["amb"])
@@ -317,7 +337,7 @@ def main():
             TYPEWRITER.add(cid)
         CHANNELS[cid] = dict(label=rc["label"], was="added with make_lh_channels.py add", lang=rc["lang"], logo=rc.get("logo"),
                              fonts=[tuple(f) for f in rc["fonts"]], colours=rc["colours"], positions=tuple(rc["positions"]),
-                             pace=rc["pace"], texture_vignette=rc["amb"][2], kind=rc["kind"])
+                             pace=rc["pace"], texture_vignette=rc["amb"][2], kind=rc["kind"], amb_preset=rc.get("amb_preset"))
     base = json.loads((STYLES / "lh_ambient.json").read_text())
     for k, (cid, c) in enumerate(CHANNELS.items(), 1):
         s = build(cid, c, base, seed=101 + SLOT[cid])   # by slot: adding channels never reshuffles existing ones

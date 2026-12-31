@@ -47,7 +47,7 @@ Reference files: read them when you reach their step.
    may skip them: then set `Settings.default_sources` = `wikimedia,openverse,archive,nasa` and tell them the videos will
    be mostly photos. Scripts use them through `dynamic_credentials` (`add_surrogate_to_request` for headers, `url_with_surrogate_query_param` for Pixabay). Check that `scripts/creds.py` matches the helper's signatures.
 2b. **Network approvals, now, while the user is here.** First tell the user: "About 15 approval cards are coming now. On each one choose **Always allow this site**; you have 5 minutes." Then `python3 $SKILL_DIR/scripts/netcheck.py --wait 300` touches every website the skill uses at the same time, so all the cards show together, and keeps retrying each site while its card waits. Don't start anything else until it finishes. If it isn't `ok`, list its `blocked_sites` and run it again with the user. Without this, a scheduled run meets each new site at night, its card times out, and that source is lost for the run (the Browser settings don't cover programs).
-3. **Version.** `python3 $SKILL_DIR/scripts/update.py apply --channel stable`, so the newest tested version is installed and `VERSION` is written. Install from Arjun's repo https://github.com/tamangarjun354-star/arjun-muse-autopilot (folder `muse_video_autopilot`), never from another repo: `update.py` already points there. Only a copy installed from a zip (REPO empty) answers `installed from a zip: auto-update is off`: then keep this version and set `Settings.auto_update` = `off`.
+3. **Version.** `python3 $SKILL_DIR/scripts/update.py apply --channel stable`, so the newest tested version is installed and `VERSION` is written. Install from Arjun's repo https://github.com/tamangarjun354-star/muse-video-autopilot (folder `muse_video_autopilot`), never from another repo: `update.py` already points there. Only a copy installed from a zip (REPO empty) answers `installed from a zip: auto-update is off`: then keep this version and set `Settings.auto_update` = `off`.
 4. **Selftest.** `python3 $SKILL_DIR/scripts/selftest.py --live` (add `--no-stock` when the user said "no stock video" or makes only `folk_celestial` videos). All required checks must pass (that includes
    `stock_video`: a working Pexels or Pixabay key). Keep `render_speed`.
 5. **Motion graphics.** `python3 $SKILL_DIR/scripts/motion.py setup` installs Node packages and a headless Chrome into `$WORK/tools/motion` (kept across restarts) and renders a 1-second test. If it fails, report the error; videos still render (map/chart/timeline scenes become plain cards).
@@ -128,8 +128,12 @@ Resolve per row (row value → Settings default): style (`documentary`, `folk_ce
 | `hays_sleep_healing` | Hay's Sleep Healing (sleep: darker, lighter effects) | en | none | 1-5, random |
 | `ethereal` | Ethereal | en | none | 1-5, random |
 | `healing_space` | Healing Space | en | none | 1-5, random |
+| `hill_1` | Hill 1 - Pragmatic Protocol (Napoleon Hill) | hi | none | 1-5, random |
+| `hill_2` | Hill 2 - Real Psychology (Napoleon Hill) | hi | none | 1-5, random |
+| `hill_3` | Hill 3 - Mindshift Psychology (Napoleon Hill) | hi | none | 1-5, random |
+| `hill_english_1` | Hill English 1 - Hills Evening Study (Napoleon Hill) | en | none | 1-5, random |
 
-More channels (any number, up to 100): `python3 scripts/make_lh_channels.py add --id <id> --label "<name>" --lang en|hi|es|ru --kind talk|sleep [--logo assets/logos/<file>.png]` - takes the next free slot (its own colour looks and effects), the least-used caption fonts that have the language's letters, its own colours, tints and card fonts; then commit `styles/<id>.json` + `styles/channel_registry.json`. Thumbnails and upload packs are not Muse's job: Claude makes them (G-Labs GPT image) on the channel's own rules.
+More channels (any number, up to 100): `python3 scripts/make_lh_channels.py add --id <id> --label "<name>" --lang en|hi|es|ru --kind talk|sleep [--logo assets/logos/<file>.png]` - takes the next free slot (its own colour looks and effects), the least-used caption fonts that have the language's letters, its own colours, tints and card fonts; then commit `styles/<id>.json` + `scripts/channel_registry.json`. Thumbnails and upload packs are not Muse's job: Claude makes them (G-Labs GPT image) on the channel's own rules.
 
 Differences from `lh_ambient` (v6.8, 30 Dec 2026):
    - **plan**: the style's `layout_hint` allows text cards where the words call for them: `bullets` for a line that lists 2-4 things, `stat` for a count that opens a section ("5 ideas" + subtitle), `quote` for the hook line or the one sentence that matters most (who empty). At most one a minute, never two in a row. Each video draws its own card set (12 designs: 4 list, 4 count, 4 hook, in the channel's fonts and accent).
@@ -139,6 +143,21 @@ Differences from `lh_ambient` (v6.8, 30 Dec 2026):
 Footage like Arjun's randomizer (v7.0, 31 Dec 2026): every channel style has `clip_inpoint: random` - each shot starts at a random place inside its clip (seeded per video), never always at the clip's start. Since v7.1 EVERY channel style cuts at random 1-5 s (`pace_override` min 1, max 5, wide `rhythm`; each channel its own centre 2.7-3.3 s and spread, by slot), so lengths are spread from 1 to 5 s and never longer than 5 s. Shorter cuts use more clips: a 4-hour video takes about 4,800 shots.
 
 Cards on/off is Arjun's choice per channel: Settings `cards` (on / off, default on) -> `plan.py timeline --job <dir> --style <style> --cards on|off`. With off, no text card at all in that channel's videos (captions only).
+
+**v8.0 (31 Dec 2026) - Arjun's REAL Ambient engine renders every channel style above (and the Hill styles).** Every channel style has `"engine": "ambient"` and `amb_preset` (his own Ambient Video Maker preset, copied from his PC into `ambient/presets/`). For these styles step 7 is NOT `render.py`:
+
+`python3 $SKILL_DIR/scripts/ambient_render.py --job <dir> --style <style>`
+
+It runs `ambient/engine.py` (the same engine as Arjun Ambient Video Maker on his PC, Linux mode) with the channel's preset: his colour looks (library + 1,000s of Facebook-reel looks), his effects (light rays, sparkles, snow, petals, rain... made once, then reused), music under the voice, and these Muse rules on top:
+   - footage = the clips fetch_media put in `<job>/media` (never a PC folder); every clip is cut into random **1-5 s pieces from a random place inside the clip**, 4 clips taking turns, so no clip plays straight through;
+   - captions = the channel's own caption set from `recipe.json`: white words, black outline, ONLY the spoken word in colour; font + colour change every video;
+   - logo = only this channel's own logo (`channel.logo`); a logo from another channel in a preset is never shown;
+   - 1920x1080, 30 fps, loudness -14 LUFS, `out/video.mp4` + `render/report.json`, then `qc.py` as usual.
+If `ambient_render.py` stops with an error, run it once more (it re-uses the effect clips it already made); if it fails again, render with `render.py` as below and write "ambient engine failed: <reason>" in the row's Notes and `Needs you`.
+
+Hill styles (v8.0): `hill_1` (Hill 1 - Pragmatic Protocol, hi), `hill_2` (Hill 2 - Real Psychology, hi), `hill_3` (Hill 3 - Mindshift Psychology, hi), `hill_english_1` (Hill English 1 - Hills Evening Study, en). Same steps as the LH channel styles.
+
+Setting up a channel's Muse (once): Settings `default_style` = the style name from the tables above (e.g. `hays_universe`), `voice_id` = the channel's AI33 voice, `cards` on/off. Nothing else: the look, effects, cuts and captions come from the style.
 
 Render: `render.py --job <dir> --style <style> --music <music.mp3> --sfx off --captions style --intro off --chapters off` plus `--watermark <logo>` when the table has one (path inside this skill folder). Hindi captions need Pillow with raqm (`python3 -c "from PIL import features; print(features.check('raqm'))"` must say True). To change a channel's fonts / colours / pace, edit `scripts/make_lh_channels.py` and run it; don't edit the channel JSON by hand.
 **Style `old_ink` (masters-of-the-mind teachings in an old-film look, channel CH-003):** every step is the normal one, with these differences:

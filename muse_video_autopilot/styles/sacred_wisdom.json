@@ -2588,6 +2588,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "After Back",
+ "engine": "ambient",
  "channel": {
   "id": "sacred_wisdom",
   "lang": "en",

@@ -2251,6 +2251,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "Hay's Safe Nights",
+ "engine": "ambient",
  "channel": {
   "id": "safe_nights",
   "lang": "en",

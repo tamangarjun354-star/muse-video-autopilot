@@ -1,11 +1,46 @@
-# Muse Video Autopilot
+# Muse Video Autopilot - Arjun ko channels (v8.0)
 
-> **This copy (19 Dec 2026) lives in Arjun's new repo https://github.com/tamangarjun354-star/arjun-muse-autopilot** for the Muse company automation (one Muse account per channel, run from the Muse Autopilot Master Sheet). It was copied from https://github.com/tamangarjun354-star/muse-video-autopilot, which is left untouched for its other users. Originally a fork of
-> [xazansth/muse-video-autopilot](https://github.com/xazansth/muse-video-autopilot), MIT licence, credit to them). It adds the
-> `folk_celestial` style (slow spiritual story videos, Path of Inspiration look), daily rows Muse adds by itself (`daily_auto`),
-> and a `--no-stock` selftest. `scripts/update.py` updates only from this repo: branch `stable` (tested, used by scheduled runs)
-> or `main` (newest). Send Muse: *"Install the skill from https://github.com/tamangarjun354-star/arjun-muse-autopilot (folder `muse_video_autopilot`),
-> then set up video autopilot. No stock video. Don't create the schedule until I approve a test video."*
+**Repo:** https://github.com/tamangarjun354-star/muse-video-autopilot (folder `muse_video_autopilot`)
+
+## Ekchoti install (har channel ko Muse ma)
+
+Muse lai yo message pathau (channel ko style naam matra fera):
+
+> Install the skill from https://github.com/tamangarjun354-star/muse-video-autopilot (folder `muse_video_autopilot`), then set up video autopilot for my channel with style `<style>`. Make one test video and wait for my OK before you create the schedule.
+
+Tyaspachi Muse aafai: files setup garchha, sheet banauchha, test video banauchha. Timi test video hera, OK bhana, sakyo.
+
+## Kun channel ko kun style
+
+| Channel | style | Arjun Software preset (PC bata ayeko) |
+|---|---|---|
+| Inner Peace Awakening (300 wala) | `ipa_300` | 300 wala |
+| Hay's Healing | `hays_healing` | Hay's Healing |
+| Hay's Mind (LH-06) | `hays_mind` | only for hay's mind |
+| Hay's Safe Nights (LH-05) | `safe_nights` | Hay's Safe Nights |
+| Sacred Wisdom | `sacred_wisdom` | After Back |
+| Hay's Universe | `hays_universe` | all good louise hay chanenl only |
+| Hay's Sleep Healing | `hays_sleep_healing` | Night Healing |
+| Ethereal | `ethereal` | Hay Infinito ES |
+| Healing Space | `healing_space` | louise hay hindi wala |
+| LH Hindi 1 | `lh_hindi_1` | lh hindi 1 |
+| LH Hindi 2 - Man Ki Shakti | `lh_hindi_2` | lh hindi 2 |
+| Hill 1 - Pragmatic Protocol | `hill_1` | Hill 1 - Pragmatic Protocol |
+| Hill 2 - Real Psychology | `hill_2` | Hill 2 - Real Psychology |
+| Hill 3 - Mindshift Psychology | `hill_3` | Hill 3 - Mindshift Psychology |
+| Hill English 1 | `hill_english_1` | Hill English 1 - Hills Evening Study |
+
+Naya channel: `python3 scripts/make_lh_channels.py add --id <id> --label "<naam>" --lang en|hi|es|ru --preset "<preset naam>"`
+
+## Video kasari banchha (hamro software jastai)
+
+- **Engine:** Arjun Ambient Video Maker ko real engine (`ambient/engine.py`) + channel ko aafnai preset. PC ma jastai colour look (1000s Facebook reel looks + colour library), effects (light rays, sparkles, snow, petals, rain...), music voice muni.
+- **Footage rule:** calm nature clips, har clip lai **random 1-5 second** ko tukra, clip ko **random thau** bata, 4 clip palo palo. Euta clip sidhai chaldaina. Eutai clip channel ma 2 choti aaudaina.
+- **Caption:** seto akshar, kalo outline, **bolirakheko shabda matra rang ma**. Font + rang har video fercha.
+- **Logo:** tyo channel ko aafnai logo matra.
+- **Output:** 1920x1080, 30 fps, -14 LUFS, Google Drive ma, sheet ma link.
+
+---
 
 A skill for [Muse](https://muse.ai) that turns a Google Sheet into finished, professionally edited YouTube videos.
 
@@ -48,7 +83,7 @@ No sheet template to copy: Muse builds the sheet itself from [sheet_schema.json]
 
 1. **Muse → Settings → Connectors:** connect **Google Drive** and **Google Sheets** (and **Google Docs** if you will paste scripts as Docs: optional, Muse can also read them through Drive).
 2. Send Muse:
-   > Install the skill from https://github.com/tamangarjun354-star/arjun-muse-autopilot (folder `muse_video_autopilot`), then set up video autopilot. Don't create the schedule until I approve a test video.
+   > Install the skill from https://github.com/tamangarjun354-star/muse-video-autopilot (folder `muse_video_autopilot`), then set up video autopilot. Don't create the schedule until I approve a test video.
 3. Muse asks for your keys through **secure links** (they go into Muse's Secure Vault, never into the sheet or chat):
    - **AI33** API key (required: voice, speech-to-text, music)
    - **Pexels** and **Pixabay** API keys (**required**, free: pexels.com/api and pixabay.com/api/docs). They are where the modern stock video comes from: without them videos get only photos and archive film, often unrelated. Setup won't finish without at least one, and the Dashboard warns if they go missing

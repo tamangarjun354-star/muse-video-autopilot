@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import SKILL_DIR, StepError, http, log, main_wrap  # noqa: E402
 
-REPO = "tamangarjun354-star/arjun-muse-autopilot"   # 19 Dec 2026: Arjun's new repo for the Muse company automation (copied from tamangarjun354-star/muse-video-autopilot, which stays untouched; fork of xazansth/muse-video-autopilot, MIT).
+REPO = "tamangarjun354-star/muse-video-autopilot"   # 31 Dec 2026 (v8.0): Arjun's repo for all his channels' Muse accounts (fork of xazansth/muse-video-autopilot, MIT).
 # Never point this at another repo: an update from it would replace this version (and its folk_celestial style)
 # with that repo's code. Empty "" = no auto-update (zip install).
 CHANNELS = ("stable", "main")

@@ -1,0 +1,32 @@
+{
+  "overlays": [
+    {
+      "kind": "image",
+      "enabled": true,
+      "text": "",
+      "font_path": "",
+      "font_size": 48,
+      "color": "#FFFFFF",
+      "opacity": 0.88,
+      "shadow": false,
+      "shadow_color": "#000000",
+      "path": "data/logos/Real Psychology Watermark_8094b3.png",
+      "width_pct": 17.0,
+      "position": "top-left",
+      "margin_x": 54,
+      "margin_y": 43,
+      "x_pct": 50.0,
+      "y_pct": 50.0,
+      "motion": "none",
+      "drift_seconds": 90,
+      "drift_gap_min": 6,
+      "drift_gap_max": 12,
+      "drift_first_min": 2,
+      "hop_min": 0
+    }
+  ],
+  "saved": 1797445810,
+  "auto": false,
+  "from": "Real Psychology",
+  "about": "17 Dec 2026: Real Psychology own channel watermark (Claude, approved by Arjun)"
+}

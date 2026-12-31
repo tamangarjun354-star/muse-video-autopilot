@@ -216,6 +216,35 @@ def live(checks, no_stock=False):
                                                 "&rows=1&output=json", "archive")), checks, required=False)
 
 
+def ambient():
+    """v8.0: Arjun's real Ambient engine loads, and every channel style's preset is there and parses (no PC paths)"""
+    import json as _j
+    amb = Path(__file__).resolve().parent.parent / "ambient"
+    sys.path.insert(0, str(amb))
+    import engine  # noqa: F401
+    sd = Path(__file__).resolve().parent.parent / "styles"
+    out, bad = {}, []
+    for f in sorted(sd.glob("*.json")):
+        try:
+            st = _j.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(st, dict) or st.get("engine") != "ambient":
+            continue
+        pf = amb / "presets" / f"{st.get('amb_preset')}.json"
+        if not pf.exists():
+            bad.append(f"{f.stem}: preset {st.get('amb_preset')!r} missing")
+            continue
+        txt = pf.read_text(encoding="utf-8")
+        if ":\\\\" in txt or "ZoltBolt" in txt:
+            bad.append(f"{f.stem}: preset has a PC path")
+        engine.Project.from_json(txt)
+        out[f.stem] = st["amb_preset"]
+    if bad:
+        raise StepError("selftest", "ambient: " + "; ".join(bad), retry=False)
+    return {"channels": len(out)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true")
@@ -224,6 +253,7 @@ def main():
     checks = {}
     check("tools", tools, checks)
     check("styles", styles, checks)
+    check("ambient", ambient, checks)          # v8.0: the real Ambient engine + channel presets
     check("clip_library", lambda: {"clips": len(__import__("library").load()),
                                    "found_for_test": len(__import__("library").search("calm ocean waves at sunset", True, 5))},
           checks, required=False)   # v6.1.0: Arjun's clip library (no API requests)

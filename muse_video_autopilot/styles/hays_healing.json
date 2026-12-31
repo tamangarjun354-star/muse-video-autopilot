@@ -2301,6 +2301,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "Hay's Healing",
+ "engine": "ambient",
  "channel": {
   "id": "hays_healing",
   "lang": "en",

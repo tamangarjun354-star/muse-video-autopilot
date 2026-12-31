@@ -2517,6 +2517,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "lh hindi 1",
+ "engine": "ambient",
  "channel": {
   "id": "lh_hindi_1",
   "lang": "hi",

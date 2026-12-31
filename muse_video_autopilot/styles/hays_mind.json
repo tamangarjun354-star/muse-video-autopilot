@@ -2629,6 +2629,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "only for hay's mind",
+ "engine": "ambient",
  "channel": {
   "id": "hays_mind",
   "lang": "en",

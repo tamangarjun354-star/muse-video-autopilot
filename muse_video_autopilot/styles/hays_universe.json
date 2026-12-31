@@ -2466,6 +2466,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "all good louise hay chanenl only",
+ "engine": "ambient",
  "channel": {
   "id": "hays_universe",
   "lang": "en",

@@ -18,3 +18,8 @@ pc_relay/relay.log
 pc_relay/relay.old.log
 pc_relay/relay.lock
 pc_relay/config.json
+# v8.0 Ambient engine: run-time files (made on each machine)
+muse_video_autopilot/ambient/cache/
+muse_video_autopilot/ambient/data/*.json
+!muse_video_autopilot/ambient/data/logos/
+!muse_video_autopilot/ambient/effects/**/*.mp4

@@ -1,0 +1,32 @@
+{
+  "overlays": [
+    {
+      "kind": "image",
+      "enabled": true,
+      "text": "",
+      "font_path": "",
+      "font_size": 48,
+      "color": "#FFFFFF",
+      "opacity": 0.88,
+      "shadow": false,
+      "shadow_color": "#000000",
+      "path": "data/logos/LH2 Man Ki Shakti Watermark_f0886e.png",
+      "width_pct": 14.0,
+      "position": "top-left",
+      "margin_x": 54,
+      "margin_y": 43,
+      "x_pct": 50.0,
+      "y_pct": 50.0,
+      "motion": "none",
+      "drift_seconds": 90,
+      "drift_gap_min": 6,
+      "drift_gap_max": 12,
+      "drift_first_min": 2,
+      "hop_min": 0
+    }
+  ],
+  "saved": 1797445810,
+  "auto": false,
+  "from": "LH 2 Man Ki Shakti",
+  "about": "17 Dec 2026: LH 2 Man Ki Shakti own channel watermark (Claude, approved by Arjun)"
+}

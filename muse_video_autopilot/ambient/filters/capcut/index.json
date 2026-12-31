@@ -1,0 +1,277 @@
+{
+ "8K.cube": {
+  "name": "8K",
+  "change": 0.033,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "iPhone_5s_Cam.cube": {
+  "name": "iPhone 5s Cam",
+  "change": 0.075,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Light_Beam.cube": {
+  "name": "Light Beam",
+  "change": 0.109,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Sunny_Green.cube": {
+  "name": "Sunny Green",
+  "change": 0.139,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Scenic_Touch.cube": {
+  "name": "Scenic Touch",
+  "change": 0.052,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Blush_Film.cube": {
+  "name": "Blush Film",
+  "change": 0.09,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Pastel_Oil.cube": {
+  "name": "Pastel Oil",
+  "change": 0.156,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Sunset_Flash.cube": {
+  "name": "Sunset Flash",
+  "change": 0.106,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Blue_Painting.cube": {
+  "name": "Blue Painting",
+  "change": 0.114,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Olive_Green.cube": {
+  "name": "Olive Green",
+  "change": 0.081,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Green_Lake.cube": {
+  "name": "Green Lake",
+  "change": 0.132,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Blue_Drive.cube": {
+  "name": "Blue Drive",
+  "change": 0.118,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Silver_Blue.cube": {
+  "name": "Silver Blue",
+  "change": 0.142,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Hazy_Sunset.cube": {
+  "name": "Hazy Sunset",
+  "change": 0.119,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Dreamy_Pink.cube": {
+  "name": "Dreamy Pink",
+  "change": 0.054,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Soft_Birch.cube": {
+  "name": "Soft Birch",
+  "change": 0.117,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Lush_Forest.cube": {
+  "name": "Lush Forest",
+  "change": 0.147,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Golden_Foliage.cube": {
+  "name": "Golden Foliage",
+  "change": 0.088,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Dreamy_Sunset.cube": {
+  "name": "Dreamy Sunset",
+  "change": 0.073,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Breezy_Memory.cube": {
+  "name": "Breezy Memory",
+  "change": 0.108,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Sunset_Bokeh.cube": {
+  "name": "Sunset Bokeh",
+  "change": 0.151,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Sunny_Coast.cube": {
+  "name": "Sunny Coast",
+  "change": 0.095,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Chilled_Street.cube": {
+  "name": "Chilled Street",
+  "change": 0.095,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Deep_Cyan.cube": {
+  "name": "Deep Cyan",
+  "change": 0.158,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Urban_Gray.cube": {
+  "name": "Urban Gray",
+  "change": 0.14,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Film.cube": {
+  "name": "Film",
+  "change": 0.121,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Nostalgic_Cali.cube": {
+  "name": "Nostalgic Cali",
+  "change": 0.116,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Summer_Vacation.cube": {
+  "name": "Summer Vacation",
+  "change": 0.133,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Purple_Night.cube": {
+  "name": "Purple Night",
+  "change": 0.119,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Blue_Faded.cube": {
+  "name": "Blue Faded",
+  "change": 0.087,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Rainy_Neon.cube": {
+  "name": "Rainy Neon",
+  "change": 0.125,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Night_Cities.cube": {
+  "name": "Night Cities",
+  "change": 0.058,
+  "from": "capcut_lut_batch1_s3.mp4"
+ },
+ "Bright_Pastel.cube": {
+  "name": "Bright Pastel",
+  "change": 0.097,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Lazy_Weekend.cube": {
+  "name": "Lazy Weekend",
+  "change": 0.071,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Soft_Vintage.cube": {
+  "name": "Soft Vintage",
+  "change": 0.135,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Luxe_Shot.cube": {
+  "name": "Luxe Shot",
+  "change": 0.063,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Dreamy_Soft.cube": {
+  "name": "Dreamy Soft",
+  "change": 0.078,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Time_Travel.cube": {
+  "name": "Time Travel",
+  "change": 0.106,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Sweet_Cool.cube": {
+  "name": "Sweet Cool",
+  "change": 0.066,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "French_Warmth.cube": {
+  "name": "French Warmth",
+  "change": 0.072,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Pink_Pop.cube": {
+  "name": "Pink Pop",
+  "change": 0.075,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Serene_Indigo.cube": {
+  "name": "Serene Indigo",
+  "change": 0.108,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Cool_Skin.cube": {
+  "name": "Cool Skin",
+  "change": 0.084,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Cool_Mint.cube": {
+  "name": "Cool Mint",
+  "change": 0.11,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Cool_Motion.cube": {
+  "name": "Cool Motion",
+  "change": 0.116,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Cozy_Beige.cube": {
+  "name": "Cozy Beige",
+  "change": 0.101,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Neon_Tide.cube": {
+  "name": "Neon Tide",
+  "change": 0.094,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Pristine.cube": {
+  "name": "Pristine",
+  "change": 0.065,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Chill_Vibe.cube": {
+  "name": "Chill Vibe",
+  "change": 0.1,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Darling_Blue.cube": {
+  "name": "Darling Blue",
+  "change": 0.122,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Cloudy_Noon.cube": {
+  "name": "Cloudy Noon",
+  "change": 0.078,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Calm.cube": {
+  "name": "Calm",
+  "change": 0.068,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Clear_Diamond.cube": {
+  "name": "Clear Diamond",
+  "change": 0.051,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Classic_Reboot.cube": {
+  "name": "Classic Reboot",
+  "change": 0.098,
+  "from": "capcut_lut_batch2_s3.mp4"
+ },
+ "Photo_Studio.cube": {
+  "name": "Photo Studio",
+  "change": 0.13,
+  "from": "capcut_lut_batch2_s3.mp4"
+ }
+}

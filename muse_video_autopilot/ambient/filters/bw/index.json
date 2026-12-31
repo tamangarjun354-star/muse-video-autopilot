@@ -1,0 +1,326 @@
+{
+ "B_W_Neutral_soft_clean.cube": {
+  "name": "B&W Neutral soft clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_soft_matte.cube": {
+  "name": "B&W Neutral soft matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_soft_faded.cube": {
+  "name": "B&W Neutral soft faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_normal_clean.cube": {
+  "name": "B&W Neutral normal clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_normal_matte.cube": {
+  "name": "B&W Neutral normal matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_normal_faded.cube": {
+  "name": "B&W Neutral normal faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_high_clean.cube": {
+  "name": "B&W Neutral high clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_high_matte.cube": {
+  "name": "B&W Neutral high matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_high_faded.cube": {
+  "name": "B&W Neutral high faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_punchy_clean.cube": {
+  "name": "B&W Neutral punchy clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_punchy_matte.cube": {
+  "name": "B&W Neutral punchy matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Neutral_punchy_faded.cube": {
+  "name": "B&W Neutral punchy faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_soft_clean.cube": {
+  "name": "B&W Red filter soft clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_soft_matte.cube": {
+  "name": "B&W Red filter soft matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_soft_faded.cube": {
+  "name": "B&W Red filter soft faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_normal_clean.cube": {
+  "name": "B&W Red filter normal clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_normal_matte.cube": {
+  "name": "B&W Red filter normal matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_normal_faded.cube": {
+  "name": "B&W Red filter normal faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_high_clean.cube": {
+  "name": "B&W Red filter high clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_high_matte.cube": {
+  "name": "B&W Red filter high matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_high_faded.cube": {
+  "name": "B&W Red filter high faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_punchy_clean.cube": {
+  "name": "B&W Red filter punchy clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_punchy_matte.cube": {
+  "name": "B&W Red filter punchy matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Red_filter_punchy_faded.cube": {
+  "name": "B&W Red filter punchy faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_soft_clean.cube": {
+  "name": "B&W Orange filter soft clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_soft_matte.cube": {
+  "name": "B&W Orange filter soft matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_soft_faded.cube": {
+  "name": "B&W Orange filter soft faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_normal_clean.cube": {
+  "name": "B&W Orange filter normal clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_normal_matte.cube": {
+  "name": "B&W Orange filter normal matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_normal_faded.cube": {
+  "name": "B&W Orange filter normal faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_high_clean.cube": {
+  "name": "B&W Orange filter high clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_high_matte.cube": {
+  "name": "B&W Orange filter high matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_high_faded.cube": {
+  "name": "B&W Orange filter high faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_punchy_clean.cube": {
+  "name": "B&W Orange filter punchy clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_punchy_matte.cube": {
+  "name": "B&W Orange filter punchy matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Orange_filter_punchy_faded.cube": {
+  "name": "B&W Orange filter punchy faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_soft_clean.cube": {
+  "name": "B&W Yellow filter soft clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_soft_matte.cube": {
+  "name": "B&W Yellow filter soft matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_soft_faded.cube": {
+  "name": "B&W Yellow filter soft faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_normal_clean.cube": {
+  "name": "B&W Yellow filter normal clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_normal_matte.cube": {
+  "name": "B&W Yellow filter normal matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_normal_faded.cube": {
+  "name": "B&W Yellow filter normal faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_high_clean.cube": {
+  "name": "B&W Yellow filter high clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_high_matte.cube": {
+  "name": "B&W Yellow filter high matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_high_faded.cube": {
+  "name": "B&W Yellow filter high faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_punchy_clean.cube": {
+  "name": "B&W Yellow filter punchy clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_punchy_matte.cube": {
+  "name": "B&W Yellow filter punchy matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Yellow_filter_punchy_faded.cube": {
+  "name": "B&W Yellow filter punchy faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_soft_clean.cube": {
+  "name": "B&W Green filter soft clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_soft_matte.cube": {
+  "name": "B&W Green filter soft matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_soft_faded.cube": {
+  "name": "B&W Green filter soft faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_normal_clean.cube": {
+  "name": "B&W Green filter normal clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_normal_matte.cube": {
+  "name": "B&W Green filter normal matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_normal_faded.cube": {
+  "name": "B&W Green filter normal faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_high_clean.cube": {
+  "name": "B&W Green filter high clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_high_matte.cube": {
+  "name": "B&W Green filter high matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_high_faded.cube": {
+  "name": "B&W Green filter high faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_punchy_clean.cube": {
+  "name": "B&W Green filter punchy clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_punchy_matte.cube": {
+  "name": "B&W Green filter punchy matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Green_filter_punchy_faded.cube": {
+  "name": "B&W Green filter punchy faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_soft_clean.cube": {
+  "name": "B&W Blue filter soft clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_soft_matte.cube": {
+  "name": "B&W Blue filter soft matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_soft_faded.cube": {
+  "name": "B&W Blue filter soft faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_normal_clean.cube": {
+  "name": "B&W Blue filter normal clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_normal_matte.cube": {
+  "name": "B&W Blue filter normal matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_normal_faded.cube": {
+  "name": "B&W Blue filter normal faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_high_clean.cube": {
+  "name": "B&W Blue filter high clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_high_matte.cube": {
+  "name": "B&W Blue filter high matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_high_faded.cube": {
+  "name": "B&W Blue filter high faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_punchy_clean.cube": {
+  "name": "B&W Blue filter punchy clean",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_punchy_matte.cube": {
+  "name": "B&W Blue filter punchy matte",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "B_W_Blue_filter_punchy_faded.cube": {
+  "name": "B&W Blue filter punchy faded",
+  "from": "B&W (Napoleon Hill style)"
+ },
+ "Filmora_B_W_Film_Filmora.cube": {
+  "name": "B&W Film (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_B_W_Pack_04_Filmora.cube": {
+  "name": "B&W Pack 04 (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_B_W_Pack_05_Filmora.cube": {
+  "name": "B&W Pack 05 (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_B_W_Pack_06_Filmora.cube": {
+  "name": "B&W Pack 06 (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_B_W_Pack_08_Filmora.cube": {
+  "name": "B&W Pack 08 (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_Artistic_B_W_Filmora.cube": {
+  "name": "Artistic B&W (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_Classic_Noir_Filmora.cube": {
+  "name": "Classic Noir (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_B_W_Style_Filmora.cube": {
+  "name": "B&W Style (Filmora)",
+  "from": "Filmora black & white filter"
+ },
+ "Filmora_B_W_Horror_soft_Filmora.cube": {
+  "name": "B&W Horror soft (Filmora)",
+  "from": "Filmora black & white filter"
+ }
+}

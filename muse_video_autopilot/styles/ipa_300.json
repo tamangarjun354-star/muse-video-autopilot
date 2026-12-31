@@ -2442,6 +2442,8 @@
    "Ocean at Night"
   ]
  },
+ "amb_preset": "300 wala",
+ "engine": "ambient",
  "channel": {
   "id": "ipa_300",
   "lang": "en",
