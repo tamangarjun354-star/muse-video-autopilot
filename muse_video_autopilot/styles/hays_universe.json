@@ -3,8 +3,8 @@
  "label": "Hay's Universe - English",
  "description": "Hay's Universe - English. Moved from Arjun Software (new in Muse (30 Dec 2026)). Built on lh_ambient: calm nature from the Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken word in colour; font, colour, grade and effect change every video. Effects max 15% opacity.",
  "pace": {
-  "min_shot_s": 3.5,
-  "max_shot_s": 11.0
+  "min_shot_s": 1.0,
+  "max_shot_s": 5.0
  },
  "video_share": 0.95,
  "sources": [
@@ -2166,9 +2166,19 @@
  "clip_library_set": "all_sources",
  "flip_clips": 0.5,
  "pace_override": {
-  "target": 6.0,
-  "min": 3.5,
-  "max_plain": 11.0
+  "target": 2.85,
+  "min": 1.0,
+  "max_plain": 5.0,
+  "rhythm": [
+   0.36,
+   0.52,
+   0.68,
+   0.85,
+   1.05,
+   1.25,
+   1.5,
+   1.66
+  ]
  },
  "library_ban": [
   "3d",

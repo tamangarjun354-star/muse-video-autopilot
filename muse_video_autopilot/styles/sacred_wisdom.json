@@ -3,8 +3,8 @@
  "label": "Sacred Wisdom - English",
  "description": "Sacred Wisdom - English. Moved from Arjun Software (Ambient 'After Back' + Studio 4d71515b). Built on lh_ambient: calm nature from the Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken word in colour; font, colour, grade and effect change every video. Effects max 15% opacity.",
  "pace": {
-  "min_shot_s": 3.0,
-  "max_shot_s": 10.0
+  "min_shot_s": 1.0,
+  "max_shot_s": 5.0
  },
  "video_share": 0.95,
  "sources": [
@@ -2288,9 +2288,19 @@
  "clip_library_set": "all_sources",
  "flip_clips": 0.5,
  "pace_override": {
-  "target": 5.5,
-  "min": 3.0,
-  "max_plain": 10.0
+  "target": 3.1,
+  "min": 1.0,
+  "max_plain": 5.0,
+  "rhythm": [
+   0.35,
+   0.5,
+   0.7,
+   0.9,
+   1.1,
+   1.35,
+   1.6,
+   1.75
+  ]
  },
  "library_ban": [
   "3d",

@@ -166,6 +166,20 @@ def card_sets(cid, seed):
     return out
 
 
+# v7.1 (Arjun 31 Dec: "sabai ma chaixa"): every channel cuts at random 1-5 s, like his randomizer, never longer
+# than 5 s. Each channel keeps its own centre and spread (by slot), so the cut rhythm still differs channel to channel.
+CUT_TARGETS = [3.0, 2.8, 3.2, 2.9, 3.1, 2.7, 3.3, 2.85, 3.15, 2.95, 3.05]
+CUT_RHYTHMS = [[0.35, 0.5, 0.7, 0.9, 1.1, 1.35, 1.6, 1.75],
+               [0.38, 0.55, 0.75, 1.0, 1.2, 1.45, 1.7],
+               [0.4, 0.6, 0.8, 0.95, 1.15, 1.3, 1.55, 1.7],
+               [0.36, 0.52, 0.68, 0.85, 1.05, 1.25, 1.5, 1.66]]
+
+
+def cut_rule(slot):
+    return dict(target=CUT_TARGETS[slot % len(CUT_TARGETS)], min=1.0, max_plain=5.0,
+                rhythm=CUT_RHYTHMS[slot % len(CUT_RHYTHMS)])
+
+
 def build(cid, c, base, seed):
     s = copy.deepcopy(base)
     s["name"], s["label"] = cid, c["label"]
@@ -173,8 +187,9 @@ def build(cid, c, base, seed):
                         f"Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken "
                         f"word in colour; font, colour, grade and effect change every video. Effects max 15% opacity.")
     s["channel"] = {"id": cid, "lang": c["lang"], "logo": f"assets/logos/{c['logo']}" if c["logo"] else None, "was": c["was"]}
-    s["pace"] = {"min_shot_s": c["pace"]["min"], "max_shot_s": c["pace"]["max_plain"]}
-    s["pace_override"] = dict(c["pace"])
+    cuts = cut_rule(SLOT[cid])
+    s["pace"] = {"min_shot_s": cuts["min"], "max_shot_s": cuts["max_plain"]}
+    s["pace_override"] = cuts
     s["clip_inpoint"] = "random"   # v7.0 (Arjun 31 Dec, like his randomizer): each shot starts at a random place in its clip
     v = s["variety"]
     fx_a, fx_mix, vig = AMB[cid]

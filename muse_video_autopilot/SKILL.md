@@ -118,16 +118,16 @@ Resolve per row (row value → Settings default): style (`documentary`, `folk_ce
 | style | channel | language | logo (`--watermark`) | cuts (s) |
 |---|---|---|---|---|
 | `ipa_300` | Inner Peace Awakening (300 wala), 4 h sleep, monetized | en | `assets/logos/ipa_300.png` | 1-5, random |
-| `hays_healing` | Hay's Healing | en | `assets/logos/hays_healing.png` | 3.5-11 |
-| `hays_mind` | Hay's Mind (LH-06) | en | none | 2.8-9 |
-| `safe_nights` | Hay's Safe Nights (LH-05), 4 h sleep, darker grades, lighter effects | en | none | 5-14 |
-| `sacred_wisdom` | Sacred Wisdom | en | `assets/logos/sacred_wisdom.png` | 3-10 |
-| `lh_hindi_1` | LH Hindi 1 - Louise Hay Hindi | hi (Devanagari fonts) | none | 2.8-9 |
-| `lh_hindi_2` | LH Hindi 2 - Man Ki Shakti | hi (Devanagari fonts) | none | 3.5-11 |
-| `hays_universe` | Hay's Universe | en | none | 3.5-11 |
-| `hays_sleep_healing` | Hay's Sleep Healing (sleep: darker, lighter effects) | en | none | 5-13 |
-| `ethereal` | Ethereal | en | none | 3-10 |
-| `healing_space` | Healing Space | en | none | 3.5-12 |
+| `hays_healing` | Hay's Healing | en | `assets/logos/hays_healing.png` | 1-5, random |
+| `hays_mind` | Hay's Mind (LH-06) | en | none | 1-5, random |
+| `safe_nights` | Hay's Safe Nights (LH-05), 4 h sleep, darker grades, lighter effects | en | none | 1-5, random |
+| `sacred_wisdom` | Sacred Wisdom | en | `assets/logos/sacred_wisdom.png` | 1-5, random |
+| `lh_hindi_1` | LH Hindi 1 - Louise Hay Hindi | hi (Devanagari fonts) | none | 1-5, random |
+| `lh_hindi_2` | LH Hindi 2 - Man Ki Shakti | hi (Devanagari fonts) | none | 1-5, random |
+| `hays_universe` | Hay's Universe | en | none | 1-5, random |
+| `hays_sleep_healing` | Hay's Sleep Healing (sleep: darker, lighter effects) | en | none | 1-5, random |
+| `ethereal` | Ethereal | en | none | 1-5, random |
+| `healing_space` | Healing Space | en | none | 1-5, random |
 
 More channels (any number, up to 100): `python3 scripts/make_lh_channels.py add --id <id> --label "<name>" --lang en|hi|es|ru --kind talk|sleep [--logo assets/logos/<file>.png]` - takes the next free slot (its own colour looks and effects), the least-used caption fonts that have the language's letters, its own colours, tints and card fonts; then commit `styles/<id>.json` + `styles/channel_registry.json`. Thumbnails and upload packs are not Muse's job: Claude makes them (G-Labs GPT image) on the channel's own rules.
 
@@ -136,7 +136,7 @@ Differences from `lh_ambient` (v6.8, 30 Dec 2026):
    - **look**: colour = one of Arjun Ambient's 5,967 colour looks (`scripts/amb/looklib.py`, .cube LUT) + the Ambient colour layer (one of the channel's 6 colours or a gradient at 8-18%) + a small random shift; effects = 1-2 of Arjun Ambient's 3,452 code-drawn effects (`scripts/amb/fxlib.py`) at the channel's Ambient strength. Every channel owns one of 100 slots (`make_lh_channels.py` SLOT): no colour look and no effect is shared between two channels. A new channel takes the next free slot.
    - **captions**: `hays_mind`, `sacred_wisdom`, `safe_nights` also rotate a typewriter caption on a torn black bar.
 
-Footage like Arjun's randomizer (v7.0, 31 Dec 2026): every channel style has `clip_inpoint: random` - each shot starts at a random place inside its clip (seeded per video), never always at the clip's start. `ipa_300` cuts are random 1-5 s (`pace_override` target 3, min 1, max 5, wide `rhythm`), so the lengths are spread from 1 to 5 s, not even. Shorter cuts use more clips: a 4-hour `ipa_300` video takes about 4,800 shots.
+Footage like Arjun's randomizer (v7.0, 31 Dec 2026): every channel style has `clip_inpoint: random` - each shot starts at a random place inside its clip (seeded per video), never always at the clip's start. Since v7.1 EVERY channel style cuts at random 1-5 s (`pace_override` min 1, max 5, wide `rhythm`; each channel its own centre 2.7-3.3 s and spread, by slot), so lengths are spread from 1 to 5 s and never longer than 5 s. Shorter cuts use more clips: a 4-hour video takes about 4,800 shots.
 
 Cards on/off is Arjun's choice per channel: Settings `cards` (on / off, default on) -> `plan.py timeline --job <dir> --style <style> --cards on|off`. With off, no text card at all in that channel's videos (captions only).
 

@@ -3,8 +3,8 @@
  "label": "Hay's Sleep Healing - English, sleep",
  "description": "Hay's Sleep Healing - English, sleep. Moved from Arjun Software (new in Muse (30 Dec 2026)). Built on lh_ambient: calm nature from the Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken word in colour; font, colour, grade and effect change every video. Effects max 15% opacity.",
  "pace": {
-  "min_shot_s": 5.0,
-  "max_shot_s": 13.0
+  "min_shot_s": 1.0,
+  "max_shot_s": 5.0
  },
  "video_share": 0.95,
  "sources": [
@@ -1766,9 +1766,19 @@
  "clip_library_set": "all_sources",
  "flip_clips": 0.5,
  "pace_override": {
-  "target": 8.0,
-  "min": 5.0,
-  "max_plain": 13.0
+  "target": 3.15,
+  "min": 1.0,
+  "max_plain": 5.0,
+  "rhythm": [
+   0.35,
+   0.5,
+   0.7,
+   0.9,
+   1.1,
+   1.35,
+   1.6,
+   1.75
+  ]
  },
  "library_ban": [
   "3d",

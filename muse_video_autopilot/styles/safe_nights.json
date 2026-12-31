@@ -3,8 +3,8 @@
  "label": "Hay's Safe Nights (LH-05) - English, 4h sleep",
  "description": "Hay's Safe Nights (LH-05) - English, 4h sleep. Moved from Arjun Software (Ambient 'Hay's Safe Nights' + Studio 1924390a). Built on lh_ambient: calm nature from the Clip Library, meditation + flower inserts, no people/vehicles/AI. White captions, only the spoken word in colour; font, colour, grade and effect change every video. Effects max 15% opacity.",
  "pace": {
-  "min_shot_s": 5.0,
-  "max_shot_s": 14.0
+  "min_shot_s": 1.0,
+  "max_shot_s": 5.0
  },
  "video_share": 0.95,
  "sources": [
@@ -1951,9 +1951,19 @@
  "clip_library_set": "all_sources",
  "flip_clips": 0.5,
  "pace_override": {
-  "target": 8.5,
-  "min": 5.0,
-  "max_plain": 14.0
+  "target": 2.9,
+  "min": 1.0,
+  "max_plain": 5.0,
+  "rhythm": [
+   0.36,
+   0.52,
+   0.68,
+   0.85,
+   1.05,
+   1.25,
+   1.5,
+   1.66
+  ]
  },
  "library_ban": [
   "3d",
