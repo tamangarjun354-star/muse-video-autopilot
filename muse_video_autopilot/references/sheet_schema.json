@@ -500,5 +500,5 @@
       ]
     }
   },
-  "migrate": "Add any missing tab, any missing column (at the end of the header row) and any missing Settings key (with its default and help). Never delete, rename or reorder anything the user has, and never overwrite a value the user set. Then refresh the Styles tab from styles/*.json (Name, Label = the channel, Description), put a dropdown from Styles!A2:A on Settings' default_style value cell (column B of that row) as well as on Videos.Style, and set schema_version."
+  "migrate": "Add any missing tab, any missing column (at the end of the header row) and any missing Settings key (with its default and help). Never delete, rename or reorder anything the user has, and never overwrite a value the user set. Then refresh the Styles tab from styles/*.json (Name, Label = the channel, Description), put a dropdown from Styles!A2:A on Settings' default_style value cell (column B of that row) as well as on Videos.Style, re-apply EVERY column's dropdown from this file (Videos rows 2-1000: the lists grow between versions, e.g. Visuals our+stock+api, Captions lh_*), put the Visuals list on Settings' default_visuals cell and the Captions list on default_captions, and set schema_version."
 }
