@@ -23,3 +23,4 @@ muse_video_autopilot/ambient/cache/
 muse_video_autopilot/ambient/data/*.json
 !muse_video_autopilot/ambient/data/logos/
 !muse_video_autopilot/ambient/effects/**/*.mp4
+!muse_video_autopilot/ambient/recipes/ovl/*.mp4
