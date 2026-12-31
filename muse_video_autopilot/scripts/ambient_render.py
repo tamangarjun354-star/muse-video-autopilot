@@ -188,9 +188,97 @@ def write_ass(words, cs, path, fonts_dir, W=1920, H=1080):
     return fam, len(lines)
 
 
+def _ass_col(c, alpha=0):
+    c = (c or "#FFFFFF").lstrip("#")[:6].rjust(6, "0")
+    return f"&H{alpha:02X}{c[4:6]}{c[2:4]}{c[0:2]}".upper()
+
+
+ALIGN = {"bottom": 2, "center": 5, "top": 8, "middle": 5, "mid": 5}
+
+
+def _case(words, st):
+    c = "upper" if st.get("upper") else (st.get("case") or "none")
+    if c == "upper":
+        return [w.upper() for w in words]
+    if c == "lower":
+        return [w.lower() for w in words]
+    if c == "title":
+        return [(w[:1].upper() + w[1:]) if w else w for w in words]
+    return list(words)
+
+
+def write_ass_cm(words, st, path, fonts_dir, W=1920, H=1080):
+    """Arjun Caption Maker's own way (caption_engine.py): his size/outline/shadow/box/margin as he set them; plain white,
+    full-colour text or the spoken word in colour (hi_on), underline on the spoken word (emph_ul), rotating hi_colors"""
+    font_file = fonts_dir / st["font"]
+    cache = Path(path).parent / "cap_fonts"
+    cache.mkdir(parents=True, exist_ok=True)
+    sf, fam = static_font(font_file, "Bold", cache) if font_file.exists() else (None, "Arial")
+    if st.get("back"):
+        oc, ow, bs = _ass_col(st["back"]), max(int(st.get("outline_w") or 0), int(st.get("box_pad", 14))), 3
+    else:
+        oc, ow, bs = _ass_col(st.get("outline") or "#000000"), int(st.get("outline_w", 4) or 0), 1
+    op = st.get("shadow_opacity", 100 if st.get("shadow_color") else 50)
+    back = _ass_col(st.get("shadow_color") or "#000000", alpha=int(round(255 - max(0, min(100, int(op or 0))) * 2.55)))
+    bold = -1 if st.get("bold", True) and " W" not in fam else 0
+    size = int(float(st.get("size") or 96) * H / 1080)
+    margin = int(float(st.get("margin", 120) if st.get("margin") not in (None, "") else 120) * H / 1080)
+    pos = st.get("pos") or "bottom"
+    al = ALIGN.get(pos, 2)
+    if al == 5:
+        margin = 0
+    box = int(W * max(20, min(100, float(st.get("box_w") or 100))) / 100)
+    mh = int(float(st.get("margin_h") or 60) * H / 1080)
+    ml = mr = max(mh, (W - box) // 2)
+    head = ("[Script Info]\nScriptType: v4.00+\n"
+            f"PlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n"
+            "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+            "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+            "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            f"Style: Cap,{fam},{size},{_ass_col(st.get('text'))},{_ass_col(st.get('hi'))},{oc},{back},{bold},"
+            f"{-1 if st.get('italic') else 0},0,0,100,100,{st.get('spacing', 0) or 0},0,{bs},{ow},{st.get('shadow', 2) or 0},"
+            f"{al},{ml},{mr},{margin},1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, "
+            "Effect, Text\n")
+    hi_on = bool(st.get("hi_on", True))
+    cols = [c for c in (st.get("hi_colors") or []) if c] or [st.get("hi") or "#FFE500"]
+    anim = st.get("anim") or "none"
+    pop = anim in ("pop", "rise", "slowzoom") and hi_on
+    sc = int(st.get("hi_scale") or 108)
+    ev = []
+    for pi, pg in enumerate(pages(words, int(st.get("words") or 4))):
+        toks = _case([w for w, _, _ in pg], st)
+        hc = _ass_col(cols[pi % len(cols)])
+        for k, (w, t0, t1) in enumerate(pg):
+            end = pg[k + 1][1] if k + 1 < len(pg) else t1 + 0.25
+            parts = []
+            for j, tk in enumerate(toks):
+                tk = tk.replace("{", "(").replace("}", ")")
+                if j == k and (hi_on or st.get("emph_ul")):
+                    tags = (f"\\c{hc}" if hi_on else "") + ("\\u1" if st.get("emph_ul") else "") + \
+                           (f"\\fscx{sc}\\fscy{sc}" if pop else "")
+                    parts.append("{" + tags + "}" + tk + "{\\r}")
+                else:
+                    parts.append(tk)
+            fade = "{\\fad(160,0)}" if k == 0 and anim in ("fade", "blur", "reveal", "slide", "rise") else ""
+            ev.append([t0, end, fade + " ".join(parts)])
+    ev.sort(key=lambda e: e[0])
+    lines = []
+    for i, (t0, t1, txt) in enumerate(ev):
+        if i + 1 < len(ev):
+            t1 = min(t1, ev[i + 1][0])
+        if t1 - t0 < 0.02:
+            continue
+        lines.append(f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Cap,,0,0,0,,{txt}")
+    Path(path).write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+    return fam, len(lines)
+
+
 def caption_pool(lang):
     """v8.1 (Arjun 31 Dec 2026): ONE caption pool for all LH / Hill channels of a language (every caption set of
     every ambient style, duplicates out) - like his PC software, every channel rotates through all of them"""
+    real = SKILL / "assets" / "caption_pool" / f"{lang}.json"     # v8.2: his REAL Caption Maker styles (262)
+    if real.exists():
+        return json.loads(real.read_text(encoding="utf-8"))
     seen, out = set(), []
     for f in sorted((SKILL / "styles").glob("*.json")):
         try:
@@ -220,7 +308,7 @@ def pick_shared_caption(style, job):
         hist = {}
     ch = style.get("name") or "default"
     used = hist.get(ch, [])
-    key = lambda c: f"{c.get('font')}|{c.get('weight')}|{c.get('hl_color')}|{c.get('pos')}|{bool(c.get('uppercase'))}"
+    key = lambda c: c.get("name") if c.get("cm") else f"{c.get('font')}|{c.get('weight')}|{c.get('hl_color')}|{c.get('pos')}|{bool(c.get('uppercase'))}"
     fresh = [c for c in pool if key(c) not in used[-40:]] or pool
     seed = 0
     if (job / "recipe.json").exists():
@@ -391,9 +479,12 @@ def main():
     if cs and (job / "timeline.json").exists():
         ws = word_times(job, style)
         sub = job / "captions.ass"
-        fam, n = write_ass(ws, cs, sub, SKILL / "assets" / "fonts")
+        if cs.get("cm"):
+            fam, n = write_ass_cm(ws, cs, sub, SKILL / "assets" / "fonts")
+        else:
+            fam, n = write_ass(ws, cs, sub, SKILL / "assets" / "fonts")
         eng.sub_fontsdir = str(job / "cap_fonts")
-        log(f"captions: {cs.get('name')} ({fam}, spoken word {cs.get('hl_color')}), {n} word events")
+        log(f"captions: {cs.get('name')} [{cs.get('kind', 'highlight')}] ({fam}), {n} word events")
     t = time.time()
     log(f"preset {preset!r} · {len(clips)} clips · cuts {'off' if a.no_cuts else f'{rs.cut_min:g}-{rs.cut_max:g} s'}")
     res = eng.make_video(project, str(audio), str(out), seed=seed, subtitle_file=str(sub) if sub else None)
