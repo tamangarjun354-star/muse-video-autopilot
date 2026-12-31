@@ -54,7 +54,7 @@ Reference files: read them when you reach their step.
 6. **Sound library.** `python3 $SKILL_DIR/scripts/ai33.py sfx-library --work ~/workspace/video-autopilot` (made once; sounds that fail fall back to the built-in ones).
 7. **Drive.** Folder `Muse Video Autopilot` with subfolders `Output` and `Music` (search first; reuse if present).
 8. **Sheet.** Create the spreadsheet named in `sheet_schema.json` inside that folder, exactly as the JSON defines it:
-   - all tabs, header rows bold and frozen, dropdowns
+   - all tabs, header rows bold and frozen, dropdowns (also on Settings' `default_style` cell, from the Styles tab, so the user picks the channel's style in the sheet himself)
    - every Settings row with its default and help, plus `output_folder`, `music_folder`, `render_speed`, `skill_version`
    - Styles rows from `styles/*.json` (`name`, `label`, `description`)
    - one example row in `Videos`: Title `The Discovery of Tutankhamun's Tomb`, Minutes `2`, Status `SKIP`
@@ -161,7 +161,7 @@ If `ambient_render.py` stops with an error, run it once more (it re-uses the eff
 
 Hill styles (v8.0): `hill_1` (Hill 1 - Pragmatic Protocol, hi), `hill_2` (Hill 2 - Real Psychology, hi), `hill_3` (Hill 3 - Mindshift Psychology, hi), `hill_english_1` (Hill English 1 - Hills Evening Study, en). Same steps as the LH channel styles.
 
-Setting up a channel's Muse (once): Settings `default_style` = the style name from the tables above (e.g. `hays_universe`), `voice_id` = the channel's AI33 voice, `cards` on/off. Nothing else: the look, effects, cuts and captions come from the style.
+Setting up a channel's Muse (once): the user picks the channel's style himself in the sheet (Settings `default_style` dropdown, or a row's Style dropdown for one video); `voice_id` = the channel's AI33 voice, `cards` on/off. Never ask which style: if `default_style` is still `documentary` on a fresh sheet, set up everything else, make no test video, and put "pick this channel's style in Settings > default_style" in `Needs you`.
 
 Render: `render.py --job <dir> --style <style> --music <music.mp3> --sfx off --captions style --intro off --chapters off` plus `--watermark <logo>` when the table has one (path inside this skill folder). Hindi captions need Pillow with raqm (`python3 -c "from PIL import features; print(features.check('raqm'))"` must say True). To change a channel's fonts / colours / pace, edit `scripts/make_lh_channels.py` and run it; don't edit the channel JSON by hand.
 **Style `old_ink` (masters-of-the-mind teachings in an old-film look, channel CH-003):** every step is the normal one, with these differences:

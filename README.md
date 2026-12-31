@@ -31,7 +31,7 @@ Tyaspachi Muse aafai: files setup garchha, sheet banauchha, test video banauchha
 | Hill English 1 | `hill_english_1` | Hill English 1 - Hills Evening Study |
 | Naya channel 1-5 (jun sukai LH / Hill) | `lh_extra_1` … `lh_extra_5` | all good louise hay chanenl only (logo + Hindi: sheet Settings) |
 
-**20 channel ko copy-paste message: [SETUP_20_CHANNELS.md](SETUP_20_CHANNELS.md)**
+**Style kasari chhanne:** Muse ko sheet ko Settings tab ma `default_style` dropdown bata channel ko style aafai chhana (ya euta video ko lagi Videos tab ko Style dropdown).
 
 Naya channel: `python3 scripts/make_lh_channels.py add --id <id> --label "<naam>" --lang en|hi|es|ru --preset "<preset naam>"`
 

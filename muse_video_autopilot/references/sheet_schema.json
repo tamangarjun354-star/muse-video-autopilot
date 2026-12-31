@@ -168,7 +168,7 @@
         [
           "default_style",
           "documentary",
-          "the one style; each video gets its own look (recipe.json). Old names still work"
+          "the channel's style - pick it from the dropdown (the Styles tab lists every style with its channel: ipa_300, hays_healing, hill_1 ...). A row's own Style cell wins over this. Each video still gets its own look"
         ],
         [
           "default_minutes",
@@ -495,5 +495,5 @@
       ]
     }
   },
-  "migrate": "Add any missing tab, any missing column (at the end of the header row) and any missing Settings key (with its default and help). Never delete, rename or reorder anything the user has, and never overwrite a value the user set. Then refresh the Styles tab from styles/*.json and set schema_version."
+  "migrate": "Add any missing tab, any missing column (at the end of the header row) and any missing Settings key (with its default and help). Never delete, rename or reorder anything the user has, and never overwrite a value the user set. Then refresh the Styles tab from styles/*.json (Name, Label = the channel, Description), put a dropdown from Styles!A2:A on Settings' default_style value cell (column B of that row) as well as on Videos.Style, and set schema_version."
 }
