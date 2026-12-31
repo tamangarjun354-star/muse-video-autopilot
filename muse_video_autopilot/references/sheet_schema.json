@@ -34,6 +34,7 @@
           "name": "Visuals",
           "who": "user",
           "dropdown": [
+            "our+stock+api",
             "mixed",
             "stock",
             "archive",
@@ -68,7 +69,11 @@
             "none",
             "keywords",
             "kinetic",
-            "full"
+            "full",
+            "lh_mix",
+            "lh_colour",
+            "lh_center",
+            "lh_colour_center"
           ]
         },
         {

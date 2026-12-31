@@ -1072,7 +1072,7 @@ def main(a):
     rdir.mkdir(parents=True, exist_ok=True)
     t_start = time.time()
 
-    captions = a.captions if a.captions != "style" else style.get("captions_default", "keywords")
+    captions = a.captions if a.captions not in ("style", "lh_mix", "lh_colour", "lh_center", "lh_colour_center") else style.get("captions_default", "keywords")   # lh_* = ambient_render only
     gstyle = dict(style["gfx"])
 
     # shots, frame-exact
@@ -1444,7 +1444,8 @@ def cli():
     ap.add_argument("--sfx-source", default="builtin", choices=["builtin", "ai33"])
     ap.add_argument("--sfx-volume-db", type=float, default=-6.0, help="offset on every sound effect (sheet: sfx_volume_db)")
     ap.add_argument("--sfx-density", default="low", choices=["low", "medium", "high"], help="sheet: sfx_density")
-    ap.add_argument("--captions", default="style", choices=["none", "keywords", "kinetic", "full", "style"])
+    ap.add_argument("--captions", default="style", choices=["none", "keywords", "kinetic", "full", "style",
+                                                              "lh_mix", "lh_colour", "lh_center", "lh_colour_center"])
     ap.add_argument("--title", default="")
     ap.add_argument("--intro", default="on", choices=["on", "off"])
     ap.add_argument("--chapters", default="on", choices=["on", "off"])

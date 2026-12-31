@@ -309,6 +309,11 @@ def pick_shared_caption(style, job):
     ch = style.get("name") or "default"
     used = hist.get(ch, [])
     key = lambda c: c.get("name") if c.get("cm") else f"{c.get('font')}|{c.get('weight')}|{c.get('hl_color')}|{c.get('pos')}|{bool(c.get('uppercase'))}"
+    flt = style.get("_cap_filter") or ""
+    if flt in ("lh_colour", "lh_colour_center"):        # coloured: spoken word in colour, or the whole line in colour
+        pool = [c for c in pool if c.get("kind", "").split("+")[0] in ("highlight", "full_colour")] or pool
+    if flt in ("lh_center", "lh_colour_center"):        # in the middle of the picture
+        pool = [c for c in pool if (c.get("pos") or "bottom") in ("center", "middle", "mid")] or pool
     fresh = [c for c in pool if key(c) not in used[-40:]] or pool
     seed = 0
     if (job / "recipe.json").exists():
@@ -384,6 +389,8 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--logo", default="", help="the channel's logo PNG (Settings.watermark_link, downloaded); wins over the style's")
     ap.add_argument("--lang", default="", help="caption language en|hi (default: the style's)")
+    ap.add_argument("--captions", default="", help="the row's Captions value: lh_mix | lh_colour | lh_center | lh_colour_center "
+                    "(Arjun's LH caption styles: all / only coloured / only in the middle / both); none = no captions")
     ap.add_argument("--no-captions", action="store_true")
     ap.add_argument("--no-cuts", action="store_true", help="play footage straight through (the PC app's default)")
     ap.add_argument("--list", action="store_true", help="list the Ambient presets")
@@ -440,6 +447,11 @@ def main():
         own = Path(a.logo).resolve()
     if a.lang:
         style.setdefault("channel", {})["lang"] = a.lang
+    if a.captions == "none":
+        a.no_captions = True
+    elif a.captions.startswith("lh_"):
+        style["caption_pool"] = "shared"
+        style["_cap_filter"] = a.captions
     for ov in list(getattr(project, "overlays", []) or []):
         pth = getattr(ov, "path", "") or ""
         if getattr(ov, "kind", "") == "image" and "logos/" in pth.replace("\\", "/"):

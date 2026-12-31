@@ -1057,7 +1057,7 @@ def cli():
     ap.add_argument("--job", required=True)
     ap.add_argument("--style", required=True)
     ap.add_argument("--visuals", default="mixed",
-                    choices=["stock", "archive", "mixed", "ai33_image", "muse_image", "muse_video"])
+                    choices=["our+stock+api", "stock", "archive", "mixed", "ai33_image", "muse_image", "muse_video"])
     ap.add_argument("--mode", default="auto", choices=["own", "candidates", "fetch", "auto"])
     ap.add_argument("--sources", help="comma list from the sheet's Sources (e.g. pexels,pixabay,wikimedia); default: the style's")
     ap.add_argument("--per-shot", type=int, default=4)
@@ -1067,6 +1067,9 @@ def cli():
     ap.add_argument("--library", default="on", choices=["on", "off"],
                     help="v6.1.0: Arjun's clip library first (Settings clip_library); off = API sources only")
     a = ap.parse_args()
+    if a.visuals == "our+stock+api":      # v8.6: our footage + Arjun's clip library first, then the Pexels / Pixabay APIs
+        a.visuals, a.library = "stock", "on"
+        a.sources = a.sources or "library,pexels,pixabay"
     if not 2 <= a.per_shot <= 6:
         raise StepError("fetch", "--per-shot must be 2-6", retry=False)
     if a.mode == "own":

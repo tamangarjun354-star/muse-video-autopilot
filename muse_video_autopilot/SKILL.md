@@ -147,7 +147,11 @@ Cards on/off is Arjun's choice per channel: Settings `cards` (on / off, default 
 
 **v8.0 (31 Dec 2026) - Arjun's REAL Ambient engine renders every channel style above (and the Hill styles).** Every channel style has `"engine": "ambient"` and `amb_preset` (his own Ambient Video Maker preset, copied from his PC into `ambient/presets/`). For these styles step 7 is NOT `render.py`:
 
-`python3 $SKILL_DIR/scripts/ambient_render.py --job <dir> --style <style> [--logo $WORK/assets/watermark.png] [--lang <Settings.caption_language>]`
+`python3 $SKILL_DIR/scripts/ambient_render.py --job <dir> --style <style> [--captions <row Captions>] [--logo $WORK/assets/watermark.png] [--lang <Settings.caption_language>]`
+
+Row dropdowns (v8.6, Arjun picks per row in the sheet):
+   - **Visuals `our+stock+api`** = our footage first (the row's `Footage Links`, then Arjun's clip library), then the Pexels / Pixabay APIs for what is still missing: `fetch_media.py --visuals stock --sources library,pexels,pixabay` (plus `--mode own` first when `Footage Links` has links). It is also what every ambient style uses when Visuals is blank.
+   - **Captions `lh_mix` | `lh_colour` | `lh_center` | `lh_colour_center`** = Arjun's own LH caption styles (his Caption Maker pool): all kinds / only coloured ones (spoken word in colour or the whole line in colour) / only in the middle of the picture / coloured AND in the middle. Pass it as `ambient_render.py --captions <value>`; `none` = no captions; `style` or blank = the style's default (`lh_mix` for ambient styles). On a non-ambient style an `lh_*` value is treated as `style`.
 
 Add `--logo` when `Settings.watermark_link` is set (download it once to `$WORK/assets/watermark.png`, as for render.py): that channel's own logo, top right, wins over the style's. Add `--lang hi` when `Settings.caption_language` = `hi` (Hindi captions); blank = the style's language.
 
