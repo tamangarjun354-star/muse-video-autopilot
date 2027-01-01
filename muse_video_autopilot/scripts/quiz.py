@@ -212,12 +212,30 @@ def make_recipe(job, notes, language, title=""):
     pics = forced.get("pictures", "every")
     if pics not in ("every", "half", "off"):
         raise StepError("quiz_recipe", "pictures must be every, half or off", retry=False)
+    # pace=fast (2 Jan 2027, Brain Check Game): the voice says only the question (answers just pop in on screen), a
+    # fact on about 1 question in 4, and 4-5 s to answer -> about 10-12 s a question instead of ~26 s.
+    pace = forced.get("pace", "classic")
+    if pace not in ("classic", "fast"):
+        raise StepError("quiz_recipe", "pace must be classic or fast", retry=False)
+    speak = forced.get("speak", "question" if pace == "fast" else "all")
+    facts = forced.get("facts", "some" if pace == "fast" else "every")
+    if speak not in ("all", "question"):
+        raise StepError("quiz_recipe", "speak must be all or question", retry=False)
+    if facts not in ("every", "some", "off"):
+        raise StepError("quiz_recipe", "facts must be every, some or off", retry=False)
+    if pace == "fast" and not str(forced.get("think", "")).isdigit():
+        r["think"] = random.Random(seed + 31).choice([4, 4, 5])
+    if pace == "fast" and forced.get("layout", "random") == "random" and r["layout"] != "side":
+        r["layout"] = "big_pic"     # picture-first: the small-picture layouts hide what the viewer has to name
+    if pace == "fast":
+        r["reveal_hold"] = round(random.Random(seed + 37).uniform(0.8, 1.0), 2)
     spec = title_spec(title)
     if spec.get("think") and not str(forced.get("think", "")).isdigit():
         r["think"] = spec["think"]
     elif spec.get("questions") and spec.get("minutes") and not str(forced.get("think", "")).isdigit():
         # '95 Questions (30-Minute Quiz)': the answer time is what makes both numbers true
-        r["think"] = int(max(4, min(10, round((spec["minutes"] * 60 - 30) / spec["questions"] - 13.5))))
+        r["think"] = int(max(4, min(10, round((spec["minutes"] * 60 - 30) / spec["questions"] - per_q_of(speak, facts)))))
+    r.update(pace=pace, speak=speak, facts=facts, per_q=per_q_of(speak, facts))
     r.update(language=language, pictures=pics, look_check=check, notes=notes or "", title=title or "", title_spec=spec)
     write_json(Path(job) / "quiz_recipe.json", r)
     return r
@@ -234,29 +252,68 @@ def cmd_recipe(a):
     else:
         r = make_recipe(job, a.notes, want_lang, a.title)
     out = {"recipe": {k: r[k] for k in FX.POOLS}, "think": r["think"], "language": r["language"], "pictures": r["pictures"],
+           "pace": r.get("pace", "classic"), "speak": r.get("speak", "all"), "facts": r.get("facts", "every"),
            "look_check": r.get("look_check", {}), "title_promises": r.get("title_spec", {})}
     spec = r.get("title_spec") or {}
     minutes = spec.get("minutes") or a.minutes
     if spec.get("questions"):
         out["questions_to_write"] = spec["questions"]
         out["exact"] = True
-        out["about_minutes"] = round((spec["questions"] * (r["think"] + 13.5) + 30) / 60, 1)
+        out["about_minutes"] = round((spec["questions"] * (r["think"] + r.get("per_q", 13.5)) + 30) / 60, 1)
         if spec.get("minutes") and abs(out["about_minutes"] - spec["minutes"]) > spec["minutes"] * 0.15:
             out["title_conflict"] = (f"{spec['questions']} questions take about {out['about_minutes']} min, the title says "
                                      f"{spec['minutes']} min: ask the user to fix the title (FAILED), don't guess")
     elif minutes:
-        out["questions_to_write"] = questions_for(minutes, r["think"])
+        out["questions_to_write"] = questions_for(minutes, r["think"], r.get("per_q", 13.5))
         out["exact"] = False
     return out
 
 
-def questions_for(minutes, think):
-    per_q = think + 13.5        # read ~7 s + reveal ~5.5 s + changes, measured on the 17 Dec 2026 test
+def per_q_of(speak, facts):
+    """seconds a question takes besides the answer time. classic (voice reads the answers, a fact every time):
+    read ~7 s + reveal ~5.5 s + changes = 13.5, measured 17 Dec 2026. fast: see the 2 Jan 2027 test in quiz.md."""
+    if speak == "all" and facts == "every":
+        return 13.5
+    read = 7.0 if speak == "all" else 4.9       # 4.9 = measured, 2 Jan 2027 test (50 questions, ~7-word questions)
+    reveal = {"every": 8.5, "some": 4.5, "off": 3.3}[facts]
+    return round(read + reveal, 1)
+
+
+def questions_for(minutes, think, per_q_extra=13.5):
+    per_q = think + per_q_extra
     return max(3, int((minutes * 60 - 30) / per_q))
 
 
 def cmd_size(a):
     return {"questions": questions_for(a.minutes, a.think), "seconds_per_question": a.think + 13.5}
+
+
+# pace=fast: the number is on screen, so the voice only says it short (measured 2 Jan 2027: "Question 4 of 50." cost
+# ~1.5 s on every question)
+FAST_LEADS = {"en": ["Number {n}.", "{n}.", "Next, {n}.", "Number {n}."],
+              "hi": ["Number {n}.", "{n}.", "Agla, {n}."]}
+
+
+def fact_plan(r, fz):
+    """which questions get their fact said and shown: every / off / some (about 1 in 4, never two in a row, never the
+    first question of the video, always the last one, picked per video so the gaps are not regular)"""
+    qs = all_q(fz)
+    mode = r.get("facts", "every")
+    if mode == "every":
+        return {q["n"]: True for q in qs}
+    if mode == "off":
+        return {q["n"]: False for q in qs}
+    rnd = random.Random(r["say_seed"] + 17)
+    out, gap = {}, rnd.randint(2, 4)
+    for i, q in enumerate(qs):
+        gap -= 1
+        on = i > 0 and gap <= 0
+        if on:
+            gap = rnd.randint(4, 6)
+        out[q["n"]] = on
+    if qs:
+        out[qs[-1]["n"]] = True
+    return out
 
 
 def recipe(job):
@@ -434,6 +491,8 @@ def cmd_script(a):
     rnd = random.Random(r["say_seed"])
     total = fz["total"]
     lines = [{"kind": "intro", "text": fz["intro"]}]
+    speak_all = r.get("speak", "all") == "all"
+    fact_on = fact_plan(r, fz)
     multi = len(fz["rounds"]) > 1
     last_tpl = None
     for ri, rd in enumerate(fz["rounds"]):
@@ -441,7 +500,8 @@ def cmd_script(a):
             say = rd["say"] or rnd.choice(L["round"]).format(n=ri + 1, name=rd["name"])
             lines.append({"kind": "round", "round": ri, "text": say})
         for q in rd["questions"]:
-            tpl = rnd.choice([p for p in L["q"] if p != last_tpl] or L["q"])
+            pool = L["q"] if speak_all else FAST_LEADS.get(r["language"], FAST_LEADS["en"])
+            tpl = rnd.choice([p for p in pool if p != last_tpl] or pool)
             lead = tpl.format(n=q["n"], total=total)
             last_tpl = tpl
             toks_before = len(lead.split())
@@ -450,6 +510,10 @@ def cmd_script(a):
                 text = f"{lead} {tl} {q['q']}"
                 n_all = len(text.split())
                 appear = [n_all - 1, n_all - 1]
+            elif not speak_all:         # pace=fast: only the question is said; the answers pop in one by one at its end
+                text = f"{lead} {q['q']}"
+                n_all = len(text.split())
+                appear = [n_all - 1] * len(q["options"])
             else:
                 parts, appear = [f"{lead} {q['q']}"], []
                 k_tok = len(parts[0].split())
@@ -466,7 +530,8 @@ def cmd_script(a):
             else:
                 tpls = [p for p in L["reveal"] if len(right) > 3 or not p.startswith("{opt}")]
                 rev = rnd.choice(tpls).format(L=L["letters"][q["answer"]], opt=right)
-            lines.append({"kind": "reveal", "n": q["n"], "text": f"{rev} {q['fact']}"})
+            said = f"{rev} {q['fact']}" if fact_on[q["n"]] else rev
+            lines.append({"kind": "reveal", "n": q["n"], "text": said, "fact": fact_on[q["n"]]})
     lines.append({"kind": "outro", "text": fz["outro"]})
     for ln in lines:
         ln["text"] = re.sub(r"\s+", " ", ln["text"]).strip()
@@ -555,7 +620,10 @@ def cmd_plan(a):
             q = qmap[ln["n"]]
             if q["kind"] == "tf":
                 appear = [min(vlen + READ_LEAD, appear[0])] * 2
-            d = READ_LEAD + vlen + 0.25
+            elif r.get("speak", "all") == "question":     # not read out: pop in 0.18 s apart as the question ends
+                a0 = min(vlen + READ_LEAD, appear[0])
+                appear = [a0 + 0.18 * j for j in range(len(appear))]
+            d = READ_LEAD + vlen + 0.25 + (0.18 * (len(q["options"]) - 1) if r.get("speak", "all") == "question" and q["kind"] != "tf" else 0)
             segs.append({"type": "read", "n": ln["n"], "t": t, "dur": d, "voice": [va, vb], "voice_at": t + READ_LEAD,
                          "appear": [round(v, 3) for v in appear]})
             t += d
@@ -563,7 +631,8 @@ def cmd_plan(a):
             d = float(think)
         elif ln["kind"] == "reveal":
             d = 0.15 + vlen + hold
-            segs.append({"type": "reveal", "n": ln["n"], "t": t, "dur": d, "voice": [va, vb], "voice_at": t + 0.15})
+            segs.append({"type": "reveal", "n": ln["n"], "t": t, "dur": d, "voice": [va, vb], "voice_at": t + 0.15,
+                         "fact": ln.get("fact", True)})
         else:
             d = READ_LEAD + vlen + 2.6
             segs.append({"type": "outro", "t": t, "dur": d, "voice": [va, vb], "voice_at": t + READ_LEAD})
@@ -673,7 +742,7 @@ class Screens:
         n = len(q["options"])
         if lay in ("flank", "top_pic") and not pic:
             lay = "grid"
-        if lay == "side" and not pic:
+        if lay in ("side", "big_pic") and not pic:
             lay = "list"
         g = {"layout": lay, "pic": None}
 
@@ -719,6 +788,14 @@ class Screens:
             g["timer"] = ("c", 500, 752, 180)
             g["bar"] = (180, 740, 640, 28)
             g["fact"] = (100, 922, 1820, 1052)
+        elif lay == "big_pic":      # pace=fast: the picture is the question (1080x608, like the top picture quizzes)
+            g["pic"] = (90, 128, 1170, 736)
+            g["q"] = (90, 756, 1170, 902)
+            g["qtext"] = (120, 764, 1140, 894)
+            g["opts"] = col(1220, 1830, 128, 736, gap=18)
+            g["timer"] = ("c", 1525, 826, 128)
+            g["bar"] = (1240, 814, 570, 24)
+            g["fact"] = (90, 922, 1830, 1052)
         elif lay == "top_pic":
             g["pic"] = (600, 116, 1320, 521)
             g["q"] = (140, 540, 1780, 692)
@@ -1360,6 +1437,8 @@ def cmd_render(a):
             prev = fr.copy()
         elif typ == "reveal":
             rev, rev_fact = cur_q["rev"], cur_q["rev_fact"]
+            if not s.get("fact", True):     # pace=fast: this question's fact is not said, so no fact card either
+                rev_fact = rev
             if r.get("sparkle", "none") != "none":
                 ctx.update(burst=FX.Burst(r["sparkle"], cur_q["good_box"], sc.pal, q["n"]), b0=s["f0"] + 3)
             k = min(9, nf)

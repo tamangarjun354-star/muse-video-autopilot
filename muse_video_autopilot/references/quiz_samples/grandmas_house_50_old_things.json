@@ -1,0 +1,628 @@
+{
+ "language": "en",
+ "title": "Grandma's House Quiz: 50 Old Things Most People Can't Name",
+ "intro": "Fifty things from Grandma's house, and the last ten stump almost everyone. Say each name out loud before the timer ends, and keep your score.",
+ "outro": "That was number fifty. Count your points and put your score in the comments, then tell us which old thing you still have at home.",
+ "rounds": [
+  {
+   "name": "Easy",
+   "questions": [
+    {
+     "q": "Grandma called her friends on this.",
+     "options": [
+      "Rotary phone",
+      "Intercom box",
+      "Radio receiver",
+      "Cash register"
+     ],
+     "answer": "Rotary phone",
+     "fact": "Every number you dialed sent that many clicks down the line.",
+     "picture": "an old black rotary dial telephone on a lace doily, warm window light"
+    },
+    {
+     "q": "Letters were written on this machine.",
+     "options": [
+      "Typewriter",
+      "Adding machine",
+      "Telegraph key",
+      "Cash register"
+     ],
+     "answer": "Typewriter",
+     "fact": "The QWERTY keys on your phone started on 1870s typewriters.",
+     "picture": "a vintage black manual typewriter with round keys and a sheet of paper"
+    },
+    {
+     "q": "Music came home in this little box.",
+     "options": [
+      "Cassette tape",
+      "Floppy disk",
+      "Film cartridge",
+      "Matchbox"
+     ],
+     "answer": "Cassette tape",
+     "fact": "A pencil was the classic tool for winding a loose tape back.",
+     "picture": "a plain audio cassette tape with brown tape visible, on a wooden table"
+    },
+    {
+     "q": "Clothes were scrubbed against this.",
+     "options": [
+      "Washboard",
+      "Cheese grater",
+      "Bread board",
+      "Stove grate"
+     ],
+     "answer": "Washboard",
+     "fact": "Washboards later became musical instruments, played with thimbles in jug bands and zydeco music.",
+     "picture": "an old wooden washboard with a ribbed metal panel leaning in a metal tub"
+    },
+    {
+     "q": "Records spun on this in the living room.",
+     "options": [
+      "Record player",
+      "Sewing machine",
+      "Radio dial",
+      "Slide projector"
+     ],
+     "answer": "Record player",
+     "fact": "Long-play records turn 33 and a third times a minute.",
+     "picture": "a retro wooden record player with a vinyl record on the turntable"
+    },
+    {
+     "q": "Homes were lit with this before electric lights.",
+     "options": [
+      "Oil lamp",
+      "Flashlight",
+      "Candle holder",
+      "Gas meter"
+     ],
+     "answer": "Oil lamp",
+     "fact": "The glass chimney wasn't decoration. It kept the flame steady.",
+     "picture": "a glass kerosene oil lamp with a tall clear chimney, softly glowing"
+    },
+    {
+     "q": "Food was kept cold in this before fridges.",
+     "options": [
+      "Icebox",
+      "Bread box",
+      "Pie safe",
+      "Hope chest"
+     ],
+     "answer": "Icebox",
+     "fact": "The iceman delivered blocks, and a drip pan caught the meltwater.",
+     "picture": "an antique wooden icebox cabinet with brass latches in an old kitchen"
+    },
+    {
+     "q": "Cream went in here and came out as butter.",
+     "options": [
+      "Butter churn",
+      "Water pump",
+      "Flour bin",
+      "Umbrella stand"
+     ],
+     "answer": "Butter churn",
+     "fact": "The liquid left over after churning is the original buttermilk.",
+     "picture": "a tall wooden butter churn with a dasher handle on a farmhouse floor"
+    },
+    {
+     "q": "The milkman left these at the door.",
+     "options": [
+      "Glass milk bottles",
+      "Soda bottles",
+      "Medicine jars",
+      "Ink bottles"
+     ],
+     "answer": "Glass milk bottles",
+     "fact": "Families washed the empties and set them out for the next delivery.",
+     "picture": "three glass milk bottles with paper caps on a doorstep at sunrise"
+    },
+    {
+     "q": "Teenagers carried this to hear songs anywhere.",
+     "options": [
+      "Transistor radio",
+      "Walkie-talkie",
+      "Pocket camera",
+      "Calculator"
+     ],
+     "answer": "Transistor radio",
+     "fact": "Tiny transistors replaced big glass tubes, so radios fit in a pocket.",
+     "picture": "a small colorful vintage pocket transistor radio with a round speaker grille"
+    },
+    {
+     "q": "Wet clothes were squeezed through this.",
+     "options": [
+      "Clothes wringer",
+      "Pasta maker",
+      "Paper press",
+      "Sugar mill"
+     ],
+     "answer": "Clothes wringer",
+     "fact": "Fingers caught in the rollers were a real washday worry.",
+     "picture": "an old washing machine tub with two white rubber wringer rollers and a crank"
+    },
+    {
+     "q": "Family photos came out of this camera in a minute.",
+     "options": [
+      "Instant camera",
+      "Movie camera",
+      "Box telescope",
+      "Slide viewer"
+     ],
+     "answer": "Instant camera",
+     "fact": "Each photo carried its own chemicals and developed in your hand.",
+     "picture": "a boxy retro instant camera with a photo sliding out of the front"
+    }
+   ]
+  },
+  {
+   "name": "Medium",
+   "questions": [
+    {
+     "q": "Vacation pictures were shown on the wall with this.",
+     "options": [
+      "Slide projector",
+      "Record player",
+      "Overhead lamp",
+      "Film editor"
+     ],
+     "answer": "Slide projector",
+     "fact": "The round slide tray held dozens of vacation photos at once.",
+     "picture": "a vintage slide projector with a round slide tray beaming light in a dark room"
+    },
+    {
+     "q": "Eggs were whipped with this before electric mixers.",
+     "options": [
+      "Hand-crank egg beater",
+      "Apple corer",
+      "Ice pick",
+      "Meat grinder"
+     ],
+     "answer": "Hand-crank egg beater",
+     "fact": "Its gears spun the two whisks faster than any wrist could.",
+     "picture": "a metal hand-crank rotary egg beater in a ceramic mixing bowl"
+    },
+    {
+     "q": "The morning coffee bubbled up in this pot.",
+     "options": [
+      "Percolator",
+      "Tea kettle",
+      "Gravy boat",
+      "Milk can"
+     ],
+     "answer": "Percolator",
+     "fact": "The water rose up a tube and rained over the grounds again and again.",
+     "picture": "a shiny chrome coffee percolator with a glass knob on top, on a stove"
+    },
+    {
+     "q": "This heavy thing was heated on the stove.",
+     "options": [
+      "Ironing clothes",
+      "Crushing nuts",
+      "Holding doors",
+      "Warming bread"
+     ],
+     "answer": "Ironing clothes",
+     "fact": "These were called sad irons, from an old meaning of sad: heavy and solid.",
+     "picture": "a cast iron flat iron sitting on an old wood burning stove top"
+    },
+    {
+     "q": "Music played from this big horn with no electricity.",
+     "options": [
+      "Gramophone",
+      "Fog horn",
+      "Music box",
+      "Trumpet stand"
+     ],
+     "answer": "Gramophone",
+     "fact": "No electricity at all. The big horn made the sound loud.",
+     "picture": "an antique gramophone with a large brass flower-shaped horn"
+    },
+    {
+     "q": "These sat on top of the TV to get a picture. What were they called?",
+     "options": [
+      "Rabbit ears",
+      "Bunny hooks",
+      "Twin rods",
+      "Tower wires"
+     ],
+     "answer": "Rabbit ears",
+     "fact": "People moved the two rods around to clear a fuzzy picture.",
+     "picture": "an old wooden TV set with a V-shaped two-rod indoor antenna on top"
+    },
+    {
+     "q": "Put between two pages, this made a copy as you typed.",
+     "options": [
+      "Carbon paper",
+      "Wax paper",
+      "Tracing paper",
+      "Blotting paper"
+     ],
+     "answer": "Carbon paper",
+     "fact": "The cc in your emails stands for carbon copy.",
+     "picture": "a dark blue sheet of carbon paper between white pages in an old typewriter"
+    },
+    {
+     "q": "Engineers did math with this before calculators.",
+     "options": [
+      "Slide rule",
+      "Abacus",
+      "Yardstick",
+      "Level"
+     ],
+     "answer": "Slide rule",
+     "fact": "Engineers did serious math with sliding scales, no batteries needed.",
+     "picture": "a wooden slide rule with a clear sliding cursor on a drafting table"
+    },
+    {
+     "q": "Bread was kept fresh in this kitchen box.",
+     "options": [
+      "Bread box",
+      "Tool chest",
+      "Recipe tin",
+      "Jewelry box"
+     ],
+     "answer": "Bread box",
+     "fact": "It kept bread from drying out while letting a little air in.",
+     "picture": "a retro enamel bread box with a roll-top lid on a kitchen counter"
+    },
+    {
+     "q": "Home movies were shown on a screen with this.",
+     "options": [
+      "Film projector",
+      "Slide viewer",
+      "Radio set",
+      "Camera flash"
+     ],
+     "answer": "Film projector",
+     "fact": "Early home movies had no sound, so families talked over them.",
+     "picture": "a vintage home movie projector with two film reels on top"
+    },
+    {
+     "q": "A foot pedal powered this machine.",
+     "options": [
+      "Treadle sewing machine",
+      "Butter churn",
+      "Spinning wheel",
+      "Pipe organ"
+     ],
+     "answer": "Treadle sewing machine",
+     "fact": "Rocking the iron pedal ran the needle with no electricity.",
+     "picture": "an antique sewing machine on an ornate cast iron treadle stand"
+    },
+    {
+     "q": "Students lined up at this on the classroom wall.",
+     "options": [
+      "Pencil sharpener",
+      "Bell ringer",
+      "Chalk holder",
+      "Fire alarm"
+     ],
+     "answer": "Pencil sharpener",
+     "fact": "Inside, two spiral cutters travel around the pencil as you turn the handle.",
+     "picture": "a metal hand-crank pencil sharpener mounted on a wooden school wall"
+    },
+    {
+     "q": "Music in the car came from this big tape.",
+     "options": [
+      "8-track tape",
+      "VHS tape",
+      "Reel-to-reel tape",
+      "Floppy disk"
+     ],
+     "answer": "8-track tape",
+     "fact": "It played in a loop, so it could switch tracks mid-song.",
+     "picture": "a chunky plastic 8-track tape cartridge on a car dashboard"
+    }
+   ]
+  },
+  {
+   "name": "Hard",
+   "questions": [
+    {
+     "q": "Two photos became one 3D picture in this.",
+     "options": [
+      "Stereoscope",
+      "Kaleidoscope",
+      "Magic lantern",
+      "Periscope"
+     ],
+     "answer": "Stereoscope",
+     "fact": "Two nearly identical photos, one for each eye, made one 3D picture.",
+     "picture": "an antique wooden stereoscope viewer holding a double photo card"
+    },
+    {
+     "q": "Pies cooled in this cabinet with punched tin doors.",
+     "options": [
+      "Pie safe",
+      "China cabinet",
+      "Hope chest",
+      "Dry sink"
+     ],
+     "answer": "Pie safe",
+     "fact": "The punched tin let air in but kept flies and mice out.",
+     "picture": "an old wooden cabinet with punched tin door panels in a star pattern"
+    },
+    {
+     "q": "Filled with hot coals, this warmed cold beds.",
+     "options": [
+      "Bed warmer",
+      "Coal scuttle",
+      "Dust pan",
+      "Frying pan"
+     ],
+     "answer": "Bed warmer",
+     "fact": "The pan held hot coals and was slid between cold sheets.",
+     "picture": "a copper warming pan with a long wooden handle beside a quilted bed"
+    },
+    {
+     "q": "Turn the crank and this peels an apple.",
+     "options": [
+      "Apple peeler",
+      "Corn sheller",
+      "Meat grinder",
+      "Nut cracker"
+     ],
+     "answer": "Apple peeler",
+     "fact": "Many could peel, core and slice an apple in one turn.",
+     "picture": "a cast iron hand-crank apple peeler clamped to a table with an apple on it"
+    },
+    {
+     "q": "Step on this to pull off tall boots.",
+     "options": [
+      "Boot jack",
+      "Shoe horn",
+      "Boot scraper",
+      "Stair tread"
+     ],
+     "answer": "Boot jack",
+     "fact": "The V-shaped notch grips your heel so the boot slides off.",
+     "picture": "a wooden boot jack with a V-shaped notch on a porch floor"
+    },
+    {
+     "q": "Tiny buttons on high shoes were closed with this.",
+     "options": [
+      "Button hook",
+      "Crochet hook",
+      "Shoe horn",
+      "Fish hook"
+     ],
+     "answer": "Button hook",
+     "fact": "Fancy shoes had rows of buttons too tight to close by hand.",
+     "picture": "an antique button hook with a silver handle next to old high-top shoes"
+    },
+    {
+     "q": "Socks were mended over this wooden tool.",
+     "options": [
+      "Darning egg",
+      "Rolling pin",
+      "Spool holder",
+      "Thread winder"
+     ],
+     "answer": "Darning egg",
+     "fact": "It held the sock stretched flat while the hole was sewn.",
+     "picture": "a smooth wooden darning egg inside a wool sock with a needle and yarn"
+    },
+    {
+     "q": "Ice and salt went around the can in this.",
+     "options": [
+      "Ice cream",
+      "Butter",
+      "Lemonade",
+      "Cheese"
+     ],
+     "answer": "Ice cream",
+     "fact": "Salt makes the ice colder, and that freezes the cream.",
+     "picture": "a wooden bucket hand-crank ice cream maker with ice and rock salt"
+    },
+    {
+     "q": "You turned a handle on this to reach the operator.",
+     "options": [
+      "Crank wall telephone",
+      "Music box",
+      "Coffee grinder",
+      "Fire alarm"
+     ],
+     "answer": "Crank wall telephone",
+     "fact": "Turning the crank rang a bell at the operator's switchboard.",
+     "picture": "an antique wooden wall telephone with a side crank and two bells"
+    },
+    {
+     "q": "School worksheets came off this in purple ink.",
+     "options": [
+      "Ditto machine",
+      "Typewriter",
+      "Label maker",
+      "Adding machine"
+     ],
+     "answer": "Ditto machine",
+     "fact": "Those purple school copies had a sweet smell from the printing fluid.",
+     "picture": "a vintage hand-crank spirit duplicator printing a sheet with purple ink"
+    },
+    {
+     "q": "Railroad workers relied on this to keep trains on time.",
+     "options": [
+      "Pocket watch",
+      "Sun dial",
+      "Compass",
+      "Hour glass"
+     ],
+     "answer": "Pocket watch",
+     "fact": "Railroads set strict rules for accurate watches after timing mistakes caused crashes.",
+     "picture": "an open gold pocket watch with a chain on an old railroad map"
+    },
+    {
+     "q": "The iceman carried big blocks with this.",
+     "options": [
+      "Ice tongs",
+      "Fire tongs",
+      "Pliers",
+      "Hay hook"
+     ],
+     "answer": "Ice tongs",
+     "fact": "The points gripped the block so it could ride on a shoulder.",
+     "picture": "large iron ice tongs gripping a clear block of ice"
+    },
+    {
+     "q": "Candles were put out with this little cup.",
+     "options": [
+      "Candle snuffer",
+      "Thimble",
+      "Ink well",
+      "Salt spoon"
+     ],
+     "answer": "Candle snuffer",
+     "fact": "A snuffer puts the flame out without blowing, so hot wax doesn't spray around.",
+     "picture": "a brass candle snuffer with a small bell-shaped cup over a lit candle"
+    }
+   ]
+  },
+  {
+   "name": "Expert",
+   "questions": [
+    {
+     "q": "Flour was shaken through this crank cup.",
+     "options": [
+      "Flour sifter",
+      "Salt shaker",
+      "Coffee mill",
+      "Sugar bowl"
+     ],
+     "answer": "Flour sifter",
+     "fact": "Sifting broke up lumps and added air, which made cakes lighter.",
+     "picture": "a vintage metal flour sifter with a side crank over a mixing bowl"
+    },
+    {
+     "q": "Shoemakers built shoes around this wooden foot.",
+     "options": [
+      "Shoe last",
+      "Boot tree",
+      "Foot stool",
+      "Sock form"
+     ],
+     "answer": "Shoe last",
+     "fact": "Until the 1800s, many shoes had no left or right at all.",
+     "picture": "a pair of old wooden foot-shaped shoe forms on a cobbler's bench"
+    },
+    {
+     "q": "Big hats stayed on with this long pin.",
+     "options": [
+      "Hat pin",
+      "Knitting needle",
+      "Tie pin",
+      "Sewing awl"
+     ],
+     "answer": "Hat pin",
+     "fact": "Hat pins could run about ten inches long.",
+     "picture": "a long decorative hat pin with a pearl top stuck in a wide feathered hat"
+    },
+    {
+     "q": "Dry corn came off the cob with this crank machine.",
+     "options": [
+      "Corn sheller",
+      "Grist mill",
+      "Cider press",
+      "Seed drill"
+     ],
+     "answer": "Corn sheller",
+     "fact": "The turning wheel rubbed dry kernels off the cob in seconds.",
+     "picture": "an old cast iron hand-crank corn sheller with a dried corn cob"
+    },
+    {
+     "q": "Leather gloves were widened with this wooden tool.",
+     "options": [
+      "Glove stretcher",
+      "Salad tongs",
+      "Clothespin",
+      "Shoe horn"
+     ],
+     "answer": "Glove stretcher",
+     "fact": "Pushed into each finger and squeezed, it opened up tight new leather gloves.",
+     "picture": "an antique wooden glove stretcher shaped like long tongs beside a leather glove"
+    },
+    {
+     "q": "Saloons and offices once had these on the floor.",
+     "options": [
+      "Spittoons",
+      "Umbrella stands",
+      "Flower pots",
+      "Coal buckets"
+     ],
+     "answer": "Spittoons",
+     "fact": "They were for chewing tobacco, and cities later banned spitting on floors.",
+     "picture": "a shiny brass spittoon on the wooden floor of an old saloon"
+    },
+    {
+     "q": "Candlelight shone out in patterns from this.",
+     "options": [
+      "Pierced tin lantern",
+      "Cheese grater",
+      "Tea strainer",
+      "Bird feeder"
+     ],
+     "answer": "Pierced tin lantern",
+     "fact": "The holes let light out but kept the wind off the candle.",
+     "picture": "a pierced tin lantern throwing star-shaped light patterns on a dark wall"
+    },
+    {
+     "q": "Radios once glowed inside with these.",
+     "options": [
+      "Vacuum tubes",
+      "Light bulbs",
+      "Fuses",
+      "Spark plugs"
+     ],
+     "answer": "Vacuum tubes",
+     "fact": "Old radios needed a moment to warm up before they played.",
+     "picture": "a row of glowing orange vacuum tubes inside an old radio chassis"
+    },
+    {
+     "q": "Sausages were filled with this hand press.",
+     "options": [
+      "Sausage stuffer",
+      "Lard press",
+      "Cider press",
+      "Potato ricer"
+     ],
+     "answer": "Sausage stuffer",
+     "fact": "Turning the crank pushed ground meat through a spout into the casing.",
+     "picture": "an antique cast iron sausage stuffer with a crank and a metal spout"
+    },
+    {
+     "q": "Cherries lost their stones in this gadget.",
+     "options": [
+      "Cherry pitter",
+      "Nut cracker",
+      "Garlic press",
+      "Egg slicer"
+     ],
+     "answer": "Cherry pitter",
+     "fact": "A plunger pushed each stone out so cherries were ready for pies and jam.",
+     "picture": "a vintage cast iron cherry pitter with a bowl of red cherries"
+    },
+    {
+     "q": "Before indoor plumbing, this sat under the bed.",
+     "options": [
+      "Chamber pot",
+      "Wash basin",
+      "Soup tureen",
+      "Flower vase"
+     ],
+     "answer": "Chamber pot",
+     "fact": "It saved a cold night walk to the outhouse and was emptied every morning.",
+     "picture": "a white enamel pot with a lid and handle beside an old iron bed"
+    },
+    {
+     "q": "This clay jug kept water cool in summer.",
+     "options": [
+      "Stoneware crock jug",
+      "Tea pot",
+      "Bean pot",
+      "Bird bath"
+     ],
+     "answer": "Stoneware crock jug",
+     "fact": "Thick stoneware kept drinks cooler for longer and did not pass on any taste.",
+     "picture": "a brown and cream stoneware jug with a cork stopper on a farmhouse shelf"
+    }
+   ]
+  }
+ ]
+}

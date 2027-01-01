@@ -58,6 +58,23 @@ video 500 could look like video 3. Now:
 | `sparkle` | on the right answer: `sparkle` · `confetti` · `ring` · `none` (random) |
 | `vignette` | `soft` (corners 18 % darker) · `off` (random) |
 | `bg_shift` | `per_question` (each question gets a new background colour, same layout; only colours where the header text still reads) · `off` (random) |
+| `pace` | `classic` (voice reads the question, all 4 answers and a fact every time: ~26 s a question) · `fast` (sets `speak=question`, `facts=some`, `think` 4-5, a shorter hold after the answer: ~13 s a question) |
+| `speak` | `all` · `question` (the voice says only a short number and the question; the answers pop in on screen as it ends) |
+| `facts` | `every` · `some` (about 1 question in 5, never the first, always the last) · `off` |
+
+### pace=fast (2 Jan 2027, Brain Check Game)
+
+Why: the channel's videos spent ~26.6 s on each question (V0033: 50 flags in 22:12) while the quiz channels that
+get 100K-6M views spend 9-18 s (Flag Atlas 10-18, Quiz Wisely 12.5, Super Quiz 9, Quiz Magnet ~12). They show the
+picture, say little, and let the timer run. Measured on the 50-question sample with `pace=fast`: read 4.9 s + think
+4 s + reveal 4.5 s = 13.4 s a question (was 26.6), 50 questions = 11.7 min.
+
+Writing quiz.json for `pace=fast`:
+- `q`: a short clue, 4-8 words, no "What is it?" on the end (the screen shows the picture and the answers).
+- `fact`: 14 words or fewer: only about 1 in 5 is said, so make each one a surprise, not a definition.
+- `intro`: one promise plus the open loop (e.g. the last ten stump almost everyone / a bonus item at the end).
+- Picture-first titles only (objects, maps, flags, shapes, faces of the past): a quiz the viewer can answer from the
+  picture alone.
 
 ### What the most-watched quiz videos do, and the option that gives it
 
